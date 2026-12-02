@@ -2147,3 +2147,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-02T03:22:07Z | style: adjust spacing
 2026-12-02T03:22:08Z | chore: bump version
 2026-12-02T03:22:09Z | fix: edge case handling
+2026-12-02T03:22:10Z | docs: fix broken link
