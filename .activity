@@ -2208,3 +2208,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-06T15:54:30Z | chore: regenerate lockfile
 2026-12-06T15:54:31Z | docs: clarify readme
 2026-12-06T15:54:32Z | chore: cleanup
+2026-12-06T15:54:33Z | docs: fix broken link
