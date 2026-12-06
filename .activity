@@ -2200,3 +2200,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-06T15:54:22Z | docs: update usage notes
 2026-12-06T15:54:23Z | style: fix formatting
 2026-12-06T15:54:24Z | chore: regenerate lockfile
+2026-12-06T15:54:25Z | style: lint fixes
