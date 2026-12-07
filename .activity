@@ -2209,3 +2209,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-06T15:54:31Z | docs: clarify readme
 2026-12-06T15:54:32Z | chore: cleanup
 2026-12-06T15:54:33Z | docs: fix broken link
+2026-12-07T20:04:53Z | fix: off-by-one error
