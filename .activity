@@ -2211,3 +2211,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-06T15:54:33Z | docs: fix broken link
 2026-12-07T20:04:53Z | fix: off-by-one error
 2026-12-07T20:04:54Z | docs: clarify readme
+2026-12-07T20:04:55Z | fix: null check
