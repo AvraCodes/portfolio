@@ -73,5 +73,5 @@ If you'd like to contribute or suggest improvements, feel free to open an issue 
 
 This project is open source and available under the [MIT License](LICENSE).
 
-<!-- last-updated: 2026-12-07T20:04:53Z -->
+<!-- last-updated: 2026-12-08T18:57:05Z -->
 
