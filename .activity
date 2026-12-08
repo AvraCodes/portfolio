@@ -2234,3 +2234,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-07T20:05:15Z | docs: update usage notes
 2026-12-07T20:05:16Z | refactor: extract helper
 2026-12-07T20:05:17Z | chore: regenerate lockfile
+2026-12-08T18:57:05Z | fix: off-by-one error
