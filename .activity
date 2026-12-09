@@ -2246,3 +2246,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-09T21:33:05Z | fix: edge case handling
 2026-12-09T21:33:06Z | refactor: extract helper
 2026-12-09T21:33:07Z | docs: fix broken link
+2026-12-09T21:33:08Z | docs: clarify readme
