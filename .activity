@@ -2279,3 +2279,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-10T23:21:47Z | style: consistent quotes
 2026-12-10T23:21:48Z | refactor: simplify logic
 2026-12-10T23:21:49Z | style: whitespace
+2026-12-10T23:21:50Z | fix: off-by-one error
