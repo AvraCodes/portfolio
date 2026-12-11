@@ -2289,3 +2289,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-11T23:50:46Z | docs: update comments
 2026-12-11T23:50:47Z | docs: fix broken link
 2026-12-11T23:50:48Z | refactor: rename variable
+2026-12-11T23:50:49Z | fix: off-by-one error
