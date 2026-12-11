@@ -2283,3 +2283,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-10T23:21:51Z | fix: off-by-one error
 2026-12-10T23:21:52Z | docs: add inline docs
 2026-12-11T23:50:42Z | chore: update dependencies
+2026-12-11T23:50:43Z | refactor: extract helper
