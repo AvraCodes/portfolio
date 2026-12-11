@@ -2291,3 +2291,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-11T23:50:48Z | refactor: rename variable
 2026-12-11T23:50:49Z | fix: off-by-one error
 2026-12-11T23:50:50Z | chore: update dependencies
+2026-12-11T23:50:51Z | docs: clarify readme
