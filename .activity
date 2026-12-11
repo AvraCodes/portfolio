@@ -2300,3 +2300,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-11T23:50:57Z | style: whitespace
 2026-12-11T23:50:58Z | fix: off-by-one error
 2026-12-11T23:50:59Z | docs: update usage notes
+2026-12-11T23:51:00Z | fix: off-by-one error
