@@ -2286,3 +2286,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-11T23:50:43Z | refactor: extract helper
 2026-12-11T23:50:44Z | chore: regenerate lockfile
 2026-12-11T23:50:45Z | refactor: reduce nesting
+2026-12-11T23:50:46Z | docs: update comments
