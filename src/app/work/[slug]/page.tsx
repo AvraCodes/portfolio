@@ -1,0 +1,155 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
+import { projects, site } from "@/content/site";
+import { Correspondence } from "@/components/Correspondence";
+import { Motion } from "@/components/Motion";
+import { PageTransition } from "@/components/PageTransition";
+import { Plate } from "@/components/Plate";
+import { QueueDiagram } from "@/components/QueueDiagram";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) return {};
+  return {
+    title: p.title,
+    description: p.deck,
+    alternates: { canonical: `/work/${p.slug}` },
+    openGraph: { title: `${p.title} | ${site.name}`, description: p.deck, url: `/work/${p.slug}` },
+  };
+}
+
+export default async function CaseStudy({ params }: Props) {
+  const { slug } = await params;
+  const i = projects.findIndex((x) => x.slug === slug);
+  if (i < 0) notFound();
+  const p = projects[i];
+  const next = projects[(i + 1) % projects.length];
+  const dark = p.slug === "job-queue";
+
+  return (
+    <PageTransition>
+      <main id="main" className="case">
+        <header className="case__top" data-head={p.title}>
+          <p className="case__nav">
+            <Link href={`/#${p.slug}`} transitionTypes={["nav-back"]}>
+              Back to the issue
+            </Link>
+            <span>
+              Feature {i + 1} of {projects.length}
+            </span>
+          </p>
+          <h1 className="case__title" data-reveal="lines">
+            {p.title}
+          </h1>
+          <p className="case__deck">{p.deck}</p>
+          <dl className="credits">
+            <div>
+              <dt>Type</dt>
+              <dd>{p.kind}</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>{p.role}</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>{p.stack.join(", ")}</dd>
+            </div>
+            <div>
+              <dt>Links</dt>
+              <dd className="credits__links">
+                {p.live ? (
+                  <a href={p.live} target="_blank" rel="noopener">
+                    Live site
+                  </a>
+                ) : null}
+                {p.code ? (
+                  <a href={p.code} target="_blank" rel="noopener">
+                    Source code
+                  </a>
+                ) : null}
+                {!p.live && !p.code ? <span>Private repository, walkthrough on request</span> : null}
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <div className={`case__cover ${dark ? "case__cover--dark" : ""}`}>
+          <ViewTransition name={`shot-${p.slug}`} share="morph" default="none">
+            {p.cover ? (
+              <Plate plate={p.cover} sizes="100vw" ratio="21 / 10" reveal={false} preload />
+            ) : (
+              <figure className="plate plate--diagram">
+                <div className="plate__frame plate__frame--diagram">
+                  <QueueDiagram uid="qd-case" />
+                </div>
+              </figure>
+            )}
+          </ViewTransition>
+        </div>
+
+        <section className="case__sec" data-head="The problem">
+          <h2 className="case__label">The problem</h2>
+          <div className="case__copy case__copy--lead">
+            <p data-reveal="lines">{p.problem}</p>
+          </div>
+        </section>
+
+        <section className="case__sec" data-head="What I built">
+          <h2 className="case__label">What I built</h2>
+          <ul className="case__copy case__list">
+            {p.built.map((b) => (
+              <li key={b.slice(0, 24)} data-reveal="rise">
+                {b}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {p.plates.map((pl, n) => (
+          <div className="case__plate" key={pl.src}>
+            <Plate plate={pl} sizes="(min-width: 1024px) 80vw, 100vw" caption={`Plate ${n + 2}. ${pl.alt}`} />
+          </div>
+        ))}
+
+        <section className="case__sec" data-head="Under the hood">
+          <h2 className="case__label">Under the hood</h2>
+          <div className="case__copy">
+            <p data-reveal="rise">{p.hood}</p>
+          </div>
+        </section>
+
+        <section className="case__sec" data-head="Spec sheet">
+          <h2 className="case__label">Spec sheet</h2>
+          <dl className="case__copy facts facts--case">
+            {p.facts.map((f) => (
+              <div key={f.k} data-reveal="rise">
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <Link className="next" href={`/work/${next.slug}`} transitionTypes={["nav-forward"]} data-head="Next feature">
+          <span className="next__label">Next feature</span>
+          <span className="next__title">{next.title}</span>
+          <span className="next__kind">{next.kind}</span>
+        </Link>
+      </main>
+      <Correspondence />
+      <Motion />
+    </PageTransition>
+  );
+}

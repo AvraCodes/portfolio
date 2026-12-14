@@ -1,0 +1,163 @@
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import { useGSAP } from "@gsap/react";
+import type { RunningHead } from "./Header";
+
+gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+
+const MOTION = "(prefers-reduced-motion: no-preference)";
+
+// One component per page wires every scroll effect from data attributes in the server-rendered markup:
+//   data-head="Name" [data-dark]   running head + header colour while the section is under the header
+//   data-reveal="lines" | "rise"     text rising out of a line mask / a short rise
+//   data-plate                       image wipe + settle, with data-parallax inside for drift
+//   data-develop                     screenshot develops from grayscale to colour
+//   .spread / .spread__in            stacked feature spreads (desktop)
+// Content is fully visible without JS; every effect only starts from a hidden state once JS runs.
+export function Motion({ dock = false }: { dock?: boolean }) {
+  useGSAP(() => {
+    const hdr = document.querySelector<HTMLElement>(".hdr");
+    const hdrH = () => hdr?.offsetHeight ?? 56;
+
+    // Running head: whichever section sits under the header names the page.
+    gsap.utils.toArray<HTMLElement>("[data-head]").forEach((el) => {
+      ScrollTrigger.create({
+        trigger: el,
+        start: () => `top ${hdrH()}`,
+        end: () => `bottom ${hdrH()}`,
+        onToggle: (s) => {
+          if (!s.isActive) return;
+          const detail: RunningHead = { name: el.dataset.head ?? "", dark: el.hasAttribute("data-dark") };
+          window.dispatchEvent(new CustomEvent("runninghead", { detail }));
+        },
+      });
+    });
+
+    // Screenshots develop once they reach the reading line (CSS transitions the filter).
+    gsap.utils.toArray<HTMLElement>("[data-develop]").forEach((el) => {
+      ScrollTrigger.create({ trigger: el, start: "top 70%", once: true, onEnter: () => el.classList.add("is-dev") });
+    });
+
+    const mm = gsap.matchMedia();
+
+    mm.add(MOTION, () => {
+      gsap.utils.toArray<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
+        SplitText.create(el, {
+          type: "lines",
+          mask: "lines",
+          autoSplit: true,
+          onSplit: (self) =>
+            gsap.from(self.lines, {
+              yPercent: 110,
+              duration: 1,
+              ease: "expo.out",
+              stagger: 0.08,
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            }),
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-reveal="rise"]').forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          autoAlpha: 0,
+          duration: 0.9,
+          ease: "expo.out",
+          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-plate]").forEach((el) => {
+        const img = el.querySelector("img, svg");
+        gsap
+          .timeline({ scrollTrigger: { trigger: el, start: "top 88%", once: true } })
+          .fromTo(
+            el,
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power4.inOut", clearProps: "clipPath" },
+          )
+          .from(img, { scale: 1.2, duration: 1.5, ease: "expo.out" }, 0.1);
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+          },
+        );
+      });
+    });
+
+    // Feature spreads stack: the outgoing spread recedes and dims as the next one slides over it.
+    mm.add(`${MOTION} and (min-width: 1024px) and (min-height: 700px)`, () => {
+      const spreads = gsap.utils.toArray<HTMLElement>(".spread");
+      spreads.forEach((s, i) => {
+        const next = spreads[i + 1];
+        if (!next) return;
+        gsap
+          .timeline({ scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true } })
+          .to(s.querySelector(".spread__in"), { scale: 0.92, yPercent: -4, ease: "none" }, 0)
+          .to(s.querySelector(".spread__shade"), { opacity: 0.3, ease: "none" }, 0);
+      });
+    });
+
+    // The cover masthead shrinks along a straight path into the header wordmark as you scroll.
+    if (dock && hdr) {
+      mm.add(`${MOTION} and (min-width: 768px)`, () => {
+        const mast = document.querySelector<HTMLElement>(".mast");
+        const mark = hdr.querySelector<HTMLElement>(".wordmark");
+        if (!mast || !mark) return;
+        const travel = () => window.innerHeight * 0.6;
+        const page = (el: HTMLElement) => {
+          let x = 0;
+          let y = 0;
+          for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) {
+            x += e.offsetLeft;
+            y += e.offsetTop;
+          }
+          return { x, y };
+        };
+        gsap.to(mast, {
+          x: () => mark.getBoundingClientRect().left - page(mast).x,
+          y: () => mark.getBoundingClientRect().top - page(mast).y + travel(),
+          scale: () => mark.offsetWidth / mast.offsetWidth,
+          transformOrigin: "0 0",
+          ease: "none",
+          scrollTrigger: {
+            start: 0,
+            end: () => travel(),
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: (s) => hdr.classList.toggle("is-docked", s.progress > 0.995),
+          },
+        });
+        return () => hdr.classList.remove("is-docked");
+      });
+    }
+
+    // ScrollTrigger can't see through position: sticky, so spreads un-stick while it measures.
+    const root = document.documentElement;
+    const unstick = () => root.classList.add("measuring");
+    const restick = () => root.classList.remove("measuring");
+    ScrollTrigger.addEventListener("refreshInit", unstick);
+    ScrollTrigger.addEventListener("refresh", restick);
+
+    // Webfonts change line breaks and heights; measure again once they're in.
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
+    return () => {
+      ScrollTrigger.removeEventListener("refreshInit", unstick);
+      ScrollTrigger.removeEventListener("refresh", restick);
+      restick();
+    };
+  });
+
+  return null;
+}
