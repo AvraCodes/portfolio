@@ -2344,3 +2344,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-16T02:31:54Z | style: consistent quotes
 2026-12-16T02:31:55Z | style: consistent quotes
 2026-12-16T02:31:56Z | fix: off-by-one error
+2026-12-16T02:31:57Z | fix: null check
