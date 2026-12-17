@@ -32,4 +32,4 @@ npm run dev
 
 The previous version of this site, with its full commit history, is kept in the private repository `AvraCodes/portfolio-legacy`.
 
-<!-- last-updated: 2026-12-16T17:28:06Z -->
+<!-- last-updated: 2026-12-17T13:38:07Z -->
