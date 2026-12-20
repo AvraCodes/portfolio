@@ -2399,3 +2399,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-20T12:44:47Z | docs: clarify readme
 2026-12-20T12:44:48Z | docs: update comments
 2026-12-20T12:44:49Z | style: lint fixes
+2026-12-20T12:44:50Z | refactor: extract helper
