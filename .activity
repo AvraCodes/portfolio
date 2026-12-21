@@ -2403,3 +2403,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-20T12:44:51Z | style: lint fixes
 2026-12-21T15:56:49Z | refactor: simplify logic
 2026-12-21T15:56:50Z | chore: regenerate lockfile
+2026-12-21T15:56:51Z | fix: off-by-one error
