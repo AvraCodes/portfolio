@@ -2421,3 +2421,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-22T14:28:26Z | docs: fix broken link
 2026-12-22T14:28:27Z | style: fix formatting
 2026-12-22T14:28:28Z | fix: minor typo
+2026-12-22T14:28:29Z | fix: null check
