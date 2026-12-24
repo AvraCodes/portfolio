@@ -2456,3 +2456,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-24T14:14:10Z | fix: off-by-one error
 2026-12-24T14:14:11Z | refactor: rename variable
 2026-12-24T14:14:12Z | refactor: simplify logic
+2026-12-24T14:14:13Z | docs: add inline docs
