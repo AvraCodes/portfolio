@@ -2448,3 +2448,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-23T14:12:24Z | refactor: extract helper
 2026-12-23T14:12:25Z | chore: sync config
 2026-12-24T14:14:04Z | fix: null check
+2026-12-24T14:14:05Z | refactor: simplify logic
