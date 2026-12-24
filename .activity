@@ -2453,3 +2453,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-24T14:14:07Z | docs: clarify readme
 2026-12-24T14:14:08Z | chore: bump version
 2026-12-24T14:14:09Z | chore: update dependencies
+2026-12-24T14:14:10Z | fix: off-by-one error
