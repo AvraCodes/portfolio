@@ -2467,3 +2467,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-25T14:10:42Z | refactor: clean up unused imports
 2026-12-25T14:10:43Z | style: fix formatting
 2026-12-25T14:10:44Z | docs: clarify readme
+2026-12-25T14:10:45Z | docs: fix broken link
