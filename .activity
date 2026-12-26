@@ -2484,3 +2484,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-26T13:36:22Z | refactor: clean up unused imports
 2026-12-26T13:36:24Z | chore: update dependencies
 2026-12-26T13:36:25Z | chore: cleanup
+2026-12-26T13:36:26Z | fix: null check
