@@ -2477,3 +2477,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-26T13:36:15Z | docs: update usage notes
 2026-12-26T13:36:16Z | style: whitespace
 2026-12-26T13:36:17Z | style: fix formatting
+2026-12-26T13:36:18Z | fix: edge case handling
