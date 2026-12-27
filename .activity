@@ -2496,3 +2496,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-27T13:48:51Z | chore: regenerate lockfile
 2026-12-27T13:48:52Z | docs: update usage notes
 2026-12-27T13:48:53Z | docs: clarify readme
+2026-12-27T13:48:54Z | style: consistent quotes
