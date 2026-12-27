@@ -2510,3 +2510,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-27T13:49:06Z | style: consistent quotes
 2026-12-27T13:49:07Z | refactor: reduce nesting
 2026-12-27T13:49:08Z | refactor: clean up unused imports
+2026-12-27T13:49:09Z | fix: off-by-one error
