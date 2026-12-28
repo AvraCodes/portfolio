@@ -2522,3 +2522,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-28T17:06:07Z | docs: update comments
 2026-12-28T17:06:08Z | docs: clarify readme
 2026-12-28T17:06:09Z | chore: cleanup
+2026-12-28T17:06:10Z | refactor: extract helper
