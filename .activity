@@ -2574,3 +2574,4 @@ Activity ping 2: 2026-06-19T11:05:57Z
 2026-12-31T14:49:02Z | fix: null check
 2026-12-31T14:49:03Z | style: whitespace
 2026-12-31T14:49:04Z | docs: add inline docs
+2026-12-31T14:49:05Z | chore: regenerate lockfile
