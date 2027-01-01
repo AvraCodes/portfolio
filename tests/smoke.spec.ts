@@ -204,3 +204,27 @@ test("the bars get a dark fade over scrolling sections, and none over the hero",
   await menu.getByRole("button", { name: /Sound/ }).click();
   await expect(menu.getByRole("button", { name: /Sound/ })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("scrolling restyles only what moves, not the whole page", async ({ page, browser }) => {
+  await page.addInitScript(returning);
+  await page.goto("/");
+  const top = await page.locator("#about").evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), top);
+  await page.waitForTimeout(1500); // the sections passed on the way settle first
+  const cdp = await browser.newBrowserCDPSession();
+  const passes: number[] = [];
+  cdp.on("Tracing.dataCollected", ({ value }) => {
+    for (const event of value as unknown as { name: string; args: { elementCount?: number } }[]) if (event.name === "UpdateLayoutTree") passes.push(event.args.elementCount ?? 0);
+  });
+  await cdp.send("Tracing.start", { transferMode: "ReportEvents", traceConfig: { includedCategories: ["devtools.timeline"] } });
+  const frames = await page.evaluate((from) => new Promise<number>((resolve) => {
+    let n = 0;
+    const step = () => { scrollTo({ top: from + ++n * 8, behavior: "instant" }); if (n < 30) requestAnimationFrame(step); else resolve(n); };
+    requestAnimationFrame(step);
+  }), top);
+  const done = new Promise((resolve) => cdp.once("Tracing.tracingComplete", resolve));
+  await cdp.send("Tracing.end");
+  await done;
+  expect(passes.length).toBeGreaterThan(0);
+  expect(passes.reduce((a, b) => a + b, 0) / frames).toBeLessThan(300); // the page has about 1,400 elements
+});

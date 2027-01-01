@@ -9,9 +9,13 @@ import { SoundSwitch } from "./Sound";
 export function Menu() {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current!.close();
+  const open = () => {
+    dialog.current!.showModal();
+    dialog.current!.querySelector<HTMLElement>(".menu-close")!.focus(); // not the sound switch
+  };
   return (
     <>
-      <button className="menu-open" type="button" aria-haspopup="dialog" onClick={() => dialog.current!.showModal()}>Menu <i aria-hidden="true" /></button>
+      <button className="menu-open" type="button" aria-haspopup="dialog" onClick={open}>Menu <i aria-hidden="true" /></button>
       <dialog className="menu label" ref={dialog} aria-label="Menu" data-lenis-prevent>
         <div className="menu-top">
           <span className="nav-logo" aria-hidden="true">{site.initials}<i /></span>

@@ -47,7 +47,7 @@ export function Hud() {
       else if (y > last + 4) root.dataset.chrome = "hidden";
       if (Math.abs(y - last) > 4) last = y;
       if (root.dataset.veil !== now.veil) root.dataset.veil = now.veil;
-      clock.current!.textContent = timecode(now.time);
+      clock.current!.firstChild!.nodeValue = timecode(now.time); // every frame, so without replacing the node
       bar.current!.style.transform = `scaleX(${now.time / total})`;
 
       const next = `${now.number} / 08 — ${now.name}`;
@@ -67,11 +67,15 @@ export function Hud() {
       });
     };
     const resize = () => { scroll = -1; };
+    // Tabbing into the hidden nav brings both bars back, with the fade behind them.
+    const focus = (event: FocusEvent) => { if ((event.target as Element).matches(".nav :focus-visible")) delete root.dataset.chrome; };
     gsap.ticker.add(update);
     addEventListener("resize", resize);
+    addEventListener("focusin", focus);
     return () => {
       gsap.ticker.remove(update);
       removeEventListener("resize", resize);
+      removeEventListener("focusin", focus);
       scramble?.kill();
       delete root.dataset.chrome;
       delete root.dataset.chapter;
