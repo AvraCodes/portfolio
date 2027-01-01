@@ -74,7 +74,8 @@
 }
 
 /* All measurements are relative to the sticky stage, including the edit cursor. */
-.method-live { height: 640lvh; }
+/* Set by the early attribute, not by the script, so a link to a later section lands in the right place. */
+[data-motion="on"] .method-section:not([data-still]) { height: 640lvh; }
 .method-live .method-pin { contain: layout paint; position: sticky; top: 0; height: 100lvh; }
 .method-live .method-beat { position: absolute; inset: 0; padding: 0; min-height: 0; }
 .method-live .method-roll { height: 100%; mask-image: linear-gradient(transparent 10%,#000 35%,#000 65%,transparent 90%); }

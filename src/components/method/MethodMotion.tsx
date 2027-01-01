@@ -18,7 +18,10 @@ export function MethodMotion() {
       near.disconnect();
       import("./timeline").then(({ direct }) => {
         if (!stopped) dispose = direct(root);
-      }).catch(() => root.classList.remove("method-live"));
+      }).catch(() => {
+        root.classList.remove("method-live");
+        root.dataset.still = ""; // gives the scroll length back too
+      });
     }, { rootMargin: "150% 0px" });
     near.observe(root);
     return () => {

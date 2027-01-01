@@ -130,7 +130,7 @@ export function direct(root: HTMLElement) {
       .from(one("sure"),{opacity:0,yPercent:90,duration:.65,ease:"expo.out"},18.1)
       .from(all(".method-right .method-char"),{yPercent:90,opacity:0,duration:.68,stagger:.085,ease:"expo.out"},18.35)
       .from(one("right .method-stop"),{opacity:0,scale:0,duration:.38,ease:"back.out(3)"},19.1)
-      .fromTo(line,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:.95,ease:"none"},19.4);
+      .fromTo(line,{strokeDasharray:`${length} ${length*2}`,strokeDashoffset:length},{strokeDashoffset:0,duration:.95,ease:"none"},19.4);
     // Sample the real SVG path so the tip follows the same curve in both orientations.
     for (let i=0;i<=24;i++) {
       const point=line.getPointAtLength(length*i/24).matrixTransform(pen);

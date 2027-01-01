@@ -56,3 +56,29 @@ for (const mode of ["no script","reduced"] as const) {
     });
   });
 }
+
+test("links to later sections land on them, and switching motion keeps the place", async ({ page }) => {
+  const top = (id: string) => page.locator("#" + id).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  for (const id of ["services", "about", "contact"]) {
+    await page.goto("/404-first");
+    await page.goto("/#" + id);
+    await page.waitForSelector(".method-live");
+    await expect.poll(async () => Math.abs(await top(id)), { message: id }).toBeLessThan(20); // Services and About grow a few pixels when their motion starts
+  }
+  const motion = page.getByRole("button", { name: /motion/i });
+  for (const section of [".method-section", "#services", "#about", "#contact"]) {
+    const part = () => page.locator(section).evaluate((el) => { const box = el.getBoundingClientRect(); return -box.top / box.height; });
+    await page.locator(section).evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      scrollTo({ top: scrollY + box.top + box.height * 0.4, behavior: "instant" });
+    });
+    await page.waitForTimeout(200);
+    const start = await part();
+    for (const mode of ["off", "on"]) {
+      await motion.evaluate((el: HTMLElement) => el.click());
+      await expect(page.locator("html")).toHaveAttribute("data-motion", mode);
+      await page.waitForTimeout(300);
+      expect(Math.abs(await part() - start), `${section} ${mode}`).toBeLessThan(0.05);
+    }
+  }
+});

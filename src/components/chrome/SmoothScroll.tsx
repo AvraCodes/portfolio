@@ -1,14 +1,26 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import Lenis from "lenis";
-import { gsap, useMotion } from "@/lib/motion";
+import { gsap, motionOn, useMotion } from "@/lib/motion";
 
 export function SmoothScroll() {
   const motion = useMotion();
 
+  useLayoutEffect(() => {
+    // Not `motion`: that is always false on the first render, before the real setting is read.
+    const root = document.documentElement, mode = motionOn() ? "on" : "off";
+    if (root.dataset.motion !== mode) {
+      // Pinned sections are shorter without motion, so keep the reader at the same place in the same section.
+      const here = [...document.querySelectorAll("main > section")].findLast((el) => el.getBoundingClientRect().top <= innerHeight / 2);
+      const before = here?.getBoundingClientRect();
+      root.dataset.motion = mode;
+      const after = here?.getBoundingClientRect();
+      if (before && after) scrollBy({ top: after.top - before.top * (before.top < 0 ? after.height / before.height : 1), behavior: "instant" });
+    }
+  }, [motion]);
+
   useEffect(() => {
-    document.documentElement.dataset.motion = motion ? "on" : "off";
     if (!motion) return;
     const lenis = new Lenis({
       lerp: 0.1,
