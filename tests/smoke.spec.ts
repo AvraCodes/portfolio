@@ -30,3 +30,16 @@ test("old links and the résumé still resolve", async ({ request }) => {
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
+
+test("motion follows the system setting until the visitor chooses", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-motion", "off");
+  await page.getByRole("button", { name: /motion/i }).click();
+  await expect(root).toHaveAttribute("data-motion", "on");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-motion", "on");
+  await context.close();
+});

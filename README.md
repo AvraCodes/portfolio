@@ -25,6 +25,6 @@ npm run dev
 | `src/components` | one folder per section |
 | `src/content` | all copy and links |
 | `src/styles` | design tokens and one stylesheet per section |
-| `docs` | the redesign plan and current status |
+| `docs` | the redesign plan |
 
 <!-- last-updated: 2026-12-31T14:48:54Z -->

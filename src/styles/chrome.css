@@ -1,0 +1,135 @@
+/* Everything here is white in difference blend, so it inverts by itself over the figure and light sections. */
+.hud, .nav {
+  position: fixed;
+  color: rgb(255 255 255 / 0.8);
+  mix-blend-mode: difference;
+}
+
+.hud {
+  inset: 0;
+  z-index: 50;
+  height: 100svh;
+  pointer-events: none;
+}
+.hud-frame {
+  --tick: rgb(255 255 255 / 0.3);
+  position: absolute;
+  inset: var(--frame);
+  border: 1px solid rgb(255 255 255 / 0.22);
+}
+.hud-frame::before, .hud-frame::after { content: ""; position: absolute; }
+.hud-frame::before {
+  left: calc(var(--margin) - var(--frame) - 1px);
+  right: 0;
+  top: 0;
+  height: 9px;
+  background: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px var(--column));
+}
+.hud-frame::after {
+  top: calc(var(--margin) - var(--frame) - 1px);
+  bottom: 0;
+  left: 0;
+  width: 9px;
+  background: repeating-linear-gradient(var(--tick) 0 1px, transparent 1px var(--column));
+}
+.hud > i {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  margin: -8px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.4) 0 0) center / 17px 1px no-repeat,
+    linear-gradient(rgb(255 255 255 / 0.4) 0 0) center / 1px 17px no-repeat;
+}
+.hud > i:nth-of-type(1) { left: var(--margin); top: var(--margin); }
+.hud > i:nth-of-type(2) { right: var(--margin); top: var(--margin); }
+.hud > i:nth-of-type(3) { left: var(--margin); bottom: var(--margin); }
+.hud > i:nth-of-type(4) { right: var(--margin); bottom: var(--margin); }
+
+.hud-foot {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: calc(var(--frame) + 16px);
+  display: flex;
+  gap: 32px;
+  padding-bottom: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.hud-chapter { color: rgb(255 255 255 / 0.62); }
+.hud-place { margin-left: auto; }
+.hud-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(rgb(255 255 255 / 0.3) 0 0) center / 100% 1px no-repeat;
+}
+.hud-bar > span {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(0.1);
+  transform-origin: 0 0;
+}
+
+.nav {
+  top: calc(var(--frame) + 20px);
+  left: var(--margin);
+  right: var(--margin);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-logo {
+  margin-right: auto;
+  font: 900 clamp(19px, 1.45vw, 28px) / 1.2 var(--sans);
+  letter-spacing: -0.03em;
+}
+.nav-logo i {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.06em;
+  background: currentColor;
+}
+.nav nav { display: flex; gap: 28px; }
+.nav nav a, .nav-motion { position: relative; }
+/* A taller hit area than the 12px text, without moving anything. */
+.nav nav a::before, .nav-motion::before { content: ""; position: absolute; inset: -14px -10px; }
+.nav nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.1em -5px 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 0;
+  transition: transform 0.5s var(--out);
+}
+.nav nav a:hover::after, .nav nav a:focus-visible::after { transform: none; transform-origin: 0 0; }
+.nav-motion { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.nav-motion span { display: inline-block; min-width: 3ch; text-align: left; }
+.nav-motion i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border: 1px solid currentColor;
+}
+.nav-motion[aria-pressed="true"] i { background: currentColor; }
+
+.nav, .hud-foot { transition: transform 0.7s var(--out), opacity 0.4s; }
+[data-chrome="hidden"] .nav:not(:focus-within) { transform: translateY(-90px); opacity: 0; }
+[data-chrome="hidden"] .hud-foot { transform: translateY(60px); opacity: 0; }
+[data-motion="off"] .nav, [data-motion="off"] .hud-foot { transition: none; }
+
+@media (max-width: 760px) {
+  .hud > i, .hud-place, .hud-frame::after { display: none; }
+  .hud-frame::before { height: 6px; }
+  .hud-foot { justify-content: space-between; left: 20px; right: 20px; bottom: 22px; padding-bottom: 10px; }
+  .nav { left: 20px; right: 20px; top: 26px; }
+  .nav nav { display: none; }
+}
