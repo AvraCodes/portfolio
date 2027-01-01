@@ -18,7 +18,7 @@ export function Services() {
       </header>
       <div className="services-list" data-reveal="rows">
         {services.rows.map(({ title, slug, text, tags }, i) => (
-          <a className="services-row" key={slug} href={`/work/${slug}`} data-tip={services.tip}>
+          <a className="services-row" key={slug} href={`/work/${slug}`}>
             <span className="services-index label">0{i+1}</span>
             <h3 aria-label={title.join(" ")}>
               {title.map(line => <span className="services-line" key={line}>{line}</span>)}

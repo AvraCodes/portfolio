@@ -72,7 +72,7 @@ export function mount(element: HTMLElement) {
       c.restore();
     }
     c.restore();
-    c.globalAlpha=fail;
+    c.globalAlpha=clamp(2*fail-1);
     c.fillStyle=ink;
     c.fill(new Path2D("M31 502L65 440 100 502Z"));
     p.text(65,495,"!",45,yellow,900,"center");
@@ -82,7 +82,7 @@ export function mount(element: HTMLElement) {
       c.fill(new Path2D("M"+x+" 502l19 -54h7l-19 54Z"));
     }
     p.text(32,548,flight.cause,m?27:22,ink,500,"left",true);
-    c.globalAlpha=1-fail;
+    c.globalAlpha=clamp(1-2*fail);
     p.text(32,488,state,m?50:60,ink,900);
     for(let j=0;j<7;j++) p.box(33+j*(w-60)/7,526,(w-60)/7-7,12,j<=states[i]?ink:"#dfa900");
   });

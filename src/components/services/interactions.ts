@@ -22,9 +22,9 @@ export function direct(root: HTMLElement) {
 
   for (const row of rows) {
     const picture = new Image();
-    picture.src = row.pathname + "/desktop.webp";
     row.addEventListener("pointerenter", e => {
       if (e.pointerType !== "mouse") return;
+      if (!picture.src) picture.src = row.pathname + "/desktop.webp"; // only a mouse ever shows it
       const box = row.getBoundingClientRect();
       row.dataset.edge = e.clientY < box.top + box.height / 2 ? "top" : "bottom";
       row.dataset.active = "";

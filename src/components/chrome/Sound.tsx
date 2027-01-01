@@ -6,6 +6,16 @@ import { awake, currentSynth, pause, play, setSound, useSound, wake } from "@/li
 
 const TARGETS = "a, button, [role='switch'], input";
 
+/** Only the switch: the phone menu covers the nav, so it has its own. */
+export function SoundSwitch() {
+  const on = useSound();
+  return (
+    <button className="nav-sound" type="button" aria-pressed={on} onClick={() => setSound(!on)}>
+      <i aria-hidden="true"><b /><b /><b /><b /></i><span>Sound <span aria-hidden="true">{on ? "on" : "off"}</span></span>
+    </button>
+  );
+}
+
 /** The sound switch, and everything that makes a sound no matter where on the page it is. */
 export function Sound() {
   const on = useSound();
@@ -44,9 +54,5 @@ export function Sound() {
     return () => { listeners.abort(); gsap.ticker.remove(tick); };
   }, [on]);
 
-  return (
-    <button className="nav-sound" type="button" aria-pressed={on} onClick={() => setSound(!on)}>
-      <i aria-hidden="true"><b /><b /><b /><b /></i><span>Sound <span aria-hidden="true">{on ? "on" : "off"}</span></span>
-    </button>
-  );
+  return <SoundSwitch />;
 }

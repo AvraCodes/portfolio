@@ -106,6 +106,12 @@ docs/                  PLAN (RESUME, research/ and handoffs/ are local only)
 
 Every old component, style and screenshot that is not reused is deleted in the first PR.
 
+### What was built differently
+- Case studies are normal pages at `/work/<slug>` with a view transition from the card. There is no overlay, so Back, sharing and no-JS work without extra code.
+- No page-transition stairs: the card opening into its page does that job.
+- Folder names follow the site: `method/` and `case/` (shared template, one folder per project), no `ui/` or `toys/`.
+- Each project page loads only its own toys (`case/toys.ts`). Pictures load when they are near, card scenes when the reader is close.
+
 ## 6. Milestones and PRs
 
 All PRs go into `redesign`. Each merge updates one fixed preview link.

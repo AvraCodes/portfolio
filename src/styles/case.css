@@ -16,7 +16,7 @@ body:has(.case) :is(.hud, .nav > :not(.nav-motion, .nav-sound)) { display: none;
 body:has(.case) .nav { justify-content: flex-end; align-items: stretch; gap: 8px; transform: none; opacity: 1; mix-blend-mode: normal; }
 body:has(.case) :is(.nav-motion, .nav-sound) { padding: 10px 13px; border: 1px solid rgb(255 255 255 / 0.35); background: var(--night-edge); }
 .case-close { position: fixed; z-index: 71; top: calc(var(--frame) + 20px); left: 50%; margin-left: -4.6em; }
-.case-close kbd { padding: 4px 6px; border: 1px solid currentColor; font: inherit; font-size: 0.85em; opacity: 0.7; }
+.case-close kbd { padding: 4px 6px; border: 1px solid currentColor; font: inherit; font-size: max(12px, 0.85em); opacity: 0.7; }
 
 .case-hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; height: 100svh; min-height: 480px; padding: 0 var(--margin) clamp(56px, 14.5svh, 150px); }
 .case-media { position: absolute; inset: 0 0 16%; overflow: hidden; mask-image: linear-gradient(#000 62%, transparent); }
@@ -92,7 +92,7 @@ body:has(.case) :is(.nav-motion, .nav-sound) { padding: 10px 13px; border: 1px s
   .case-caption { position: static; }
   .steps-art, .inbox-stages i::before { print-color-adjust: exact; }
   .case-figure > header { break-after: avoid; }
-  .case, .case * { color: #000 !important; }
+  main, main * { color: #000 !important; }
   .case :is(li, .case-facts, .case-text, .case-numbers) { break-inside: avoid; }
 }
 
@@ -127,8 +127,7 @@ body:has(.case) :is(.nav-motion, .nav-sound) { padding: 10px 13px; border: 1px s
 @media (max-width: 760px) {
   .inbox-top { display: grid; }
   .inbox-says { font-size: 11.4vw; min-height: 1.76em; }
-  .inbox-stages { width: 100%; }
-  .inbox-stages { flex-wrap: wrap; gap: 1px; background: var(--line); }
+  .inbox-stages { width: 100%; flex-wrap: wrap; gap: 1px; background: var(--line); }
   .inbox-stages button { border-left: 0; }
   .inbox-stages > * { flex: 1 1 auto; background: var(--night-edge); justify-content: center; gap: 8px; padding: 0 8px; letter-spacing: 0.02em; }
   .inbox-stages > span { flex-basis: 100%; }
