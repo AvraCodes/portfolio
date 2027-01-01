@@ -2,7 +2,9 @@ import { About } from "@/components/about/About";
 import { Contact } from "@/components/contact/Contact";
 import { Hero } from "@/components/hero/Hero";
 import { Intro } from "@/components/intro/Intro";
+import { Method } from "@/components/method/Method";
 import { Reveals } from "@/components/Reveals";
+import { Services } from "@/components/services/Services";
 import { Work } from "@/components/work/Work";
 import { site } from "@/content/site";
 
@@ -24,6 +26,8 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Work />
+        <Method />
+        <Services />
         <About />
         <Contact />
       </main>

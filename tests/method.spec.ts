@@ -1,0 +1,58 @@
+import { test, expect } from "@playwright/test";
+
+test("the five edits scrub in both directions and release on motion off", async ({page}) => {
+  const errors: string[] = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", msg => { if (msg.type()==="error") errors.push(msg.text()); });
+  await page.goto("/#method");
+  const method = page.locator("#method");
+  await method.evaluate(el => el.scrollIntoView());
+  await expect(method).toHaveAttribute("data-ready","");
+  const seek = async (fraction:number) => {
+    await method.evaluate((el,f) => {
+      const pin = el.firstElementChild!;
+      scrollTo({top:el.getBoundingClientRect().top+scrollY+(el.clientHeight-pin.clientHeight)*f,behavior:"instant"});
+    },fraction);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  };
+  const state = () => method.evaluate(el => Array.from(el.querySelectorAll(
+    ".method-beat,.method-char,.method-lock,.method-data,.method-cursor,.method-paper,.method-frame,.method-week,.method-right path"
+  ), node => {
+    const s = getComputedStyle(node);
+    // Chrome can serialize a full circle a thousandth of a pixel differently on reverse.
+    const clip = s.clipPath.replace(/[0-9.]+px/g, px => parseFloat(px).toFixed(2)+"px");
+    const transform = s.transform==="none" ? new DOMMatrix().toString() : s.transform;
+    return [s.opacity,s.visibility,transform,clip,s.strokeDashoffset,node.textContent];
+  }));
+  const frames = new Map<number,Awaited<ReturnType<typeof state>>>();
+  for (const f of [0,.13,.2,.27,.41,.62,.76,.94]) {
+    await seek(f);
+    frames.set(f,await state());
+  }
+  await expect(page.locator(".method-right path")).toHaveCSS("stroke-dashoffset","0px");
+  await seek(1);
+  for (const [f,expected] of [...frames].reverse()) {
+    await seek(f);
+    expect(await state(),String(f)).toEqual(expected);
+  }
+  await page.getByRole("button",{name:/motion/i}).evaluate(el=>(el as HTMLElement).click());
+  await expect(method).not.toHaveClass(/method-live/);
+  await expect(page.locator(".method-cursor")).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+for (const mode of ["no script","reduced"] as const) {
+  test.describe(mode,()=>{
+    test.use(mode==="no script"?{javaScriptEnabled:false}:{reducedMotion:"reduce"});
+    test("five stacked headings and five working service links",async ({page})=>{
+      await page.goto("/#method");
+      const headings=page.locator("#method h2");
+      await expect(headings).toHaveCount(5);
+      const bounds=await headings.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect()));
+      for(let i=1;i<5;i++) expect(bounds[i].top).toBeGreaterThan(bounds[i-1].bottom);
+      await expect(page.locator("#services a")).toHaveCount(5);
+      await expect(page.locator(".services-tool")).toHaveCount(11);
+      await expect(page.locator(".method-cursor")).toBeHidden();
+    });
+  });
+}
