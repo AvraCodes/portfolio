@@ -58,3 +58,6 @@ export function useLoop(ref: React.RefObject<HTMLElement | null>, ms: number, st
     return () => { seen.disconnect(); clearInterval(timer); };
   }, [motion, ms, ref]);
 }
+
+/** Whether this much scrolling in one frame is too fast to read by: more than two screens a second. */
+export const skims = (pixels: number, ms: number) => Math.abs(pixels) > innerHeight * Math.min(ms, 64) * 0.002;

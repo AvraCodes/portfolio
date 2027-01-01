@@ -14,14 +14,13 @@ export function Scene({ slug, first = false }: { slug: Project["slug"]; first?: 
 }
 
 export function SceneFrame({ project, index }: { project: Project; index: number }) {
-  const { slug, alt, name, caption } = project;
+  const { slug, alt, name } = project;
   return (
     <div className="work-frame">
       <div className="work-plane">
         <div className="work-tag">FIG. {number(index + 1)} — {name}</div>
         <div className="work-clip" role="img" aria-label={alt}>
           <Scene slug={slug} />
-          <span className="work-caption">{caption}</span>
         </div>
         <div className="work-selection handles" aria-hidden="true"><i /><i /><i /><i /><span className="size" /></div>
       </div>

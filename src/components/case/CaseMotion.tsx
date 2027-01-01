@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { scenes } from "@/components/work/scenes";
 import type { Scene } from "@/components/work/scenes/player";
 import type { Slug } from "@/content/projects";
 import { useMotion } from "@/lib/motion";
@@ -28,9 +27,9 @@ export function CaseMotion({ slug }: { slug: Slug }) {
       if (visible) scene?.play(); else scene?.pause();
     });
     seen.observe(host);
-    scenes[slug]().then(({ mount }) => {
+    import("@/components/work/scenes/studies").then(({ mount }) => {
       if (left) return;
-      scene = mount(host);
+      scene = mount(host, slug);
       if (visible) scene.play();
     }).catch(() => { /* The still picture stays. */ });
     return () => { left = true; seen.disconnect(); scene?.destroy(); };

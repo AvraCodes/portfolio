@@ -6,18 +6,20 @@ import { Case, Figure } from "@/components/case/Case";
 import { Steps } from "@/components/case/coco/Steps";
 import { Inbox, Resize, Split } from "@/components/case/toys";
 import { cases } from "@/content/cases";
-import { projects, type Slug } from "@/content/projects";
+import { number, projects, type Slug } from "@/content/projects";
 import { site } from "@/content/site";
+
+const fig = (slug: Slug, n: number) => `${number(projects.findIndex((project) => project.slug === slug) + 1)}.${n}`;
 
 // What sits between the three texts of each case.
 const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
   coco: [
-    <Figure key="1" id="01.1" title="Inbox stress test" note="Each setting is its own recorded run"><Inbox /></Figure>,
-    <Figure key="2" id="01.2" title="One message, six steps" note="Only steps 03 to 05 use a model"><Steps /></Figure>,
+    <Figure key="1" id={fig("coco", 1)} title="Inbox stress test" note="Each setting is its own recorded run"><Inbox /></Figure>,
+    <Figure key="2" id={fig("coco", 2)} title="One message, six steps" note="Only steps 03 to 05 use a model"><Steps /></Figure>,
   ],
   brewweb: [
-    <Figure key="1" id="05.1" title="Two clients, one frame" note="Drag the divider"><Split /></Figure>,
-    <Figure key="2" id="05.2" title="One site, three widths" note="Pull the edge of the window"><Resize /></Figure>,
+    <Figure key="1" id={fig("brewweb", 1)} title="Two clients, one frame" note="Drag the divider"><Split /></Figure>,
+    <Figure key="2" id={fig("brewweb", 2)} title="One site, three widths" note="Pull the edge of the window"><Resize /></Figure>,
   ],
 };
 

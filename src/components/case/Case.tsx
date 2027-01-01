@@ -48,7 +48,7 @@ export function Case({ project, study, first, second }: { project: Project; stud
       <a className="case-close button solid" href={`/#work-${project.slug}`}>Close <kbd>Esc</kbd></a>
       <header className="case-hero">
         <div className="case-media" role="img" aria-label={project.alt}><Scene slug={project.slug} first /></div>
-        <span className="case-caption">{project.name} / {project.caption}</span>
+        <span className="case-caption">{project.name} / Illustration</span>
         <p className="case-fig label">FIG. {number(index + 1)} — {project.type}</p>
         <h1>{project.name}</h1>
       </header>

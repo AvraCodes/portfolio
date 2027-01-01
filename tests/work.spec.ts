@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { projects } from "../src/content/projects";
+import { projects, shortName } from "../src/content/projects";
 
-test("every project opens, stacks and can be reached with the keyboard", async ({ page, isMobile }) => {
+test("every project opens, stacks and can be reached with the keyboard", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
@@ -9,10 +9,8 @@ test("every project opens, stacks and can be reached with the keyboard", async (
   await page.waitForSelector(".work-active");
   const cards = page.locator(".work-card"), anchors = page.locator(".work-target");
   await expect(cards).toHaveCount(projects.length);
-  if (!isMobile) {
-    await page.locator(".work-index a").first().click();
-    await expect.poll(() => anchors.first().evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(0);
-  }
+  await page.locator(".work-index a").first().click();
+  await expect.poll(() => anchors.first().evaluate((el) => Math.abs(Math.round(el.getBoundingClientRect().top)))).toBeLessThan(2);
   for (const [i, { slug, name }] of projects.entries()) {
     await anchors.nth(i).evaluate((el) => el.scrollIntoView());
     await expect(cards.nth(i)).toHaveAttribute("data-open", "");
@@ -46,9 +44,9 @@ test("projects show their pictures and links without animation", async ({ browse
       await expect.poll(() => card.locator("img").evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     }
     await page.locator(".work-link").last().click();
-    await expect(page.locator("main h1")).toHaveText("Alvyn");
-    await page.locator("main a").click();
-    await expect(page.locator("#work-alvyn + article")).toBeInViewport();
+    await expect(page.locator("main h1")).toHaveText(projects.at(-1)!.name);
+    await page.locator(`main a[href="/#work-${projects.at(-1)!.slug}"]`).click();
+    await expect(page.locator(`#work-${projects.at(-1)!.slug} + article`)).toBeInViewport();
     await context.close();
   }
 });
@@ -99,4 +97,20 @@ test("short screens scroll through the cards, and print shows everything", async
   for (const part of [".work-blurb", ".work-link", ".work-line span"])
     await expect(page.locator(".work-card").last().locator(part).first()).toHaveCSS("opacity", "1");
   await expect(page.locator(".work-card").last().locator(".work-line span").first()).toHaveCSS("transform", "none");
+});
+
+test("flying through the projects shows their words at once and always says where you are", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForSelector(".work-active");
+  const label = page.locator("body > .hud .hud-chapter, .hud:not(.intro .hud) .hud-chapter").last();
+  for (const i of [0, 3, 7, 2]) {
+    await page.locator(".work-target").nth(i).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 60)))));
+    const card = page.locator(".work-card").nth(i);
+    for (const part of [".work-blurb", ".work-link", ".work-spec div"]) await expect(card.locator(part).first()).toHaveCSS("opacity", "1", { timeout: 1 });
+    await expect(label).toHaveText(`Work 0${i + 1} / 08 — ${shortName(projects[i])}`);
+    await expect(page.locator(".hud-foot").last()).toHaveCSS("opacity", "1"); // also on the way down, when the nav hides
+  }
+  await page.locator("#about").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await expect(label).toContainText("/ 08 — About");
 });
