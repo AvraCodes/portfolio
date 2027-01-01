@@ -1,4 +1,4 @@
-// Every word and link on the site that is not tied to one project.
+// Name, links and metadata.
 export const site = {
   name: "Avra Paul",
   initials: "AP",
@@ -9,6 +9,5 @@ export const site = {
   github: "https://github.com/AvraCodes",
   linkedin: "https://www.linkedin.com/in/avra-paul-1924631b5/",
   resume: "/avra-paul-resume.pdf",
-  place: "KOL–BLR",
   coordinates: "KOL 22.57N 88.36E",
 };

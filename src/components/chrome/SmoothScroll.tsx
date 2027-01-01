@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { gsap, ScrollTrigger, useMotion } from "@/lib/motion";
+import { gsap, useMotion } from "@/lib/motion";
 
 export function SmoothScroll() {
   const motion = useMotion();
@@ -25,7 +25,6 @@ export function SmoothScroll() {
       },
     });
     const tick = (time: number) => lenis.raf(time * 1000);
-    lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(tick, false, true); // first in line, so everything else draws this frame's position
     gsap.ticker.lagSmoothing(0);
     return () => {

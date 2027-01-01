@@ -62,9 +62,6 @@
   transform: translateX(-50%);
 }
 .intro-box { position: absolute; left: 50%; top: 50%; border: 1px solid var(--lavender); transform: translate(-50%, -50%); visibility: hidden; }
-.intro-box i { position: absolute; width: 7px; height: 7px; margin: -4px; background: var(--canvas); border: 1px solid var(--lavender); }
-.intro-box i:nth-of-type(2), .intro-box i:nth-of-type(4) { right: 0; }
-.intro-box i:nth-of-type(3), .intro-box i:nth-of-type(4) { bottom: 0; }
 .intro-box span { position: absolute; left: 50%; top: calc(100% + 10px); padding: 3px 8px; background: var(--canvas); color: var(--ink); letter-spacing: 0; transform: translateX(-50%); white-space: nowrap; }
 
 @media (max-width: 760px) and (orientation: portrait) {

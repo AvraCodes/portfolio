@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-ScrollTrigger.config({ ignoreMobileResize: true });
+gsap.registerPlugin(useGSAP);
 
-export { gsap, ScrollTrigger, useGSAP };
+export { gsap, useGSAP };
 
 // The visitor's choice wins over the system setting, and lasts between visits.
 const KEY = "motion";

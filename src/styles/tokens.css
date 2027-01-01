@@ -2,6 +2,7 @@
   --night-edge: #0c0815;
   --night: #140c23;
   --night-glow: #1b112f;
+  --stage: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .65 0 0 0 0 1 0 0 0 .11 -.035'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 32% 28%, var(--night-glow), var(--night) 38%, var(--night-edge)); /* film grain over the dark room */
   --canvas: #edecf1;
   --figure: #e8e6f0;
   --ink: #0b0911;

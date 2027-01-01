@@ -92,7 +92,7 @@ export function Portrait() {
   return (
     <figure className="portrait">
       <figcaption><span className="tag">{site.name} / Portrait</span><span>Kolkata, IN</span></figcaption>
-      <div className="selection" ref={frame} data-tip="@AvraCodes">
+      <div className="selection handles" ref={frame} data-tip="@AvraCodes">
         <div className="portrait-clip" data-reveal="clip">
           <Image className="portrait-sky" src="/about/sky.webp" alt="" fill sizes="(max-width: 760px) 100vw, 40vw" />
           <Image src="/about/me.webp" alt="Avra Paul in sunglasses and a padded vest, looking down at the camera under a cloudy sky" fill sizes="(max-width: 760px) 100vw, 34vw" />

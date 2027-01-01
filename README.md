@@ -23,7 +23,7 @@ npm run dev
 |---|---|
 | `src/app` | routes |
 | `src/components` | one folder per section |
-| `src/content` | all copy and links |
+| `src/content` | links, lists and longer copy; short headlines sit in their component |
 | `src/styles` | design tokens and one stylesheet per section |
 | `docs` | the redesign plan |
 
