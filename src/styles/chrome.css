@@ -98,9 +98,11 @@
   background: currentColor;
 }
 .nav > nav { display: flex; gap: 28px; }
-.nav > nav a, .nav-motion { position: relative; }
+.nav { pointer-events: none; } /* the empty part lets clicks through to the page */
+.nav > * { pointer-events: auto; }
+.nav > nav a, .nav-motion, .nav-sound { position: relative; }
 /* A taller hit area than the 12px text, without moving anything. */
-.nav > nav a::before, .nav-motion::before { content: ""; position: absolute; inset: -14px -10px; }
+.nav > nav a::before, .nav-motion::before, .nav-sound::before { content: ""; position: absolute; inset: -14px -10px; }
 .nav > nav a::after {
   content: "";
   position: absolute;
@@ -112,8 +114,17 @@
   transition: transform 0.5s var(--out);
 }
 .nav > nav a:hover::after, .nav > nav a:focus-visible::after { transform: none; transform-origin: 0 0; }
-.nav-motion { font: inherit; letter-spacing: inherit; text-transform: inherit; }
-.nav-motion span { display: inline-block; min-width: 3ch; text-align: left; }
+.nav-motion, .nav-sound { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.nav-sound { display: flex; align-items: center; gap: 10px; }
+.nav-sound i { display: flex; align-items: end; gap: 2px; height: 11px; }
+.nav-sound b { width: 2px; height: 100%; background: currentColor; transform: scaleY(var(--h, 0.45)); transform-origin: 0 100%; }
+.nav-sound[aria-pressed="false"] i { opacity: 0.55; }
+[data-motion="on"] .nav-sound[aria-pressed="true"] b { animation: nav-bars 0.9s var(--d, 0s) ease-in-out infinite alternate; }
+.nav-sound b:nth-child(2) { --h: 0.9; --d: -0.5s; }
+.nav-sound b:nth-child(3) { --h: 0.3; --d: -1.2s; }
+.nav-sound b:nth-child(4) { --h: 0.65; --d: -0.75s; }
+@keyframes nav-bars { from { transform: scaleY(0.2); } to { transform: none; } }
+.nav-motion span, .nav-sound span span { display: inline-block; min-width: calc(3ch + 0.3em); text-align: left; } /* "off" and its letter spacing, so the row stays still */
 .nav-motion i {
   display: inline-block;
   width: 7px;
@@ -137,6 +148,9 @@
   .hud-foot { justify-content: space-between; left: 20px; right: 20px; bottom: 22px; padding-bottom: 10px; }
   .nav { left: 20px; right: 20px; top: 26px; }
   .nav > nav { display: none; }
+  .nav { gap: 20px; }
+  .nav-sound > span { position: absolute; clip-path: inset(50%); white-space: nowrap; } /* the bars alone fit */
+  .nav-sound i { height: 14px; }
 }
 
 /* Cursor */
@@ -212,8 +226,8 @@ html:has(.menu[open]) { overflow: hidden; }
 [data-motion="off"] .menu, [data-motion="off"] .menu b { transition: none; animation: none; }
 @media (max-width: 760px) { .menu-open { display: block; } .nav { gap: 18px; } }
 
-/* Without JavaScript the menu and the motion switch cannot work, so the plain links stay. */
+/* Without JavaScript the menu and the switches cannot work, so the plain links stay. */
 @media (scripting: none) {
-  .menu-open, .nav-motion { display: none; }
+  .menu-open, .nav-motion, .nav-sound { display: none; }
   .nav > nav { display: flex; gap: min(28px, 4vw); }
 }

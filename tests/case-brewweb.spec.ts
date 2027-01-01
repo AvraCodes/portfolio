@@ -27,7 +27,8 @@ test("the window snaps to the nearest captured width and says what changed", asy
   await expect(page.getByText("The globe takes the screen.")).toBeVisible();
   await page.locator(".resize-stage").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await page.waitForTimeout(2500); // the opening move and the change of width
-  const stage = (await page.locator(".resize-stage").boundingBox())!, box = (await pane.boundingBox())!;
+  const stage = (await page.locator(".resize-stage").boundingBox())!;
+  let box = (await pane.boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2); // a click alone changes nothing
   await expect(screen.getByRole("button", { name: "Phone" })).toHaveAttribute("aria-pressed", "true");
   const pull = async (from: number, to: number) => {
@@ -44,6 +45,8 @@ test("the window snaps to the nearest captured width and says what changed", asy
   if (isMobile) return;
   await screen.getByRole("button", { name: "Phone" }).click();
   await expect.poll(width).toBe("390");
+  await pane.scrollIntoViewIfNeeded(); // the click may have scrolled the page
+  box = (await pane.boundingBox())!;
   await pull(box.x + 3, stage.x + 2);
   await expect(screen.getByRole("button", { name: "Desktop" })).toHaveAttribute("aria-pressed", "true");
 });

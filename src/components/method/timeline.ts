@@ -1,4 +1,5 @@
 import { gsap } from "@/lib/motion";
+import { play } from "@/lib/sound";
 import { method } from "@/content/method";
 
 // The authored edit lasts 21.55 units. Insert six pauses without moving the edit points.
@@ -34,6 +35,7 @@ export function direct(root: HTMLElement) {
       const fraction = Math.min(1, progress / .306);
       const count = Math.min(51, Math.floor(52 * fraction));
       if (number.textContent !== String(count + 1).padStart(2,"0")) {
+        if (count >= Number(number.textContent)) play("tick"); // only on the way forward
         number.textContent = String(count + 1).padStart(2,"0");
         tool.textContent = names[count % (names.length/2)];
       }
