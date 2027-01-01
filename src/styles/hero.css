@@ -151,7 +151,7 @@
 }
 .hero-role li[data-on]::before { background: var(--lavender); border-color: var(--lavender); }
 
-@media (max-width: 1100px) { .hero-offers { display: grid; gap: 4px; } }
+@media (max-width: 1439px) { .hero-offers { display: grid; gap: 4px; } }
 
 /* Too small for the cards' text: logos only. */
 @media (max-width: 760px), (max-height: 560px) {
@@ -162,7 +162,7 @@
   .tool > div::after { top: 5px; right: 5px; width: 4px; height: 4px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (orientation: portrait) {
   .hero { --head: min(69.2vw, 36svh); --x: 62.3vw; --y: 19svh; height: 200lvh; }
   .hero-type .word { display: table; }
   .hero-type .word + .word { margin-left: 0; }
@@ -183,7 +183,7 @@
 }
 
 /* Landscape phones */
-@media (min-width: 761px) and (max-height: 560px) {
+@media (max-height: 560px) and (orientation: landscape) {
   .hero-corners, .hero-im { display: none; }
   .hero-offers { top: 76px; }
   .hero-type { font-size: 10vw; }

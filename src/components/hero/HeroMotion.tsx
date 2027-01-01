@@ -33,15 +33,16 @@ export function HeroMotion() {
     const stage = one(".hero-stage"), ui = one(".hero-ui"), rest = one(".hero-rest"), role = one(".hero-role");
     const figures = all<SVGElement>(".hero-figure"), light = one(".hero-light"), rim = one<SVGCircleElement>(".hero-rim circle");
     const grid = one(".hero-grid"), floor = one(".hero-floor"), ring = one(".hero-ring"), cards = all(".tool");
-    const dot = one(".hero-dot"), offers = all(".hero-offers li"), tags = all(".hero-role li");
+    const dot = one(".hero-dot"), offers = all(".hero-offers li"), sentence = all("[data-line=line]"), tags = all(".hero-role li");
     const root = document.documentElement;
 
-    let W = 0, H = 0, top = 0, run = 1, head = 0, mobile = false, poses = POSES.desktop;
+    let W = 0, H = 0, reach = 0, top = 0, run = 1, head = 0, mobile = false, poses = POSES.desktop;
     const measure = () => {
-      mobile = innerWidth <= 760;
+      mobile = matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
       poses = mobile ? POSES.mobile : POSES.desktop;
       W = stage.clientWidth;
       H = ui.clientHeight;
+      reach = Math.hypot(W, stage.clientHeight);
       top = section.offsetTop;
       run = section.offsetHeight - stage.offsetHeight;
       head = figures[0].getBoundingClientRect().width / 3 / (new DOMMatrix(getComputedStyle(figures[0]).transform).a || 1) / RASTER;
@@ -81,7 +82,7 @@ export function HeroMotion() {
         grid.style.opacity = String(1 - a);
         floor.style.opacity = String(a * (1 - b));
 
-        const wipe = part(p, 0.35, 0.53), r = wipe ** 1.7 * Math.hypot(W, stage.clientHeight);
+        const wipe = part(p, 0.35, 0.53), r = wipe ** 1.7 * reach;
         const cx = W * (mobile ? 0.54 : 0.36), cy = H * (mobile ? 0.64 : 0.35);
         light.style.visibility = wipe ? "visible" : "hidden";
         light.style.clipPath = wipe < 1 ? `circle(${r}px at ${cx}px ${cy}px)` : "none";
@@ -91,7 +92,7 @@ export function HeroMotion() {
         rise("name", 1, part(p, 0.04, 0.15));
         rise("data", part(p, 0.155, 0.28), part(p, 0.37, 0.45));
         rise("ai", part(p, 0.47, 0.59), 0);
-        all("[data-line=line]").forEach((line) => { line.style.opacity = String(1 - part(p, 0.01, 0.07)); });
+        sentence.forEach((line) => { line.style.opacity = String(1 - part(p, 0.01, 0.07)); });
         dot.style.transform = `scale(${part(p, 0.25, 0.28) * (1 - part(p, 0.36, 0.39))})`;
 
         const ui = 1 - part(p, 0, 0.167);
@@ -127,9 +128,8 @@ export function HeroMotion() {
     const tick = (_: number, ms: number) => {
       const moved = scrollY - scrolled, dt = Math.min(ms, 50) / 1000;
       scrolled = scrollY;
-      const share = (scrollY - top) / run;
-      if (share > 1.5) return;
-      let p = toProgress(clamp(0, 1, share));
+      if (scrollY > top + run + H) return; // scrolled out of view
+      let p = toProgress(clamp(0, 1, (scrollY - top) / run));
       if (!motion) {
         p = p < 0.1 ? 0 : p < 0.45 ? 0.3 : 1; // three still pictures
         if (p !== drawn) draw(p);
