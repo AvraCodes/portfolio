@@ -53,7 +53,8 @@ export function HeroMotion() {
       const size = parseFloat(getComputedStyle(line).fontSize);
       dot.style.cssText = `left:${line.offsetLeft + word.offsetLeft + word.offsetWidth + size * 0.02}px;top:${line.offsetTop + word.offsetTop + size * 0.69}px;width:${size * 0.14}px;height:${size * 0.14}px`;
       const box = one(".hero-type.difference .hero-name").getBoundingClientRect();
-      name = { left: box.left, right: box.right, top: box.top + scrollY, bottom: box.bottom + scrollY };
+      const above = stage.getBoundingClientRect().top;
+      name = { left: box.left, right: box.right, top: box.top - above, bottom: box.bottom - above }; // the stage is pinned to the top whenever this is used
       // On narrow, tall screens the head comes down to meet the headline. hero.css does the same for the first pose.
       const meet = (w: number, y: number) => (mobile ? y : Math.max(y, 0.541 - (0.92 * w * head) / H));
       poses = poses.map((pose, i) => (i === 1 ? pose : { ...pose, y: meet(pose.w, pose.y) }));
@@ -175,7 +176,7 @@ export function HeroMotion() {
       pointer.x = (event.clientX / W) * 2 - 1;
       pointer.y = (event.clientY / H) * 2 - 1;
       pointer.over = !!(event.target as Element).closest?.(".tool");
-      const onName = drawn < 0.04 && event.clientX > name.left && event.clientX < name.right && event.clientY > name.top - scrollY && event.clientY < name.bottom - scrollY;
+      const onName = drawn < 0.04 && event.clientX > name.left && event.clientX < name.right && event.clientY > name.top && event.clientY < name.bottom;
       if (onName && !pointer.onName && motion && event.timeStamp - lastGlitch > 900) { glitch = 0.18; lastGlitch = event.timeStamp; }
       pointer.onName = onName;
     };

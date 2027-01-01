@@ -16,7 +16,7 @@ export function Cursor() {
     const [cross, box] = root.current!.children as unknown as HTMLElement[];
     const readout = cross.querySelector("span")!, size = box.querySelector("span")!;
     const mouse = { x: 0, y: 0 }, at = { x: 0, y: 0, w: 0, h: 0 };
-    let target: HTMLElement | null = null, pull = { x: 0, y: 0 }, pressed = false, open = 0;
+    let target: HTMLElement | null = null, pull = { x: 0, y: 0 }, pressed = false, open = 0, wait = 0;
 
     const release = () => {
       if (target?.matches(".button")) target.style.translate = "";
@@ -32,8 +32,10 @@ export function Cursor() {
       const box = next.getBoundingClientRect(); // the fill starts from the side the pointer came in
       next.style.setProperty("--side", mouse.x > box.left + box.width / 2 ? "100%" : "0%");
     };
+    const hide = () => { aim(null); delete html.dataset.cursor; };
     const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+      // A pen or finger brings its own pointer, and an open dialog covers this one.
+      if (event.pointerType !== "mouse" || (event.target as Element).closest?.("dialog")) return hide();
       html.dataset.cursor = "on"; // the real pointer hides only once this one is known to work
       mouse.x = event.clientX;
       mouse.y = event.clientY;
@@ -48,7 +50,13 @@ export function Cursor() {
       }
     };
     const tick = (_: number, ms: number) => {
-      if (target && !target.isConnected) aim(null);
+      // Things also move, scroll away or get covered under a still mouse.
+      if (html.dataset.cursor && (wait -= ms) < 0) {
+        wait = 100;
+        const under = document.elementFromPoint(mouse.x, mouse.y);
+        if (under?.closest("dialog")) hide();
+        else aim(under?.closest<HTMLElement>(TARGETS) ?? null);
+      }
       const ease = 1 - Math.exp((-20 * Math.min(ms, 50)) / 1000);
       open += ((target ? 1 : 0) - open) * ease;
       if (open < 0.01 && !target) { box.style.visibility = "hidden"; return; }
@@ -67,7 +75,7 @@ export function Cursor() {
     addEventListener("pointermove", move, { passive: true, signal });
     addEventListener("pointerdown", () => { pressed = true; }, { signal });
     addEventListener("pointerup", () => { pressed = false; }, { signal });
-    html.addEventListener("pointerleave", () => { aim(null); delete html.dataset.cursor; }, { signal });
+    html.addEventListener("pointerleave", hide, { signal });
     gsap.ticker.add(tick);
     return () => {
       listeners.abort();
