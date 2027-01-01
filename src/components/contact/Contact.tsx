@@ -35,7 +35,6 @@ export function Contact() {
         <p className="closing-line label">Build it <span aria-hidden="true">×</span> Break it</p>
         <div className="footer-row label">
           <p>© {new Date().getFullYear()} {site.name}</p>
-          <p>Design inspired by <a href="https://diegogomes.nl/" target="_blank" rel="noopener">Diego Gomes</a></p>
           <Clock />
           <a href="#identity">Back to top <span aria-hidden="true">↑</span></a>
         </div>
