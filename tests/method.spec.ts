@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { tools } from "../src/content/tools";
 
 test("the five edits scrub in both directions and release on motion off", async ({page}) => {
   const errors: string[] = [];
@@ -51,7 +52,7 @@ for (const mode of ["no script","reduced"] as const) {
       const bounds=await headings.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect()));
       for(let i=1;i<5;i++) expect(bounds[i].top).toBeGreaterThan(bounds[i-1].bottom);
       await expect(page.locator("#services a")).toHaveCount(5);
-      await expect(page.locator(".services-tool")).toHaveCount(11);
+      await expect(page.locator(".services-tool")).toHaveCount(tools.length);
       await expect(page.locator(".method-cursor")).toBeHidden();
     });
   });

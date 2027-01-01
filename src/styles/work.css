@@ -156,3 +156,5 @@
   .work-active .work-card .work-clip { clip-path: none; }
   .work-active :is(.work-line span, .work-spec div, .work-blurb, .work-link) { opacity: 1 !important; transform: none !important; }
 }
+
+@media print { .work-section { margin-top: 0; } } /* on paper the hero is not pinned under it */

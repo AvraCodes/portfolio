@@ -3,6 +3,6 @@ export const method = {
   models: "MODELS COME AND GO.", week: "Week",
   rigour: "RIGOUR", stays: "STAYS", lock: "Lock", locked: "Locked",
   before: "DATA", after: "AI", job: "ENGINEER", lead: "CALL ME AN",
-  prompt: "Anyone can call an API.", check: "Few check the", answer: "ANSWER",
-  quick: "The model makes it quick.", sure: "I make sure it’s", right: "RIGHT",
+  prompt: "Anyone can prompt.", check: "Few can see what broke,", why: "understand why, and", answer: "debug it",
+  quick: "The machines make it fast.", sure: "I make it", right: "WORK",
 };

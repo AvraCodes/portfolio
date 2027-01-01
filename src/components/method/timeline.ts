@@ -98,7 +98,7 @@ export function direct(root: HTMLElement) {
     move(select.x+select.w,select.y+select.h,4.05,.7);
     move(button.x+button.w*.58,button.y+button.h*.68,4.77,.48);
     click(5.25);
-    tl.to(one("cursor .tag"),{y:-56,duration:.22},4.83)
+    tl.to(one("cursor .tag"),{y:-65,duration:.22},4.83)
       .to(one("cursor .tag"),{y:0,duration:.3},6.25);
     move(w*.76,h*.77,5.85,.89);
 
@@ -173,6 +173,6 @@ export function direct(root: HTMLElement) {
     label.textContent=method.locked;
     roll.style.transform="";
     number.textContent="52";
-    tool.textContent=names[7];
+    tool.textContent=names[51 % (names.length / 2)];
   };
 }

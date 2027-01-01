@@ -15,6 +15,7 @@ export function Nav() {
       <nav aria-label="Main">
         {navLinks.map(({ id, name }) => <a key={id} href={`/#${id}`}>{name}</a>)}
       </nav>
+      <a className="nav-resume" href={site.resume} target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
       <button className="nav-motion" type="button" aria-pressed={motion} onClick={() => setMotion(!motion)}>
         <i aria-hidden="true" />Motion <span aria-hidden="true" />
       </button>

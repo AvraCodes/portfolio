@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { tools } from "../src/content/tools";
 
 test("service links work by keyboard, with a mouse-only trail",async ({page,hasTouch})=>{
   const problems:string[]=[];
@@ -7,7 +8,7 @@ test("service links work by keyboard, with a mouse-only trail",async ({page,hasT
   await page.goto("/#services",{waitUntil:"networkidle"});
   const list=page.locator(".services-list");
   await list.evaluate(el=>el.scrollIntoView());
-  await expect(page.locator(".services-tool")).toHaveCount(22);
+  await expect(page.locator(".services-tool")).toHaveCount(tools.length * 2);
   const rows=list.getByRole("link");
   const slugs=["coco","skynet","alvyn","adrian","sidestep"];
   await rows.first().focus();
@@ -42,7 +43,7 @@ test("section widths including landscape phone", async ({page},info)=>{
   for(const [width,height] of [[360,780],[768,1024],[1024,768],[1366,768],[1920,1080],[844,390]]){
     await page.setViewportSize({width,height});
     await page.locator("#services").evaluate(el=>el.scrollIntoView());
-    await expect(page.locator(".services-tool")).toHaveCount(22);
+    await expect(page.locator(".services-tool")).toHaveCount(tools.length * 2);
     const result=await page.evaluate(()=>({
       overflow:document.documentElement.scrollWidth>innerWidth,
       clipped:Array.from(document.querySelectorAll(".services-line")).filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.textContent)

@@ -164,10 +164,11 @@ html:not([data-motion]) .hud-foot { display: none; }
 [data-cursor="on"], [data-cursor="on"] * { cursor: none; }
 [data-cursor="on"] .cursor-cross { visibility: visible; }
 .cursor-cross { mix-blend-mode: difference; color: #fff; }
-.cursor-cross::before, .cursor-cross::after { content: ""; position: absolute; background: currentColor; transition: scale 0.4s var(--out); }
+.cursor-cross::before, .cursor-cross::after { content: ""; position: absolute; background: currentColor; transition: scale .4s var(--out), rotate .16s var(--out); }
 .cursor-cross::before { width: 19px; height: 1px; left: -9px; top: 0; }
 .cursor-cross::after { width: 1px; height: 19px; left: 0; top: -9px; }
 [data-aim] .cursor-cross::before, [data-aim] .cursor-cross::after { scale: 0.45; }
+.cursor .cursor-cross[data-pressed]::before, .cursor .cursor-cross[data-pressed]::after { rotate: 45deg; scale: 1; transition-duration: .09s; }
 .cursor-cross span { position: absolute; left: 14px; top: 10px; white-space: nowrap; letter-spacing: 0.02em; opacity: 0.7; transition: opacity 0.2s; }
 [data-aim] .cursor-cross span { opacity: 0; }
 .cursor-cross[data-tipped] { mix-blend-mode: normal; }
@@ -178,7 +179,7 @@ html:not([data-motion]) .hud-foot { display: none; }
 .cursor-box span { position: absolute; left: 50%; top: calc(100% + 8px); padding: 2px 7px; background: var(--canvas); color: var(--ink); letter-spacing: 0; white-space: nowrap; transform: translateX(-50%); }
 
 /* Menu, phones only */
-.menu-open { display: none; }
+.menu-open { display: none; white-space: nowrap; }
 .menu-open i, .menu-close i {
   display: inline-block;
   width: 18px;
@@ -236,4 +237,25 @@ html:has(.menu[open]) { overflow: hidden; }
 @media (scripting: none) {
   .menu-open, .nav-motion, .nav-sound { display: none; }
   .nav > nav { display: flex; gap: min(28px, 4vw); }
+}
+
+.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid currentColor;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+.nav-resume:is(:hover,:focus-visible) { color: var(--ink); background: var(--canvas); border-color: var(--canvas); }
+@media (max-width: 760px) {
+  .nav-resume { gap: 5px; padding: 6px 8px; }
+  .nav { gap: clamp(9px,3.4vw,18px); }
+}
+@media (max-width: 370px) {
+  .nav-motion { white-space: nowrap; }
+  .nav-motion span, .nav-resume span { display: none; }
+}
+@media (max-width: 760px) and (scripting: none) {
+  .nav-resume { position: absolute; right: 0; top: 34px; }
 }
