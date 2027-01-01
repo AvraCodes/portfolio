@@ -98,6 +98,8 @@
   background: currentColor;
 }
 .nav > nav { display: flex; gap: 28px; }
+.nav { pointer-events: none; } /* the empty part lets clicks through to the page */
+.nav > * { pointer-events: auto; }
 .nav > nav a, .nav-motion, .nav-sound { position: relative; }
 /* A taller hit area than the 12px text, without moving anything. */
 .nav > nav a::before, .nav-motion::before, .nav-sound::before { content: ""; position: absolute; inset: -14px -10px; }

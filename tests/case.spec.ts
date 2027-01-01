@@ -48,3 +48,12 @@ test("a case reads in full without scripts, and fits every width", async ({ brow
     await context.close();
   }
 });
+
+test("the empty part of the nav lets clicks through to the page", async ({ page }) => {
+  await page.goto("/work/coco");
+  const through = await page.locator(".nav").evaluate((nav) => {
+    const box = nav.getBoundingClientRect(), first = [...nav.children].find((child) => child.getBoundingClientRect().width)!.getBoundingClientRect();
+    return !nav.contains(document.elementFromPoint((box.left + first.left) / 2, box.top + box.height / 2));
+  });
+  expect(through).toBe(true);
+});
