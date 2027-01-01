@@ -12,9 +12,9 @@
 .case::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 60; height: 130px; background: linear-gradient(var(--night-edge) 45%, transparent); pointer-events: none; animation: case-scrim linear both; animation-timeline: scroll(); animation-range: 0 60vh; }
 @keyframes case-scrim { from { opacity: 0; } }
 /* A case has its own way out, so the site's bar and frame step aside. */
-body:has(.case) :is(.hud, .nav > :not(.nav-motion)) { display: none; }
-body:has(.case) .nav { justify-content: flex-end; transform: none; opacity: 1; mix-blend-mode: normal; }
-body:has(.case) .nav-motion { padding: 10px 13px; border: 1px solid rgb(255 255 255 / 0.35); background: var(--night-edge); }
+body:has(.case) :is(.hud, .nav > :not(.nav-motion, .nav-sound)) { display: none; }
+body:has(.case) .nav { justify-content: flex-end; align-items: stretch; gap: 8px; transform: none; opacity: 1; mix-blend-mode: normal; }
+body:has(.case) :is(.nav-motion, .nav-sound) { padding: 10px 13px; border: 1px solid rgb(255 255 255 / 0.35); background: var(--night-edge); }
 .case-close { position: fixed; z-index: 71; top: calc(var(--frame) + 20px); left: 50%; margin-left: -4.6em; }
 .case-close kbd { padding: 4px 6px; border: 1px solid currentColor; font: inherit; font-size: 0.85em; opacity: 0.7; }
 
@@ -65,7 +65,7 @@ body:has(.case) .nav-motion { padding: 10px 13px; border: 1px solid rgb(255 255 
   .case-close { left: var(--margin); margin-left: 0; top: 14px; }
   .case-close kbd { display: none; }
   body:has(.case) .nav { right: 16px; top: 14px; }
-  body:has(.case) .nav-motion { padding: 12px 12px 11px; }
+  body:has(.case) :is(.nav-motion, .nav-sound) { padding: 12px 12px 11px; }
   .case-hero { padding-bottom: 7svh; }
   .case-media { inset: 92px 0 auto; height: 54svh; mask-image: linear-gradient(transparent, #000 12%, #000 75%, transparent); }
   .case-caption { inset: 84px auto auto var(--margin); }

@@ -48,6 +48,7 @@ export function Hud() {
 
       const next = `${now.number} / 08 — ${now.name}`;
       if (next === label) return;
+      root.dataset.chapter = now.number; // the sound changes its chord with it
       const first = !label;
       label = next;
       scramble?.kill();
@@ -69,6 +70,7 @@ export function Hud() {
       removeEventListener("resize", resize);
       scramble?.kill();
       delete root.dataset.chrome;
+      delete root.dataset.chapter;
     };
   }, []);
 
