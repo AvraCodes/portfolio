@@ -1,6 +1,6 @@
 # Avra Paul, portfolio
 
-The portfolio of Avra Paul, data scientist and AI engineer. Live at [portfolioavra.vercel.app](https://portfolioavra.vercel.app).
+The portfolio of Avra Paul, AI engineer. Live at [portfolioavra.vercel.app](https://portfolioavra.vercel.app).
 
 Design inspired by [Diego Gomes](https://diegogomes.nl). All code, copy and media here are original.
 

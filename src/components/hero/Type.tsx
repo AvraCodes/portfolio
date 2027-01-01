@@ -1,7 +1,7 @@
 import { silhouette } from "./silhouette";
 
 // Letters are separate boxes so they can rise one by one, which switches the font's own kerning off.
-const KERN: Record<string, number> = { AV: -0.075, VR: -0.02, RA: -0.01, PA: -0.07, AU: -0.01, AT: -0.085, TA: -0.085 };
+const KERN: Record<string, number> = { AV: -0.075, VR: -0.02, RA: -0.01, PA: -0.07, AU: -0.01, " I": -0.03 };
 
 export function Line({ id, words }: { id: string; words: string[] }) {
   return (
@@ -9,7 +9,7 @@ export function Line({ id, words }: { id: string; words: string[] }) {
       {words.map((word) => (
         <span className="word" key={word}>
           {[...word].map((letter, i) => (
-            <span className="letter" key={i} style={{ marginLeft: `${KERN[word[i - 1] + letter] ?? 0}em` }}>{letter}</span>
+            <span className="letter" key={i} style={{ marginLeft: `${KERN[word[i - 1] + letter] ?? 0}em` }}>{letter === " " ? "\u00a0" : letter}</span>
           ))}
         </span>
       ))}

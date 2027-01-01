@@ -23,8 +23,8 @@
   position: absolute;
   inset: 0 -100% -60%;
   background:
-    repeating-linear-gradient(90deg, rgb(180 161 251 / 0.2) 0 1px, transparent 1px 90px),
-    repeating-linear-gradient(rgb(180 161 251 / 0.2) 0 1px, transparent 1px 90px);
+    repeating-linear-gradient(90deg, rgb(180 161 251 / 0.22) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(rgb(180 161 251 / 0.22) 0 1px, transparent 1px 44px);
   transform: rotateX(68deg);
   transform-origin: 50% 0;
   mask-image: linear-gradient(transparent, #000 60%);
@@ -92,9 +92,9 @@
 .letter { display: inline-block; }
 .hero-im { left: 13.7vw; top: calc(54.1svh - 7.9vw); font-size: 2.6vw; letter-spacing: 0; text-transform: uppercase; }
 .hero-name { left: 13.5vw; top: calc(54.1svh - 5.75vw); }
-.hero-data { left: 5.4vw; top: 27.5svh; visibility: hidden; }
-.hero-data .word { display: table; }
-.hero-data .word + .word { margin-left: 0.74em; }
+.hero-build { left: 5.4vw; top: 27.5svh; visibility: hidden; }
+.hero-build .word { display: table; }
+.hero-build .word + .word { margin-left: 0.74em; }
 .hero-ai { left: 7.2vw; top: calc(56.2svh - 5.75vw); font-size: 13.5vw; visibility: hidden; }
 .hero-line {
   left: var(--margin);
@@ -102,7 +102,7 @@
   font: 500 clamp(18px, 1.55vw, 30px) / 1.16 var(--sans);
   letter-spacing: -0.018em;
 }
-.hero-dot { position: absolute; background: var(--lavender); transform: scale(0); }
+.hero-dot { position: absolute; background: var(--lavender); scale: 0; }
 
 .hero-ui { position: absolute; inset: 0 0 auto; height: 100svh; pointer-events: none; }
 .hero-ui a { pointer-events: auto; }
@@ -169,18 +169,20 @@
   .hero-type .word + .word { margin-left: 0; }
   .hero-im { left: 34px; top: calc(33.5svh - 26px); font-size: 20px; }
   .hero-name { left: 30px; top: 33.8svh; font-size: 27vw; }
-  .hero-data { left: 28px; top: 30.2svh; font-size: 17vw; }
+  .hero-build { left: 28px; top: 30.2svh; font-size: 17vw; }
   .hero-ai { left: 0; right: 0; top: 46svh; font-size: 17.4vw; }
   .hero-ai .word { margin-inline: auto !important; }
   .hero-line { bottom: calc(100lvh - 100svh + 122px); font-size: 17px; }
   .hero-dot, .hero-corners { display: none; }
   .hero-offers { top: 74px; display: grid; gap: 4px; justify-items: start; }
   .hero-offers li::after { inset: -1px -7px; }
-  .hero-actions { left: 16px; right: 16px; bottom: 62px; }
-  .hero-actions .button { flex: 1; }
+  .tool { --c: 54px; }
+  .hero-actions { left: 16px; right: 16px; bottom: 62px; gap: min(18px, 3vw); }
+  .hero-actions .button { flex: 1; padding-inline: 8px; white-space: nowrap; }
   .hero-role p { top: 70px; }
-  .hero-role ul { left: 16px; right: 16px; top: 130px; display: flex; flex-wrap: wrap; gap: 5px; letter-spacing: 0.02em; }
-  .hero-role li { padding: 2px 7px; border: 1px solid rgb(11 9 17 / 0.2); }
+  .hero-role ul { left: 16px; right: 16px; top: 130px; display: flex; flex-wrap: wrap; gap: 5px; font-size: 10.5px; letter-spacing: 0.02em; }
+  .hero-role li::before { width: 5px; height: 5px; margin: 0; }
+  .hero-role li { display: flex; flex-direction: row-reverse; align-items: center; gap: 7px; padding: 3px 6px; border: 1px solid rgb(11 9 17 / 0.2); }
 }
 
 /* Landscape phones */
@@ -189,7 +191,7 @@
   .hero-offers { top: 76px; }
   .hero-type { font-size: 10vw; }
   .hero-name { left: 23vw; top: 38svh; }
-  .hero-data { left: 12vw; top: 24svh; }
+  .hero-build { left: 12vw; top: 24svh; }
   .hero-ai { left: 20vw; top: 50svh; font-size: 10vw; }
   .hero-line { bottom: calc(100lvh - 100svh + var(--frame) + 48px); }
   .hero-actions { bottom: calc(var(--frame) + 48px); }

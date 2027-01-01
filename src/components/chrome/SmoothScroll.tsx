@@ -26,7 +26,7 @@ export function SmoothScroll() {
     });
     const tick = (time: number) => lenis.raf(time * 1000);
     lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(tick);
+    gsap.ticker.add(tick, false, true); // first in line, so everything else draws this frame's position
     gsap.ticker.lagSmoothing(0);
     return () => {
       gsap.ticker.remove(tick);

@@ -98,3 +98,19 @@ test("the page still appears if the scripts never load", async ({ page }) => {
   await expect(page.locator(".intro-hello")).toBeHidden();
   await page.getByRole("link", { name: "See the work" }).click({ trial: true });
 });
+
+test("the phone menu opens, traps focus and closes", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phones only");
+  await page.addInitScript(returning);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Menu" }).tap();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByRole("link", { name: "Contact" })).toBeVisible();
+  for (let i = 0; i < 12; i++) await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest("dialog"))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await page.getByRole("button", { name: "Menu" }).tap();
+  await menu.getByRole("link", { name: "Work" }).tap();
+  await expect(menu).toBeHidden();
+});
