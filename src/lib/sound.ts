@@ -7,7 +7,7 @@ import type { createSynth, Shot } from "./synth";
 const KEY = "sound";
 const listeners = new Set<() => void>();
 let on: boolean | undefined, context: AudioContext | undefined, sleep = 0;
-let synth: ReturnType<typeof createSynth> | undefined;
+let synth: ReturnType<typeof createSynth> | undefined, loading: Promise<ReturnType<typeof createSynth>> | undefined;
 
 export function soundOn() {
   if (on === undefined) {
@@ -19,12 +19,20 @@ export function soundOn() {
 /** Call this from a click or a key press. */
 export async function wake() {
   clearTimeout(sleep);
-  context ??= new AudioContext();
-  context.resume();
-  synth ??= (await import("./synth")).createSynth(context);
-  synth.level(soundOn() ? 1 : 0);
-  return synth;
+  const ctx = (context ??= new AudioContext());
+  ctx.resume();
+  loading ??= import("./synth").then(({ createSynth }) => (synth = createSynth(ctx)));
+  try {
+    const ready = await loading;
+    ready.level(soundOn() ? 1 : 0);
+    return ready;
+  } catch (error) {
+    loading = undefined; // so the next try loads it again
+    throw error;
+  }
 }
+
+export const awake = () => context?.state === "running";
 
 export function setSound(value: boolean) {
   on = value;
@@ -45,8 +53,17 @@ export const play = (shot: Shot, x = innerWidth / 2) => currentSynth()?.play(sho
 /** Stops the sound in a hidden tab. */
 export const pause = (hidden: boolean) => { if (on) context?.[hidden ? "suspend" : "resume"](); };
 
+// The Back button can bring back a page from before the choice changed.
+const restored = ({ persisted }: PageTransitionEvent) => {
+  if (!persisted) return;
+  on = undefined;
+  if (!soundOn()) { synth?.level(0); context?.suspend(); }
+  listeners.forEach((listener) => listener());
+};
+
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
-  return () => { listeners.delete(listener); };
+  addEventListener("pageshow", restored);
+  return () => { listeners.delete(listener); removeEventListener("pageshow", restored); };
 };
 export const useSound = () => useSyncExternalStore(subscribe, soundOn, () => false);

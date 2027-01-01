@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { gsap } from "@/lib/motion";
-import { currentSynth, pause, play, setSound, useSound, wake } from "@/lib/sound";
+import { awake, currentSynth, pause, play, setSound, useSound, wake } from "@/lib/sound";
 
 const TARGETS = "a, button, [role='switch'], input";
 
@@ -13,9 +13,10 @@ export function Sound() {
   useEffect(() => {
     if (!on) return;
     const listeners = new AbortController(), { signal } = listeners;
-    const start = () => { wake().catch(() => setSound(false)); };
-    addEventListener("pointerdown", start, { once: true, signal });
-    addEventListener("keydown", start, { once: true, signal });
+    // Browsers wait for a real tap, click or key. A swipe or Esc does not count.
+    const start = () => { if (!awake() && navigator.userActivation?.hasBeenActive !== false) wake().catch(() => setSound(false)); };
+    addEventListener("pointerup", start, { signal });
+    addEventListener("keydown", start, { signal });
 
     const target = (event: Event) => (event.target as Element).closest?.(TARGETS);
     addEventListener("pointerover", (event) => {
