@@ -11,14 +11,16 @@ const GLYPHS = "ABCDEFGHKLMNPRSTUVXYZ0123456789/";
 /** Where the page is, as a film would say it: seconds on an 18 second clock, and the chapter. */
 function read() {
   const middle = innerHeight / 2;
-  for (const chapter of chapters) {
+  const found = chapters.flatMap((chapter) => {
     const box = document.getElementById(chapter.id)?.getBoundingClientRect();
-    if (!box || box.bottom <= middle) continue;
-    const t = gsap.utils.clamp(0, 1, (middle - box.top) / box.height);
-    const light = document.documentElement.dataset.scene === "role" && chapter.id === "identity";
-    return { time: gsap.utils.interpolate(chapter.from, chapter.to, t), ...(light ? role : { number: chapter.number, name: chapter.name }) };
-  }
-  return { time: total, number: "08", name: "Contact" };
+    return box ? [{ ...chapter, top: box.top, bottom: box.bottom }] : [];
+  });
+  // Sections overlap, so a chapter lasts until the next one reaches the middle.
+  const i = Math.max(0, found.findLastIndex(({ top }) => top <= middle)), now = found[i];
+  if (!now) return { time: 0, number: chapters[0].number, name: chapters[0].name };
+  const t = gsap.utils.clamp(0, 1, (middle - now.top) / ((found[i + 1]?.top ?? now.bottom) - now.top));
+  const light = document.documentElement.dataset.scene === "role" && now.id === "identity";
+  return { time: gsap.utils.interpolate(now.from, now.to, t), ...(light ? role : { number: now.number, name: now.name }) };
 }
 
 export function Hud() {
