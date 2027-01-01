@@ -1,0 +1,123 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, useGSAP, useMotion } from "@/lib/motion";
+import type { Slug } from "@/content/projects";
+import type { Scene } from "./scenes/player";
+
+const loaders = {
+  coco: () => import("./scenes/coco"),
+  skynet: () => import("./scenes/skynet"),
+  sidestep: () => import("./scenes/sidestep"),
+  adrian: () => import("./scenes/adrian"),
+  brewweb: () => import("./scenes/brewweb"),
+  alvyn: () => import("./scenes/alvyn"),
+};
+const clamp = gsap.utils.clamp(0, 1);
+
+export function WorkMotion() {
+  const marker = useRef<HTMLSpanElement>(null);
+  const motion = useMotion();
+
+  useGSAP(() => {
+    const root = marker.current!.parentElement!;
+    const header = root.querySelector("header")!;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(".work-card"), card => {
+      const slug = card.dataset.project as Slug;
+      const panel = card.querySelector<HTMLElement>(".work-panel")!;
+      const link = card.querySelector<HTMLAnchorElement>(".work-link")!;
+      const frame = card.querySelector<HTMLElement>(".work-frame")!;
+      const target = card.previousElementSibling as HTMLElement;
+      const host = frame.querySelector<HTMLElement>(".work-scene")!;
+      const chip = frame.querySelector(".work-selection span")!;
+      const leave = () => {
+        panel.removeAttribute("data-hover");
+        for (const key of ["rx","ry","mx","my","zoom"]) frame.style.removeProperty("--" + key);
+      };
+      panel.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || window.getSelection()?.toString()) return;
+        if (!link.contains(e.target as Node)) link.click();
+      }, { signal });
+      link.addEventListener("focus", () => {
+        if (link.matches(":focus-visible")) target.scrollIntoView({ block: "start" });
+      }, { signal });
+      if (motion) {
+        panel.addEventListener("pointermove", e => {
+          if (e.pointerType !== "mouse") return;
+          const box = frame.getBoundingClientRect();
+          const x = clamp((e.clientX - box.left) / box.width) * 2 - 1;
+          const y = clamp((e.clientY - box.top) / box.height) * 2 - 1;
+          panel.setAttribute("data-hover", "");
+          frame.style.setProperty("--rx", -6*y+"deg");
+          frame.style.setProperty("--ry", 5*x+"deg");
+          frame.style.setProperty("--mx", -x+"%");
+          frame.style.setProperty("--my", -y+"%");
+          frame.style.setProperty("--zoom", "1.025");
+        }, { signal });
+        panel.addEventListener("pointerleave", leave, { signal });
+      }
+
+      let scene: Scene | undefined, loading = false, playing = false;
+      let inView = false;
+      const visibility = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && playing) scene?.play(); else scene?.pause();
+      });
+      if (motion) visibility.observe(frame);
+      function update(top: number, height: number, vh: number) {
+        const r = clamp(1 - top / vh);
+        const c = clamp((vh - height - top) / vh);
+        card.style.setProperty("--r", String(r));
+        card.style.setProperty("--c", String(c));
+        if (r > .1) card.toggleAttribute("data-open", true);
+        if (r < .02) card.removeAttribute("data-open");
+        playing = !document.hidden && top < vh && top + height > 0;
+        if (scene) {
+          if (inView && playing) scene.play(); else scene.pause();
+        } else if (!loading && top < 3.5 * vh && top + height > -vh) {
+          loading = true;
+          loaders[slug]().then(({ mount }) => {
+            if (signal.aborted) return;
+            scene = mount(host);
+            if (inView && playing) scene.play();
+          }).catch(() => { loading = false; }); // The HTML poster remains available offline.
+        }
+      }
+      return { target, card, update,
+        measure() { chip.textContent = frame.offsetWidth + " × " + frame.offsetHeight; },
+        destroy() { visibility.disconnect(); leave(); scene?.destroy(); card.removeAttribute("data-open"); card.removeAttribute("style"); },
+      };
+    });
+    const resize = new ResizeObserver(() => { cards.forEach(c => c.measure()); draw(); });
+    let last = -1;
+    function draw() {
+      last = scrollY;
+      const vh = innerHeight;
+      const y = header.getBoundingClientRect().top;
+      const positions = cards.map(({ target, card }) => [target.getBoundingClientRect().top, card.offsetHeight]);
+      if (y < .94*vh) header.toggleAttribute("data-open", true);
+      if (y >= vh) header.removeAttribute("data-open");
+      cards.forEach((item, i) => item.update(positions[i][0], positions[i][1], vh));
+    }
+    const tick = () => { if (last !== scrollY) draw(); };
+    if (motion) {
+      root.classList.add("work-active");
+      draw();
+      resize.observe(root);
+      document.addEventListener("visibilitychange", draw, { signal });
+      window.addEventListener("resize", draw, { signal });
+      gsap.ticker.add(tick);
+    }
+    return () => {
+      controller.abort();
+      resize.disconnect();
+      gsap.ticker.remove(tick);
+      cards.forEach(c => c.destroy());
+      root.classList.remove("work-active");
+      header.removeAttribute("data-open");
+    };
+  }, { dependencies: [motion], revertOnUpdate: true });
+  return <span hidden ref={marker} />;
+}

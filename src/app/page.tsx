@@ -3,6 +3,7 @@ import { Contact } from "@/components/contact/Contact";
 import { Hero } from "@/components/hero/Hero";
 import { Intro } from "@/components/intro/Intro";
 import { Reveals } from "@/components/Reveals";
+import { Work } from "@/components/work/Work";
 import { site } from "@/content/site";
 
 // Tells search engines which Avra Paul this is.
@@ -22,6 +23,7 @@ export default function Home() {
       <div className="stage" aria-hidden="true" />
       <main id="main">
         <Hero />
+        <Work />
         <About />
         <Contact />
       </main>
