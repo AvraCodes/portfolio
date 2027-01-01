@@ -12,7 +12,7 @@ Inputs, kept locally: research/motion.md (timings, techniques) and research/visu
 |---|---|---|---|
 | 01 | Intro film, 5.6 s, skippable, once per visitor, selection box opens onto the live hero | Same beats and timing, drawn live in the browser instead of a video file: HEY. on light, name over silhouette on dark, role on light, then the selection-box reveal | Same look, different technique |
 | 02 | Hero: name inverts across a silhouette, 11 tool cards orbit it, 3 offers, 2 buttons, film HUD | Same layout. AVRA PAUL (9 characters, set about 29% larger so it fills the same width), silhouette traced from the owner's photo, 11 tools with evidence in the owner's code | Direct |
-| 02b | Figure shrinks right, two-line role headline, floor grid | DATA / SCIENTIST. | Direct |
+| 02b | Figure shrinks right, two-line headline, floor grid | BUILD IT / BREAK IT. | Direct |
 | 03 | Circular wipe to light, one-line role, lede, 5 tags | AI ENGINEER (11 characters, the same length as the reference line), lede, 5 tags | Direct |
 | 04 | Selected work: header, index row, 6 pinned stacking cards with live mini-scenes | Same. Six projects, each scene built from that project's real output or interface | Direct |
 | 05 | Manifesto: 5 scroll-driven beats edited by a fake collaborator's cursor | Same five mechanics, new words (section 3) | Direct, new copy |
@@ -49,11 +49,12 @@ These are proposals, not facts about the owner.
 - Hero offers: AI agents / Data pipelines / Full-stack apps
 - Hero line: "I build AI agents and data tools, then try hard to break them."
 - Light-state lede: "Models guess. I keep score."
-- Manifesto 1: "Every demo works once." with failure words rolling behind it (TIMEOUT, NULL, DRIFT, OVERFIT)
-- Manifesto 2: "PROOF REPEATS." with PROOF selected and locked
-- Manifesto 3: "TRUST THE MODEL", TRUST retyped as TEST, "BEFORE YOU SHIP" written above
-- Manifesto 4: "> Great score." / "Check for leaks." with the focus landing on LEAKS
-- Manifesto 5: "Sounds right. Check anyway." multiplies into rows, then "Show your WORK."
+The owner asked for the manifesto to stay as close to the reference as possible: same five beats and argument, in our own words.
+- Manifesto 1: "MODELS CHANGE EVERY WEEK." with tool names rolling behind it
+- Manifesto 2: "RIGOUR STAYS." with RIGOUR selected and locked
+- Manifesto 3: "DATA ENGINEER", DATA retyped as AI, "CALL ME AN" written above
+- Manifesto 4: "> Anyone can call an API." / "Few check the ANSWER." with the focus landing on ANSWER
+- Manifesto 5: "The model makes it quick." multiplies into rows, then "I make sure it's RIGHT."
 - About rotator, "I check for": leaks / drift / bad joins / injections / silent failures
 - Contact title: "Send the messy data."
 

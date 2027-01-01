@@ -3,7 +3,7 @@ export const site = {
   name: "Avra Paul",
   initials: "AP",
   url: "https://portfolioavra.vercel.app",
-  title: "Avra Paul, data scientist and AI engineer",
+  title: "Avra Paul, AI engineer",
   description: "Avra Paul builds AI agents, data pipelines and full-stack apps, then tries hard to break them.",
   email: "avrapaul17@gmail.com",
   github: "https://github.com/AvraCodes",

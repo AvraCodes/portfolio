@@ -95,11 +95,11 @@
   margin-left: 0.06em;
   background: currentColor;
 }
-.nav nav { display: flex; gap: 28px; }
-.nav nav a, .nav-motion { position: relative; }
+.nav > nav { display: flex; gap: 28px; }
+.nav > nav a, .nav-motion { position: relative; }
 /* A taller hit area than the 12px text, without moving anything. */
-.nav nav a::before, .nav-motion::before { content: ""; position: absolute; inset: -14px -10px; }
-.nav nav a::after {
+.nav > nav a::before, .nav-motion::before { content: ""; position: absolute; inset: -14px -10px; }
+.nav > nav a::after {
   content: "";
   position: absolute;
   inset: auto 0.1em -5px 0;
@@ -109,7 +109,7 @@
   transform-origin: 100% 0;
   transition: transform 0.5s var(--out);
 }
-.nav nav a:hover::after, .nav nav a:focus-visible::after { transform: none; transform-origin: 0 0; }
+.nav > nav a:hover::after, .nav > nav a:focus-visible::after { transform: none; transform-origin: 0 0; }
 .nav-motion { font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .nav-motion span { display: inline-block; min-width: 3ch; text-align: left; }
 .nav-motion i {
@@ -134,5 +134,77 @@
   .hud-frame::before { height: 6px; }
   .hud-foot { justify-content: space-between; left: 20px; right: 20px; bottom: 22px; padding-bottom: 10px; }
   .nav { left: 20px; right: 20px; top: 26px; }
-  .nav nav { display: none; }
+  .nav > nav { display: none; }
 }
+
+/* Cursor */
+.cursor > div { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; visibility: hidden; }
+[data-cursor="on"], [data-cursor="on"] * { cursor: none; }
+[data-cursor="on"] .cursor-cross { visibility: visible; }
+.cursor-cross { mix-blend-mode: difference; color: #fff; }
+.cursor-cross::before, .cursor-cross::after { content: ""; position: absolute; background: currentColor; transition: scale 0.4s var(--out); }
+.cursor-cross::before { width: 19px; height: 1px; left: -9px; top: 0; }
+.cursor-cross::after { width: 1px; height: 19px; left: 0; top: -9px; }
+[data-aim] .cursor-cross::before, [data-aim] .cursor-cross::after { scale: 0.45; }
+.cursor-cross span { position: absolute; left: 14px; top: 10px; white-space: nowrap; letter-spacing: 0.02em; opacity: 0.7; transition: opacity 0.2s; }
+[data-aim] .cursor-cross span { opacity: 0; }
+.cursor-cross[data-flip] span { left: auto; right: 14px; }
+.cursor-box { border: 1px solid rgb(237 236 241 / 0.9); outline: 1px solid rgb(11 9 17 / 0.35); }
+.cursor-box i { position: absolute; width: 7px; height: 7px; margin: -4px; background: var(--canvas); border: 1px solid var(--lavender); }
+.cursor-box i:nth-of-type(2), .cursor-box i:nth-of-type(4) { right: 0; }
+.cursor-box i:nth-of-type(3), .cursor-box i:nth-of-type(4) { bottom: 0; }
+.cursor-box span { position: absolute; left: 50%; top: calc(100% + 8px); padding: 2px 7px; background: var(--canvas); color: var(--ink); letter-spacing: 0; white-space: nowrap; transform: translateX(-50%); }
+
+/* Menu, phones only */
+.menu-open { display: none; }
+.menu-open i, .menu-top button i {
+  display: inline-block;
+  width: 18px;
+  height: 7px;
+  margin-left: 8px;
+  border-block: 1.5px solid currentColor;
+}
+.menu-top button i { position: relative; height: 18px; border: 0; vertical-align: -5px; }
+.menu-top button i::before, .menu-top button i::after { content: ""; position: absolute; inset: 8px 0 auto; height: 1.5px; background: currentColor; rotate: 45deg; }
+.menu-top button i::after { rotate: -45deg; }
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 26px 16px 42px;
+  border: 0;
+  background: var(--night-edge);
+  color: var(--canvas);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  translate: 0 -101%;
+  transition: translate 0.5s cubic-bezier(0.5, 0, 0.75, 0), display 0.5s allow-discrete, overlay 0.5s allow-discrete;
+}
+.menu[open] { display: flex; flex-direction: column; translate: 0 0; transition: translate 0.8s var(--out), display 0.8s allow-discrete, overlay 0.8s allow-discrete; }
+@starting-style { .menu[open] { translate: 0 -101%; } }
+.menu::backdrop { background: none; }
+html:has(.menu[open]) { overflow: hidden; }
+.menu-top { display: flex; justify-content: space-between; align-items: center; padding-inline: 4px; }
+.menu-top button, .menu-open { position: relative; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.menu-top button::before, .menu-open::before { content: ""; position: absolute; inset: -14px -10px; }
+.menu nav { margin-top: auto; padding-top: 32px; }
+.menu nav p { padding-bottom: 18px; color: var(--mute); }
+.menu nav a { display: flex; align-items: baseline; gap: 16px; padding: 9px 0 7px; border-top: 1px solid var(--line); overflow: hidden; }
+.menu nav a:last-child { border-bottom: 1px solid var(--line); color: var(--lavender); }
+.menu nav a span { width: 22px; color: var(--mute); }
+.menu nav b { font: 900 min(12.5vw, 11svh) / 1.05 var(--sans); letter-spacing: -0.035em; }
+.menu nav a:last-child b { font-size: min(8.4vw, 9svh); }
+.menu[open] nav b { animation: menu-row 0.7s var(--out) backwards; }
+.menu[open] nav a:nth-of-type(1) b { animation-delay: 0.25s; }
+.menu[open] nav a:nth-of-type(2) b { animation-delay: 0.32s; }
+.menu[open] nav a:nth-of-type(3) b { animation-delay: 0.39s; }
+.menu[open] nav a:nth-of-type(4) b { animation-delay: 0.46s; }
+.menu[open] nav a:nth-of-type(5) b { animation-delay: 0.53s; }
+@keyframes menu-row { from { transform: translateY(110%); } }
+.menu-foot { display: flex; gap: 28px; padding-top: 24px; letter-spacing: 0.02em; text-transform: none; }
+.menu-foot a { padding-block: 10px; }
+.menu-foot a:first-child { margin-right: auto; }
+[data-motion="off"] .menu, [data-motion="off"] .menu b { transition: none; animation: none; }
+@media (max-width: 760px) { .menu-open { display: block; } .nav { gap: 18px; } }

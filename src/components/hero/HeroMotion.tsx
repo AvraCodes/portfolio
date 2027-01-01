@@ -17,7 +17,7 @@ function toProgress(run: number) {
 
 /** x and y are shares of the screen, w is relative to the resting head. The first pose repeats hero.css. */
 const POSES = {
-  desktop: [{ w: 1, x: 0.501, y: 0.1 }, { w: 0.45, x: 0.74, y: 0.494 }, { w: 1.2, x: 0.537, y: 0.067 }],
+  desktop: [{ w: 1, x: 0.501, y: 0.1 }, { w: 0.45, x: 0.74, y: 0.494 }, { w: 1.2, x: 0.537, y: 0.085 }],
   mobile: [{ w: 1, x: 0.623, y: 0.19 }, { w: 0.55, x: 0.654, y: 0.58 }, { w: 1.07, x: 0.623, y: 0.28 }],
 };
 const RASTER = 1.2; // the figure is laid out at its largest size, so scaling never blurs it
@@ -33,9 +33,11 @@ export function HeroMotion() {
     const stage = one(".hero-stage"), ui = one(".hero-ui"), rest = one(".hero-rest"), role = one(".hero-role");
     const figures = all<SVGElement>(".hero-figure"), light = one(".hero-light"), rim = one<SVGCircleElement>(".hero-rim circle");
     const grid = one(".hero-grid"), floor = one(".hero-floor"), ring = one(".hero-ring"), cards = all(".tool");
-    const dot = one(".hero-dot"), offers = all(".hero-offers li"), sentence = all("[data-line=line]"), tags = all(".hero-role li");
+    const dot = one(".hero-dot"), offers = all(".hero-offers li"), sentence = all("[data-line=line]"), corners = one(".hero-corners"),
+      headlines = [...all("[data-line]:not([data-line=line])"), corners, dot], tags = all(".hero-role li");
     const root = document.documentElement;
 
+    let name = { left: 0, right: 0, top: 0, bottom: 0 };
     let W = 0, H = 0, reach = 0, top = 0, end = 0, run = 1, head = 0, mobile = false, poses = POSES.desktop;
     const measure = () => {
       mobile = matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
@@ -47,9 +49,11 @@ export function HeroMotion() {
       end = top + section.offsetHeight;
       run = section.offsetHeight - stage.offsetHeight;
       head = figures[0].getBoundingClientRect().width / 3 / (new DOMMatrix(getComputedStyle(figures[0]).transform).a || 1) / RASTER;
-      const word = one(".hero-type.difference .hero-data .word:last-child"), line = word.parentElement!;
+      const word = one(".hero-type.difference .hero-build .word:last-child"), line = word.parentElement!;
       const size = parseFloat(getComputedStyle(line).fontSize);
       dot.style.cssText = `left:${line.offsetLeft + word.offsetLeft + word.offsetWidth + size * 0.02}px;top:${line.offsetTop + word.offsetTop + size * 0.69}px;width:${size * 0.14}px;height:${size * 0.14}px`;
+      const box = one(".hero-type.difference .hero-name").getBoundingClientRect();
+      name = { left: box.left, right: box.right, top: box.top + scrollY, bottom: box.bottom + scrollY };
       // On narrow, tall screens the head comes down to meet the headline. hero.css does the same for the first pose.
       const meet = (w: number, y: number) => (mobile ? y : Math.max(y, 0.541 - (0.92 * w * head) / H));
       poses = poses.map((pose, i) => (i === 1 ? pose : { ...pose, y: meet(pose.w, pose.y) }));
@@ -57,7 +61,7 @@ export function HeroMotion() {
     };
 
     // Letters rise into place from behind their baseline, left to right, and leave together.
-    const lines = Object.fromEntries(["im", "name", "data", "ai"].map((id) => [id, all(`[data-line=${id}]`).map((line) => ({ line, letters: [...line.querySelectorAll<HTMLElement>(".letter")] }))]));
+    const lines = Object.fromEntries(["im", "name", "build", "ai"].map((id) => [id, all(`[data-line=${id}]`).map((line) => ({ line, letters: [...line.querySelectorAll<HTMLElement>(".letter")] }))]));
     const rise = (id: string, enter: number, leave: number) => {
       for (const { line, letters } of lines[id]) {
         line.style.visibility = enter > 0 && leave < 1 ? "visible" : "hidden";
@@ -68,18 +72,24 @@ export function HeroMotion() {
       }
     };
 
-    const spin = { angle: 0.5, extra: 0, speed: 0.42, kick: 0, tiltX: 0, tiltY: 0 };
-    const pointer = { x: 0, y: 0, over: false };
-    let drawn = -1, scrolled = scrollY, offer = 0;
+    const spin = { angle: 0.5, extra: 0, speed: 0.42, kick: 0 };
+    const pointer = { x: 0, y: 0, over: false, onName: false };
+    const lean = { x: 0, y: 0 }; // follows the pointer softly; the whole scene tilts with it
+    const coarse = matchMedia("(pointer: coarse)").matches;
+    const named = all("[data-line=name] .letter").length / 2;
+    let drawn = -1, flow = -1, scrolled = scrollY, offer = 0, glitch = 0, lastGlitch = 0, jitter = 0;
 
-    const draw = (p: number) => {
+    const draw = (p: number, share: number) => {
       const a = inOut(part(p, 0.04, 0.32)), b = inOut(part(p, 0.35, 0.55));
       const at = (key: "w" | "x" | "y") => mix(mix(poses[0][key], poses[1][key], a), poses[2][key], b);
-      const w = at("w") * head, x = at("x") * W, y = at("y") * H;
+      const w = at("w") * head, unit = W / 1440;
+      // The slow rise keeps the picture alive while a scene rests.
+      const x = at("x") * W - lean.x * 14 * unit, y = (at("y") - share * 0.03) * H - lean.y * 9 * unit;
+      const pose = `translate(${x - 1.5 * w}px, ${y}px) scale(${w / head / RASTER})`;
+      figures.forEach((figure) => { figure.style.transform = pose; });
+      headlines.forEach((line) => { line.style.transform = `translate(${lean.x * 7 * unit}px, ${lean.y * 4 * unit}px)`; });
 
       if (p !== drawn) {
-        const pose = `translate(${x - 1.5 * w}px, ${y}px) scale(${w / head / RASTER})`;
-        figures.forEach((figure) => { figure.style.transform = pose; });
         grid.style.opacity = String(1 - a);
         floor.style.opacity = String(a * (1 - b));
 
@@ -91,10 +101,10 @@ export function HeroMotion() {
 
         rise("im", 1, part(p, 0.03, 0.12));
         rise("name", 1, part(p, 0.04, 0.15));
-        rise("data", part(p, 0.155, 0.28), part(p, 0.37, 0.45));
+        rise("build", part(p, 0.155, 0.28), part(p, 0.37, 0.45));
         rise("ai", part(p, 0.47, 0.59), 0);
         sentence.forEach((line) => { line.style.opacity = String(1 - part(p, 0.01, 0.07)); });
-        dot.style.transform = `scale(${part(p, 0.25, 0.28) * (1 - part(p, 0.36, 0.39))})`;
+        dot.style.scale = `${part(p, 0.25, 0.28) * (1 - part(p, 0.36, 0.39))}`;
 
         const ui = 1 - part(p, 0, 0.167);
         rest.style.opacity = String(ui);
@@ -113,12 +123,13 @@ export function HeroMotion() {
         const radius = w * (mobile ? 0.85 : 0.98), lift = mix(0, w * 0.55, inOut(part(p, 0.14, 0.32)));
         const middle = y + w * (mobile ? 0.02 : 0.24) + lift;
         const size = mobile ? 0.8 : 0.68; // perspective enlarges the front cards again
-        const tx = 0.24 + spin.tiltX, tz = 0.2 + spin.tiltY;
+        const tx = 0.24 + lean.y * 0.06, tz = 0.2 + lean.x * 0.07;
         cards.forEach((card, i) => {
           const angle = spin.angle + spin.extra + (i / cards.length) * Math.PI * 2;
           const cx = Math.cos(angle) * radius, cz = Math.sin(angle) * radius;
           const dy = cz * Math.sin(tx);
-          const px = x + cx * Math.cos(tz) + dy * Math.sin(tz), py = middle + dy * Math.cos(tz) - cx * Math.sin(tz);
+          const near = (cz / radius) * lean.x * 16 * unit; // cards in front move more than those behind
+          const px = x - near + cx * Math.cos(tz) + dy * Math.sin(tz), py = middle + dy * Math.cos(tz) - cx * Math.sin(tz);
           card.style.transform = `translate3d(${px}px, ${py}px, ${cz * Math.cos(tx)}px) rotateY(${Math.cos(angle) * 35}deg) scale(${(w / head) * size})`;
           card.style.opacity = String(fade); // never on the ring itself: that would flatten the 3D scene
         });
@@ -127,22 +138,36 @@ export function HeroMotion() {
     };
 
     const tick = (_: number, ms: number) => {
-      const moved = scrollY - scrolled, dt = Math.min(ms, 50) / 1000;
+      const moved = scrollY - scrolled, dt = Math.min(ms, 50) / 1000, share = clamp(0, 1, (scrollY - top) / run);
       scrolled = scrollY;
       if (scrollY > end) return; // scrolled out of view
-      let p = toProgress(clamp(0, 1, (scrollY - top) / run));
+      let p = toProgress(share);
       if (!motion) {
         p = p < 0.1 ? 0 : p < 0.45 ? 0.3 : 1; // three still pictures
-        if (p !== drawn) draw(p);
+        if (p !== drawn) draw(p, 0);
         return;
       }
       const ease = (rate: number) => 1 - Math.exp(-rate * dt);
       spin.kick = clamp(-3, 3, spin.kick * (1 - ease(2.4)) + moved * 0.004);
       spin.speed += ((pointer.over ? 0.025 : 0.42) - spin.speed) * ease(2.5);
       spin.angle += (spin.speed + spin.kick) * dt;
-      spin.tiltX += (pointer.y * 0.035 - spin.tiltX) * ease(3);
-      spin.tiltY += (pointer.x * 0.055 - spin.tiltY) * ease(3);
-      if (p < 0.41 || p !== drawn) draw(p);
+      // Touch scrolling arrives in uneven steps. Easing towards it keeps the scenes fluid. Lenis does this for the wheel.
+      if (coarse && flow >= 0) p = Math.abs(p - flow) < 0.0005 ? p : flow + (p - flow) * ease(14);
+      flow = p;
+      const leaning = Math.abs(pointer.x - lean.x) + Math.abs(pointer.y - lean.y) > 0.002;
+      lean.x += (pointer.x - lean.x) * ease(4);
+      lean.y += (pointer.y - lean.y) * ease(4);
+
+      if (glitch > 0) {
+        glitch -= dt;
+        jitter -= dt;
+        if (jitter < 0 || glitch <= 0) {
+          jitter = 0.045;
+          const shifts = Array.from({ length: named }, () => (glitch > 0 ? gsap.utils.random(-0.12, 0.12) : 0));
+          all("[data-line=name] .letter").forEach((letter, i) => { letter.style.translate = `${shifts[i % named]}em`; });
+        }
+      }
+      if (p < 0.41 || p !== drawn || leaning || moved) draw(p, share);
     };
 
     const move = (event: PointerEvent) => {
@@ -150,6 +175,9 @@ export function HeroMotion() {
       pointer.x = (event.clientX / W) * 2 - 1;
       pointer.y = (event.clientY / H) * 2 - 1;
       pointer.over = !!(event.target as Element).closest?.(".tool");
+      const onName = drawn < 0.04 && event.clientX > name.left && event.clientX < name.right && event.clientY > name.top - scrollY && event.clientY < name.bottom - scrollY;
+      if (onName && !pointer.onName && motion && event.timeStamp - lastGlitch > 900) { glitch = 0.18; lastGlitch = event.timeStamp; }
+      pointer.onName = onName;
     };
     const click = () => { if (motion) gsap.to(spin, { extra: "+=6.283185", duration: 0.8, ease: "power3.out", overwrite: true }); };
     const steps = motion ? setInterval(() => {

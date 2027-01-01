@@ -7,7 +7,7 @@ const headline = (
   <>
     <div className="hero-im" data-line="im"><span className="word"><span className="letter">I’m</span></span></div>
     <Line id="name" words={site.name.toUpperCase().split(" ")} />
-    <Line id="data" words={["DATA", "SCIENTIST"]} />
+    <Line id="build" words={["BUILD IT", "BREAK IT"]} />
     <Line id="ai" words={["AI", "ENGINEER"]} />
     <div className="hero-line" data-line="line">I build AI agents and data tools,<br />then try hard to break them.</div>
   </>
@@ -17,7 +17,7 @@ export function Hero() {
   return (
     <section className="hero" id="identity" aria-label="Introduction">
       <div className="hero-stage">
-        <h1 className="visually-hidden">I’m {site.name}, data scientist and AI engineer</h1>
+        <h1 className="visually-hidden">I’m {site.name}, AI engineer</h1>
         <p className="visually-hidden">I build AI agents and data tools, then try hard to break them.</p>
 
         <div className="hero-ground" />

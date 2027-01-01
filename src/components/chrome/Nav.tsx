@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { navLinks } from "@/content/chapters";
 import { site } from "@/content/site";
+import { Menu } from "./Menu";
 import { setMotion, useMotion } from "@/lib/motion";
 
 export function Nav() {
@@ -16,6 +17,7 @@ export function Nav() {
       <button className="nav-motion" type="button" aria-pressed={motion} onClick={() => setMotion(!motion)}>
         <i aria-hidden="true" />Motion <span aria-hidden="true" />
       </button>
+      <Menu />
     </header>
   );
 }
