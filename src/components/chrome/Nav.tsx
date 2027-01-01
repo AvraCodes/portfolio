@@ -14,7 +14,7 @@ export function Nav() {
         {navLinks.map(({ id, name }) => <a key={id} href={`/#${id}`}>{id === "work" ? "Work" : name}</a>)}
       </nav>
       <button className="nav-motion" type="button" aria-pressed={motion} onClick={() => setMotion(!motion)}>
-        <i aria-hidden="true" />Motion <span aria-hidden="true">{motion ? "on" : "off"}</span>
+        <i aria-hidden="true" />Motion <span aria-hidden="true" />
       </button>
     </header>
   );

@@ -1,0 +1,77 @@
+.intro { display: none; }
+[data-intro="on"] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: block;
+  overflow: hidden;
+  touch-action: none;
+  animation: intro-gone 0s 10s forwards; /* if the script never runs, the page still appears */
+}
+@keyframes intro-gone { to { visibility: hidden; pointer-events: none; } }
+
+.intro-film, .intro-scene, .intro .push { position: absolute; inset: 0; }
+.intro-film { background: var(--canvas); isolation: isolate; }
+.intro-scene { overflow: hidden; isolation: isolate; visibility: hidden; background: var(--canvas); color: var(--ink); }
+.intro-hello { visibility: inherit; } /* never "visible": it would outlive the fallback above */
+.intro-hello, .intro-role { --line-faint: rgb(11 9 17 / 0.06); }
+.intro .push { transform-origin: 50% 45%; }
+.intro .hero-ai { visibility: inherit; }
+.intro .hud { position: absolute; height: auto; }
+.intro .hud-bar > span { transform: scaleX(0); background: #fff; }
+
+.guide { position: absolute; }
+.guide.h { left: 0; right: 0; height: 1px; transform-origin: 0 0; background: repeating-linear-gradient(90deg, rgb(11 9 17 / 0.35) 0 4px, transparent 4px 8px); }
+.guide.v { top: 0; bottom: 0; width: 1px; transform-origin: 0 0; background: repeating-linear-gradient(rgb(11 9 17 / 0.35) 0 4px, transparent 4px 8px); }
+/* The guides sit on the edges of the word they measure. */
+.intro-hello .h:nth-of-type(1) { top: calc(50% - 0.355 * var(--hey)); }
+.intro-hello .h:nth-of-type(2) { top: calc(50% + 0.355 * var(--hey)); }
+.intro-hello .v:nth-of-type(3) { left: calc(50% - 1.03 * var(--hey)); }
+.intro-hello .v:nth-of-type(4) { left: calc(50% + 1.03 * var(--hey)); }
+.intro-role .h:nth-of-type(1) { top: calc(56.2svh - 5.35vw); }
+.intro-role .h:nth-of-type(2) { top: calc(56.2svh + 5.15vw); }
+.intro-role .v:nth-of-type(3) { left: 7.2vw; }
+.intro-role .v:nth-of-type(4) { right: 9vw; }
+
+.intro { --hey: min(25vw, 52svh); }
+.intro-hey {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: baseline;
+  font: 900 var(--hey) / 0.84 var(--sans);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  transform: translate(-50%, -49%);
+}
+.intro-hey .letter { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.intro-hey > i { flex: none; width: 0.15em; height: 0.15em; margin-left: 0.05em; background: var(--lavender); }
+.intro-note { position: absolute; left: 0; top: -6px; transform: translateY(-100%); letter-spacing: 0; text-transform: none; }
+
+.intro-head { position: absolute; top: calc(var(--frame) + 20px); left: var(--margin); right: var(--margin); display: flex; justify-content: space-between; }
+.intro-skip {
+  position: absolute;
+  top: calc(var(--frame) + 12px);
+  left: 50%;
+  min-height: 37px;
+  padding: 0 16px;
+  background: #1a1722;
+  color: var(--canvas);
+  border: 1px solid rgb(237 236 241 / 0.3);
+  transform: translateX(-50%);
+}
+.intro-box { position: absolute; left: 50%; top: 50%; border: 1px solid var(--lavender); transform: translate(-50%, -50%); visibility: hidden; }
+.intro-box i { position: absolute; width: 7px; height: 7px; margin: -4px; background: var(--canvas); border: 1px solid var(--lavender); }
+.intro-box i:nth-of-type(2), .intro-box i:nth-of-type(4) { right: 0; }
+.intro-box i:nth-of-type(3), .intro-box i:nth-of-type(4) { bottom: 0; }
+.intro-box span { position: absolute; left: 50%; top: calc(100% + 10px); padding: 3px 8px; background: var(--canvas); color: var(--ink); letter-spacing: 0; transform: translateX(-50%); white-space: nowrap; }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .intro { --hey: 42vw; }
+  .intro-head { top: 74px; left: 20px; right: 20px; }
+  .intro-skip { top: 24px; min-height: 44px; }
+}
+
+/* The headline moves at these sizes, so its guides would measure nothing. */
+@media (max-width: 760px), (max-height: 560px) { .intro-role .guide { display: none; } }
