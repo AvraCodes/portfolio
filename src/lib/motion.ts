@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -40,3 +40,20 @@ function subscribe(listener: () => void) {
 }
 
 export const useMotion = () => useSyncExternalStore(subscribe, motionOn, () => false);
+
+/** Runs `step` every `ms`, but only while the element is on screen and motion is on. */
+export function useLoop(ref: React.RefObject<HTMLElement | null>, ms: number, step: () => void) {
+  const motion = useMotion();
+  const latest = useRef(step);
+  useEffect(() => { latest.current = step; });
+  useEffect(() => {
+    if (!motion) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const seen = new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (entry.isIntersecting) timer = setInterval(() => latest.current(), ms);
+    });
+    seen.observe(ref.current!);
+    return () => { seen.disconnect(); clearInterval(timer); };
+  }, [motion, ms, ref]);
+}

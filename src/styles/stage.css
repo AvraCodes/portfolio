@@ -1,0 +1,37 @@
+/* One fixed room behind every section that has no ground of its own. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  height: 100lvh;
+  overflow: hidden;
+  perspective: 46vw;
+  background: radial-gradient(120% 90% at 32% 28%, var(--night-glow), var(--night) 38%, var(--night-edge));
+}
+.stage::before, .stage::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  right: -100%;
+  height: 120vw;
+  background:
+    repeating-linear-gradient(90deg, rgb(180 161 251 / 0.2) 0 1px, transparent 1px var(--column)) 50% 0,
+    repeating-linear-gradient(rgb(180 161 251 / 0.2) 0 1px, transparent 1px var(--column));
+}
+.stage::before { bottom: 50%; transform-origin: 50% 100%; transform: translateY(-4vh) rotateX(-72deg); mask-image: linear-gradient(#000 20%, rgb(0 0 0 / 0.25)); }
+.stage::after { top: 50%; transform-origin: 50% 0; transform: translateY(4vh) rotateX(72deg); mask-image: linear-gradient(rgb(0 0 0 / 0.25), #000 80%); }
+
+/* Pieces shared by several sections */
+.eyebrow { display: flex; align-items: center; gap: 12px; color: rgb(237 236 241 / 0.74); }
+.eyebrow span { display: grid; place-items: center; min-width: 2.6em; height: 2.1em; border: 1px solid rgb(237 236 241 / 0.35); color: var(--canvas); letter-spacing: 0.02em; }
+.tag, .size { background: var(--canvas); color: var(--ink); font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.tag { padding: 5px 9px; font-size: var(--label-l); line-height: 1.3; letter-spacing: 0.02em; }
+.size { padding: 3px 8px; font-size: var(--label); line-height: 1.3; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.size:empty { visibility: hidden; }
+.selection { position: relative; border: 1px solid rgb(237 236 241 / 0.9); }
+.selection > i { position: absolute; width: 7px; height: 7px; margin: -4px; background: var(--canvas); border: 1px solid var(--lavender); }
+.selection > i:nth-of-type(odd) { left: 0; }
+.selection > i:nth-of-type(even) { right: 0; }
+.selection > i:nth-of-type(1), .selection > i:nth-of-type(2) { top: 0; }
+.selection > i:nth-of-type(3), .selection > i:nth-of-type(4) { bottom: 0; }
+@media (max-width: 760px) { .stage { perspective: 90vw; } .stage::before, .stage::after { opacity: 0.55; } }
