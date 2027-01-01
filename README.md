@@ -1,35 +1,30 @@
-# Avra Paul, The Data Issue
+# Avra Paul, portfolio
 
-The portfolio of Avra Paul, data scientist and AI engineer, laid out as an issue of a fashion magazine: a cover, a contents page, an editor's letter, five feature spreads, shorter pieces, a masthead and a closing page for correspondence.
+The portfolio of Avra Paul, data scientist and AI engineer. Live at [portfolioavra.vercel.app](https://portfolioavra.vercel.app).
 
-Live at [portfolioavra.vercel.app](https://portfolioavra.vercel.app).
-
-## What it does
-
-- The cover masthead shrinks into the header wordmark as you scroll.
-- Feature spreads stack on top of each other, and screenshots develop from grayscale into colour as they arrive.
-- Opening a feature morphs its plate into the case study's cover (React view transitions).
-- The header carries a running head that names the section you're reading.
-- The page lifts off a fixed footer at the end.
-- Every effect respects reduced motion, and the content reads in full with JavaScript off.
+Design inspired by [Diego Gomes](https://diegogomes.nl). All code, copy and media here are original.
 
 ## Stack
 
-Next.js 16 (App Router, fully static), React 19, GSAP with ScrollTrigger and SplitText, Lenis for smooth scrolling, and plain CSS. Type is Bodoni Moda and Jost.
+Next.js (static), React, TypeScript, GSAP, Lenis and plain CSS.
 
-## Editing
-
-All copy lives in [`src/content/site.ts`](src/content/site.ts): projects, experience, education, tools and the letter. Screenshots live in `public/work/<project>/`. The résumé is `public/avra-paul-resume.pdf`.
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-`npm run build` checks types and prerenders every page. Pushing to `main` deploys to Vercel.
+`npm run build` downloads the Satoshi font first: its licence allows self-hosting but not committing the files here. `npm run typecheck`, `npm run lint` and `npm test` (after a build) are what CI runs.
 
-## History
+## Where things are
 
-The previous version of this site, with its full commit history, is kept in the private repository `AvraCodes/portfolio-legacy`.
+| Folder | What |
+|---|---|
+| `src/app` | routes |
+| `src/components` | one folder per section |
+| `src/content` | all copy and links |
+| `src/styles` | design tokens and one stylesheet per section |
+| `docs` | the redesign plan and current status |
 
 <!-- last-updated: 2026-12-31T14:48:54Z -->

@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+
+test("home loads cleanly and never scrolls sideways", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
+  page.on("pageerror", (error) => problems.push(String(error)));
+  page.on("requestfailed", (request) => problems.push(`${request.url()} ${request.failure()?.errorText}`));
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/avra paul/i);
+  const overflow = await page.evaluate(() => {
+    window.scrollTo(500, 0);
+    return window.scrollX;
+  });
+  expect(overflow).toBe(0);
+  expect(problems).toEqual([]);
+});
+
+test("content is there with reduced motion and without JavaScript", async ({ browser, baseURL }) => {
+  for (const options of [{ reducedMotion: "reduce" as const }, { javaScriptEnabled: false }]) {
+    const context = await browser.newContext({ baseURL, ...options });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await context.close();
+  }
+});
+
+test("old links and the résumé still resolve", async ({ request }) => {
+  for (const path of ["/projects", "/about", "/contact", "/blogs/any", "/work/job-queue", "/work/geodisha", "/assets/resume/old.pdf", "/avra-paul-resume.pdf", "/robots.txt", "/sitemap.xml"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+});

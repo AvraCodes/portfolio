@@ -37,3 +37,14 @@ next-env.d.ts
 
 # claude
 .claude/
+
+# Satoshi: licence forbids redistribution through a repository
+/src/fonts/
+
+# local research and hand-off notes
+/docs/research/
+/docs/handoffs/
+
+# playwright
+/test-results/
+/playwright-report/
