@@ -8,22 +8,22 @@ import { clamp, drag } from "./drag";
 export function Resize() {
   const [site, setSite] = useState(2);
   const [step, setStep] = useState(2);
-  const [held, setHeld] = useState(false);
+  const [held, setHeld] = useState<{ wide: number; step: number }>(); // how things were when the drag began
   const { id, name, href, changes } = sites[site];
   const near = Math.round(step);
 
-  const pull = (x: number, stage: Element) => {
-    const box = stage.getBoundingClientRect();
+  const pull = (pane: Element, dx: number) => {
+    const box = pane.parentElement!.getBoundingClientRect();
     const [phone, tablet, desktop] = screens.map((screen) => Math.min(box.width, box.height * screen.width / screen.height)); // as in the CSS
-    const wide = Math.abs(x - box.left - box.width / 2) * 2;
-    setHeld(true);
+    const start = held ?? { wide: pane.getBoundingClientRect().width, step }, wide = start.wide + dx * 2; // it grows from the middle
+    setHeld(start);
     setStep(desktop - tablet < 40
-      ? clamp((x - box.left) / box.width * 2, 0, 2) // a phone has no room to show the real edge moving
+      ? clamp(start.step + dx / box.width * 2.5, 0, 2) // a phone has no room to show the real edge moving
       : wide < tablet ? clamp((wide - phone) / (tablet - phone), 0, 1) : clamp(1 + (wide - tablet) / (desktop - tablet), 1, 2));
   };
 
   return (
-    <div className="resize" data-held={held || undefined} style={{ "--resize-step": step } as CSSProperties}>
+    <div className="resize" data-held={held && ""} style={{ "--resize-step": step } as CSSProperties}>
       <div className="resize-top">
         <p className="resize-width" aria-hidden="true"><small>px</small></p>
         <div className="split-picks label">
@@ -38,7 +38,7 @@ export function Resize() {
       <div className="resize-stage">
         <div
           className="resize-window handles" data-reveal="marks"
-          {...drag((event) => pull(event.clientX, event.currentTarget.parentElement!), () => { setHeld(false); setStep(Math.round); })}
+          {...drag((event, dx) => pull(event.currentTarget, dx), () => { setHeld(undefined); setStep(Math.round); })}
         >
           <div className="resize-page" role="img" aria-label={`The ${name} home page on a ${screens[near].name.toLowerCase()}`} key={id}>
             {/* Already the right sizes, so next/image has nothing to add. */}

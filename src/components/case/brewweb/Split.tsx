@@ -34,7 +34,7 @@ export function Split() {
           const { id, name } = sites[pair[side]];
           return (
             <picture key={side} className={side ? undefined : "split-left"}>
-              <source media="(max-width: 760px)" srcSet={`/work/brewweb/sites/${id}-tablet.webp`} />
+              <source media="(max-width: 760px) and (orientation: portrait)" srcSet={`/work/brewweb/sites/${id}-tablet.webp`} />
               <img src={`/work/brewweb/sites/${id}-desktop.webp`} alt={`The ${name} home page`} loading="lazy" draggable={false} />
             </picture>
           );
