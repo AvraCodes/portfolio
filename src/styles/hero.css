@@ -23,8 +23,8 @@
   position: absolute;
   inset: 0 -100% -60%;
   background:
-    repeating-linear-gradient(90deg, rgb(180 161 251 / 0.2) 0 1px, transparent 1px 90px),
-    repeating-linear-gradient(rgb(180 161 251 / 0.2) 0 1px, transparent 1px 90px);
+    repeating-linear-gradient(90deg, rgb(180 161 251 / 0.22) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(rgb(180 161 251 / 0.22) 0 1px, transparent 1px 44px);
   transform: rotateX(68deg);
   transform-origin: 50% 0;
   mask-image: linear-gradient(transparent, #000 60%);
@@ -176,11 +176,13 @@
   .hero-dot, .hero-corners { display: none; }
   .hero-offers { top: 74px; display: grid; gap: 4px; justify-items: start; }
   .hero-offers li::after { inset: -1px -7px; }
-  .hero-actions { left: 16px; right: 16px; bottom: 62px; }
-  .hero-actions .button { flex: 1; }
+  .tool { --c: 54px; }
+  .hero-actions { left: 16px; right: 16px; bottom: 62px; gap: min(18px, 3vw); }
+  .hero-actions .button { flex: 1; padding-inline: 8px; white-space: nowrap; }
   .hero-role p { top: 70px; }
-  .hero-role ul { left: 16px; right: 16px; top: 130px; display: flex; flex-wrap: wrap; gap: 5px; letter-spacing: 0.02em; }
-  .hero-role li { padding: 2px 7px; border: 1px solid rgb(11 9 17 / 0.2); }
+  .hero-role ul { left: 16px; right: 16px; top: 130px; display: flex; flex-wrap: wrap; gap: 5px; font-size: 10.5px; letter-spacing: 0.02em; }
+  .hero-role li::before { width: 5px; height: 5px; margin: 0; }
+  .hero-role li { display: flex; flex-direction: row-reverse; align-items: center; gap: 7px; padding: 3px 6px; border: 1px solid rgb(11 9 17 / 0.2); }
 }
 
 /* Landscape phones */

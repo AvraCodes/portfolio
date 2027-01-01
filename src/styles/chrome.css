@@ -168,6 +168,7 @@
 .menu-top button i::before, .menu-top button i::after { content: ""; position: absolute; inset: 8px 0 auto; height: 1.5px; background: currentColor; rotate: 45deg; }
 .menu-top button i::after { rotate: -45deg; }
 .menu {
+  flex-direction: column; /* also while it closes */
   width: 100%;
   max-width: none;
   height: 100dvh;
@@ -182,7 +183,7 @@
   translate: 0 -101%;
   transition: translate 0.5s cubic-bezier(0.5, 0, 0.75, 0), display 0.5s allow-discrete, overlay 0.5s allow-discrete;
 }
-.menu[open] { display: flex; flex-direction: column; translate: 0 0; transition: translate 0.8s var(--out), display 0.8s allow-discrete, overlay 0.8s allow-discrete; }
+.menu[open] { display: flex; translate: 0 0; transition: translate 0.8s var(--out), display 0.8s allow-discrete, overlay 0.8s allow-discrete; }
 @starting-style { .menu[open] { translate: 0 -101%; } }
 .menu::backdrop { background: none; }
 html:has(.menu[open]) { overflow: hidden; }

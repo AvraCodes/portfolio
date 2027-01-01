@@ -58,6 +58,11 @@ export function HeroMotion() {
       // On narrow, tall screens the head comes down to meet the headline. hero.css does the same for the first pose.
       const meet = (w: number, y: number) => (mobile ? y : Math.max(y, 0.541 - (0.92 * w * head) / H));
       poses = poses.map((pose, i) => (i === 1 ? pose : { ...pose, y: meet(pose.w, pose.y) }));
+      // The shoulders end about two heads down. On tall screens the small figure grows until that is below the edge.
+      poses[1] = { ...poses[1], w: Math.max(poses[1].w, ((1.03 - poses[1].y) * H) / (2.05 * head)) };
+      // On short phones the last head starts below the tags.
+      const list = one(".hero-role ul");
+      if (mobile) poses[2] = { ...poses[2], y: Math.max(poses[2].y, (list.offsetTop + list.offsetHeight + 8) / H + 0.03) };
       drawn = -1;
     };
 
@@ -123,7 +128,7 @@ export function HeroMotion() {
         ring.style.visibility = fade ? "visible" : "hidden";
         const radius = w * (mobile ? 0.85 : 0.98), lift = mix(0, w * 0.55, inOut(part(p, 0.14, 0.32)));
         const middle = y + w * (mobile ? 0.02 : 0.24) + lift;
-        const size = mobile ? 0.8 : 0.68; // perspective enlarges the front cards again
+        const size = mobile ? 0.8 : mix(0.68, 1.1, a * (1 - b)); // perspective enlarges the front cards again, and the small ring needs readable names
         const tx = 0.24 + lean.y * 0.06, tz = 0.2 + lean.x * 0.07;
         cards.forEach((card, i) => {
           const angle = spin.angle + spin.extra + (i / cards.length) * Math.PI * 2;
