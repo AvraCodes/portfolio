@@ -49,34 +49,35 @@ These are proposals, not facts about the owner.
 - Hero offers: AI agents / Data pipelines / Full-stack apps
 - Hero line: "I build AI agents and data tools, then try hard to break them."
 - Light-state lede: "Models guess. I keep score."
-The owner asked for the manifesto to stay as close to the reference as possible: same five beats and argument, in our own words.
+The manifesto keeps the reference's five beats, in our own words:
 - Manifesto 1: "MODELS CHANGE EVERY WEEK." with tool names rolling behind it
 - Manifesto 2: "RIGOUR STAYS." with RIGOUR selected and locked
 - Manifesto 3: "DATA ENGINEER", DATA retyped as AI, "CALL ME AN" written above
 - Manifesto 4: "> Anyone can call an API." / "Few check the ANSWER." with the focus landing on ANSWER
 - Manifesto 5: "The model makes it quick." multiplies into rows, then "I make sure it's RIGHT."
 - About rotator, "I check for": leaks / drift / bad joins / injections / silent failures
-- Contact title: "Bring the hard part." (the owner rejected "Send the messy data": it reads as data cleaning. Present Avra as AI engineer, data engineer and data scientist)
+- Contact title: "Bring the hard part."
 
 ## 4. Technical approach
 
 | Decision | Choice | Why |
 |---|---|---|
 | Framework | Keep Next.js 16, React 19, TypeScript, plain CSS. Static output, no server code | Already deployed; nothing here needs a backend, so no back-end reviewer |
-| Motion | GSAP with ScrollTrigger and SplitText, plus Lenis (both installed) | The reference uses the same two libraries |
-| Pinning | CSS `position: sticky`; ScrollTrigger only reports progress | Same as the reference, avoids jump bugs |
+| Motion | GSAP with SplitText, plus Lenis (both installed) | The reference uses the same two libraries |
+| Pinning | CSS `position: sticky`; sections read their own progress from the scroll position | Avoids jump bugs, and no ScrollTrigger to download |
 | Hero inversion | Tested and working. Two stacked copies of the headline: one with `color-burn`, one with `difference`. Colours match exactly on dark and on the figure. Pass/fail colour check at M1. Fallback order: ink copy clipped to the silhouette, then WebGL | No 185 KB three.js. Held about 60 fps in Chrome at both sizes |
 | Hero layer order | Background, 3D ring with silhouette at depth 0, light ground with circular clip, burn text, difference text, then rim, square and buttons, all siblings in one sticky stage | Never put overflow, filter, clip-path or blend on the 3D world, or transform, opacity or z-index on a wrapper of the text: each breaks the effect |
 | Tool ring | CSS 3D scene (`preserve-3d`) with the silhouette as a plane at depth 0, so cards pass behind and in front of it | True depth without WebGL |
 | Silhouette | Photo mask redrawn as one smooth SVG path: no collar spike, rebuilt shoulders extending below the frame, real hair tufts kept | The raw mask is angular and loses the shoulders at hero scale |
-| Background grid, particle name, portrait dots | Small 2D canvases, paused off screen | |
+| Background room and grids | CSS gradients in perspective | Nothing to run |
+| Particle name, portrait dots | Small 2D canvases, paused off screen | |
 | Case overlay | Real links plus `history.pushState` and one overlay host on the home page; direct visits get the full static page | Tested: Next.js intercepting routes remove the overlay instantly on Back, which kills the closing animation |
 | Mobile viewport | Pins sized in `lvh`, content placed by `svh`, `overflow-x: clip` on ancestors | Avoids iOS address-bar jumps |
 | Intro start | Inline head script sets state before first paint, with a CSS timeout that reveals everything if JS fails | No hero flash, never a blank page |
 | Film | A dev-only page plays the film on a fixed clock; a script records frames in Chrome and encodes with ffmpeg. Audio rendered from the same synth code | Free and repeatable |
 | Fonts | JetBrains Mono through `next/font`. Satoshi's licence allows self-hosting but forbids redistribution through a repository, so a prebuild script downloads it into a git-ignored folder | Legal in a public repo |
 | State | Animation writes to refs and CSS variables, never React state per frame | Smoothness |
-| No JS / reduced motion | Content is server-rendered and visible by default; hidden start states are added only once JS runs. Reduced motion: no intro, no Lenis, stacked manifesto, still cards | |
+| No JS / reduced motion | Content is server-rendered and visible by default; hidden start states are added only once JS runs. The hero is the exception: without JS it is its first picture. Reduced motion: no intro, no Lenis, stacked manifesto, still cards | |
 
 Feel details, each owned by a PR: rest points between hero scenes and wheel lead cap (2, 4); ring slows on hover, spins on click, speeds up with scroll (3); name glitch, grain, focus brackets (3); card tilt with live size chip (7).
 

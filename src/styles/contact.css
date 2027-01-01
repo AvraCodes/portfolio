@@ -26,7 +26,7 @@
 
 .email { margin: 34px 0 0 -7px; }
 .email .selection { padding: 0.06em 0.14em 0.12em; border-color: transparent; font: 900 clamp(24px, 5.4vw, 116px) / 1.12 var(--sans); letter-spacing: -0.03em; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-.email .selection > i { opacity: 0; transition: opacity 0.2s; }
+.email .handles > i { opacity: 0; transition: opacity 0.2s; }
 .email .selection:is(:hover, :focus-visible, [data-state]) { border-color: var(--lavender); outline: 0; }
 .email .selection:is(:hover, :focus-visible, [data-state]) > i { opacity: 1; }
 .email-tip { position: absolute; left: 0; bottom: calc(100% + 8px); color: var(--mute); letter-spacing: 0.02em; text-transform: none; opacity: 0; transition: opacity 0.2s; }
@@ -54,7 +54,7 @@
 @media print { .closing canvas { display: none; } .closing[data-dots] p { color: inherit; } }
 .closing-ruler { position: absolute; left: calc(var(--margin) * 0.62); top: 0; bottom: 0; width: 7px; border: solid rgb(237 236 241 / 0.4); border-width: 1px 0; }
 .closing-ruler::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 1px; background: rgb(237 236 241 / 0.4); }
-.closing-ruler .size { position: absolute; left: 12px; top: 50%; padding: 2px 4px; font-size: 11px; transform: translateY(-50%); }
+.closing-ruler .size { position: absolute; left: 12px; top: 50%; padding: 2px 4px; transform: translateY(-50%); }
 .closing-role { margin-top: 42px; font-size: var(--label-l); letter-spacing: 0.18em; }
 .closing-line { margin-top: 10px; color: var(--mute); letter-spacing: 0.18em; }
 .closing-line span, .closing-role span { margin-inline: 0.7em; }
@@ -80,7 +80,8 @@
   .contact-links a > i { margin-right: 6px; }
   .contact footer { padding-top: 110px; }
   .closing-ruler { display: none; }
-  .closing-role { margin: 24px 16px 0; font-size: min(10.5px, 2.65vw); letter-spacing: 0.08em; white-space: nowrap; }
+  .closing-role { margin: 24px 0 0; font-size: 12px; letter-spacing: 0; white-space: nowrap; }
+  .closing-role span { margin-inline: min(0.5em, 1.2vw); }
   .footer-row { flex-wrap: wrap; gap: 20px 24px; margin-top: 90px; text-align: left; }
   .footer-row p:nth-child(2) { order: 3; flex-basis: 100%; }
   .footer-row p:first-child { flex-basis: 100%; }

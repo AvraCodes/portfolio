@@ -25,7 +25,7 @@ export function CopyEmail() {
 
   return (
     <div className="email">
-      <button className="selection" type="button" onClick={copy} data-state={state || undefined} aria-label={`Copy email address: ${site.email}`}>
+      <button className="selection handles" type="button" onClick={copy} data-state={state || undefined} aria-label={`Copy email address: ${site.email}`}>
         <span className="email-tip label" aria-hidden="true">Email, click to copy</span>
         <span ref={text}>{site.email}</span>
         <i /><i /><i /><i />

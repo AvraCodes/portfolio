@@ -12,7 +12,7 @@ export function Nav() {
     <header className="nav label">
       <Link className="nav-logo" href="/" aria-label={`${site.name}, home`}>{site.initials}<i /></Link>
       <nav aria-label="Main">
-        {navLinks.map(({ id, name }) => <a key={id} href={`/#${id}`}>{id === "work" ? "Work" : name}</a>)}
+        {navLinks.map(({ id, name }) => <a key={id} href={`/#${id}`}>{name}</a>)}
       </nav>
       <button className="nav-motion" type="button" aria-pressed={motion} onClick={() => setMotion(!motion)}>
         <i aria-hidden="true" />Motion <span aria-hidden="true" />

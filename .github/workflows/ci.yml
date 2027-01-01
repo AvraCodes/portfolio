@@ -3,6 +3,8 @@ name: CI
 on:
   pull_request:
     branches: [main, redesign]
+  push:
+    branches: [redesign] # what was merged, not only what was proposed
 
 permissions:
   contents: read
@@ -34,6 +36,7 @@ jobs:
       - run: npm test
 
   authors:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

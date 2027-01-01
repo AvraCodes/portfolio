@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
 import { Figure, Line, Type } from "@/components/hero/Type";
 import { gsap } from "@/lib/motion";
+import { timecode } from "@/lib/timecode";
 
 const CUTS = { identity: 1.85, role: 3.6, exit: 5.6 };
 const chapters = ["01 / 08 — Hello", "02 / 08 — Identity", "03 / 08 — Role"];
-const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 
 const Guides = () => <><i className="guide h" /><i className="guide h" /><i className="guide v" /><i className="guide v" /></>;
 const name = <Line id="name" words={site.name.toUpperCase().split(" ")} />;
@@ -56,7 +56,7 @@ export function Intro() {
       paused: true,
       onUpdate() {
         const t = this.time();
-        clock.textContent = `00:00:${two(t)}:${two((t % 1) * 60)}`;
+        clock.textContent = timecode(t);
         bar.style.transform = `scaleX(${t / 18})`;
         if (t > 2) seen();
       },
@@ -156,7 +156,7 @@ export function Intro() {
           <div className="hud-foot"><span>00:00:00:00</span><span className="hud-place">{site.coordinates}</span><span className="hud-bar"><span /></span></div>
         </div>
       </div>
-      <div className="intro-box" aria-hidden="true"><i /><i /><i /><i /><span className="label" /></div>
+      <div className="intro-box handles" aria-hidden="true"><i /><i /><i /><i /><span className="label" /></div>
       <button className="intro-skip label" type="button">Skip intro <span aria-hidden="true">→</span></button>
     </div>
   );

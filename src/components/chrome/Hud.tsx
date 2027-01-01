@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { chapters, role, total } from "@/content/chapters";
 import { site } from "@/content/site";
 import { gsap, motionOn } from "@/lib/motion";
+import { timecode } from "@/lib/timecode";
 
-const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 const GLYPHS = "ABCDEFGHKLMNPRSTUVXYZ0123456789/";
 
 /** Where the page is, as a film would say it: seconds on an 18 second clock, and the chapter. */
@@ -41,7 +41,7 @@ export function Hud() {
       scroll = y;
 
       const now = read();
-      clock.current!.textContent = `00:00:${two(now.time)}:${two((now.time % 1) * 60)}`;
+      clock.current!.textContent = timecode(now.time);
       bar.current!.style.transform = `scaleX(${now.time / total})`;
 
       const next = `${now.number} / 08 — ${now.name}`;

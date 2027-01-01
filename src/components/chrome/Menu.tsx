@@ -19,9 +19,9 @@ export function Menu() {
         <nav aria-label="Menu">
           <p>Index</p>
           {navLinks.map(({ id, number, name }) => (
-            <a key={id} href={`/#${id}`} onClick={close}><span>{number}</span><b>{id === "work" ? "Work" : name}</b></a>
+            <a key={id} href={`/#${id}`} onClick={close}><span>{number}</span><b>{name}</b></a>
           ))}
-          <a className="menu-resume" href={site.resume} target="_blank" rel="noopener" onClick={close}><span>PDF</span><b>Résumé</b></a>
+          <a href={site.resume} target="_blank" rel="noopener" onClick={close}><span>PDF</span><b>Résumé</b></a>
         </nav>
         <div className="menu-foot">
           <a href={`mailto:${site.email}`}>{site.email}</a>

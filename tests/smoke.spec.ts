@@ -1,3 +1,4 @@
+import { brotliCompressSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 
 const returning = () => localStorage.setItem("intro", "seen");
@@ -24,6 +25,7 @@ test("content is there with reduced motion and without JavaScript", async ({ bro
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    for (const text of ["I build AI agents and data tools, then try hard to break them.", "Proof is the job.", "avrapaul17@gmail.com"]) await expect(page.getByText(text).last()).toBeVisible();
     await context.close();
   }
 });
@@ -147,4 +149,27 @@ test("starting further down or printing leaves nothing blank", async ({ page }) 
   await expect(title).toHaveCSS("opacity", "0");
   await page.emulateMedia({ media: "print" });
   await expect(title).toHaveCSS("opacity", "1");
+});
+
+test("a phone without JavaScript can still navigate", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 360, height: 640 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  for (const name of ["Work", "Services", "About", "Contact"]) await expect(page.getByRole("navigation").getByRole("link", { name })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
+  await context.close();
+});
+
+const BUDGET = 185; // KB, brotli: about 115 for Next.js and React, 70 for ours
+
+test("the first load stays within its JavaScript budget", async ({ page }) => {
+  const sizes: Promise<number>[] = [];
+  page.on("response", (response) => {
+    if (response.url().includes("/_next/") && response.url().includes(".js")) sizes.push(response.body().then((body) => brotliCompressSync(body).length));
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const total = (await Promise.all(sizes)).reduce((a, b) => a + b, 0) / 1024;
+  console.log(`first load: ${total.toFixed(1)} KB of JavaScript`);
+  expect(total).toBeGreaterThan(50); // otherwise nothing was measured
+  expect(total).toBeLessThan(BUDGET);
 });

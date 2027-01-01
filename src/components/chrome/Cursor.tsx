@@ -92,7 +92,7 @@ export function Cursor() {
   return (
     <div className="cursor label" ref={root} aria-hidden="true">
       <div className="cursor-cross"><span /></div>
-      <div className="cursor-box"><i /><i /><i /><i /><span /></div>
+      <div className="cursor-box handles"><i /><i /><i /><i /><span /></div>
     </div>
   );
 }

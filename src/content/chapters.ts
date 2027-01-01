@@ -12,4 +12,6 @@ export const chapters = [
 export const role = { number: "03", name: "Role" };
 export const total = 18;
 
-export const navLinks = chapters.filter(({ id }) => ["work", "services", "about", "contact"].includes(id));
+export const navLinks = chapters
+  .filter(({ id }) => ["work", "services", "about", "contact"].includes(id))
+  .map((chapter) => ({ ...chapter, name: chapter.id === "work" ? "Work" : chapter.name }));
