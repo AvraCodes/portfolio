@@ -71,11 +71,7 @@ export function Intro() {
       .set(hey, { color: "var(--ink)", stagger: 0.16 }, 0.62)
       .from($(".intro-hey i"), { scale: 0, duration: 0.3, ease: "back.out(3)" }, 1.15)
       .call(show(1), [], CUTS.identity)
-      // A few torn frames, then a slow push in.
-      .fromTo($(".intro-identity"), { clipPath: "inset(28% 0% 44% 0%)", x: 46 }, {
-        keyframes: [{ clipPath: "inset(0% 0% 62% 0%)", x: -30 }, { clipPath: "inset(52% 0% 8% 0%)", x: 22 }, { clipPath: "inset(12% 0% 20% 0%)", x: -10 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0 }],
-        duration: 0.32, ease: "steps(1)",
-      }, CUTS.identity)
+      .from($(".intro-identity"), { clipPath: "inset(0% 0% 100% 0%)", duration: .55, ease: "power3.out" }, CUTS.identity)
       .from($(".intro-identity .push"), { scale: 1.07, duration: 1.75, ease: "expo.out" }, CUTS.identity)
       .call(show(2), [], CUTS.role)
       .from($(".intro-role .push"), { scale: 1.3, duration: 1.2, ease: "expo.out" }, CUTS.role)
@@ -83,10 +79,6 @@ export function Intro() {
       .from($(".intro-role .guide.v"), { scaleY: 0, duration: 0.5, ease: "expo.out", stagger: 0.06 }, CUTS.role + 0.1)
       .set({}, {}, CUTS.exit);
     // Both copies of a headline must move as one, or the inversion tears into colours.
-    const jitter = [...site.name].map(() => gsap.utils.random(-70, 70));
-    for (const copy of $(".intro-identity .hero-type")) {
-      play.from(copy.querySelectorAll(".letter"), { xPercent: (i) => jitter[i], duration: 0.28, ease: "steps(3)" }, CUTS.identity);
-    }
     for (const copy of $(".intro-role .hero-type")) {
       play.from(copy.querySelectorAll(".letter"), { yPercent: 112, duration: 0.7, ease: "expo.out", stagger: 0.035 }, CUTS.role + 0.05);
     }

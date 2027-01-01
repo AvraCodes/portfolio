@@ -33,6 +33,7 @@ export function Hero() {
                     <span className="label" aria-hidden="true">Fig. {String(i + 1).padStart(2, "0")}</span>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d={logo} /></svg>
                     <b>{name}</b>
+                    <span className="label" aria-hidden="true">T/{String(i + 1).padStart(2, "0")}</span>
                   </div>
                 </li>
               ))}
@@ -50,7 +51,7 @@ export function Hero() {
             <ul className="hero-offers label">
               {["AI agents", "Data pipelines", "Full-stack apps"].map((offer, i) => <li key={offer} data-on={i === 0 || undefined}><i>/ </i>{offer}</li>)}
             </ul>
-            <div className="hero-corners" aria-hidden="true"><span className="label">[ 02 / {site.name} ]</span></div>
+            <div className="hero-corners" aria-hidden="true"><span className="label">[ {site.name} ]</span></div>
             <div className="hero-actions">
               <a className="button solid" href="#work">See the work <span aria-hidden="true">↓</span></a>
               <a className="button ghost" href={site.resume} target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>

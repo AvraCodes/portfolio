@@ -38,7 +38,13 @@ export function Cursor() {
       readout.textContent = tip ?? `X ${String(Math.round(mouse.x)).padStart(4, "0")} Y ${String(Math.round(mouse.y)).padStart(4, "0")}`;
       aim(under?.closest?.<HTMLElement>(TARGETS) ?? null);
     };
-    const hide = () => { aim(null); delete html.dataset.cursor; };
+    let resetTimer: number | undefined;
+    const resetPress = () => {
+      clearTimeout(resetTimer);
+      pressed = false;
+      cross.removeAttribute("data-pressed");
+    };
+    const hide = () => { resetPress(); aim(null); delete html.dataset.cursor; };
     const move = (event: PointerEvent) => {
       // A pen or finger brings its own pointer, and an open dialog covers this one.
       if (event.pointerType !== "mouse" || (event.target as Element).closest?.("dialog")) return hide();
@@ -78,12 +84,25 @@ export function Cursor() {
 
     const listeners = new AbortController(), { signal } = listeners;
     addEventListener("pointermove", move, { passive: true, signal });
-    addEventListener("pointerdown", () => { pressed = true; }, { signal });
-    addEventListener("pointerup", () => { pressed = false; }, { signal });
+    addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      clearTimeout(resetTimer);
+      pressed = true;
+      cross.setAttribute("data-pressed", "");
+    }, { signal });
+    addEventListener("pointerup", event => {
+      if (!pressed || event.button !== 0) return;
+      pressed = false;
+      // Leave the X visible for a quick click as well as a held press.
+      resetTimer = window.setTimeout(resetPress, 120);
+    }, { signal });
+    addEventListener("pointercancel", resetPress, { signal });
+    addEventListener("blur", hide, { signal });
     html.addEventListener("pointerleave", hide, { signal });
     gsap.ticker.add(tick);
     return () => {
       listeners.abort();
+      resetPress();
       gsap.ticker.remove(tick);
       release();
       box.style.visibility = "hidden";

@@ -38,7 +38,7 @@ export function Method() {
             <span key={word}>{i > 0 && " "}<span className="method-mask"><span>{word}</span></span>{i === 1 && <br />}</span>
           )}</h2>
           <div className="method-week label" aria-hidden="true">
-            <span>{copy.week} <b>52</b></span><span>{tools[7].name}</span>
+            <span>{copy.week} <b>52</b></span><span>{tools[51 % tools.length].name}</span>
           </div>
         </div>
         <div className="method-beat method-rigour">
@@ -61,11 +61,11 @@ export function Method() {
         </div>
         <div className="method-beat method-prompt">
           <Count n={4} />
-          <h2 aria-label={"> "+copy.prompt+" "+copy.check+" "+copy.answer+"."}>
+          <h2 aria-label={"> "+copy.prompt+" "+copy.check+" "+copy.why+" "+copy.answer+"."}>
             <span className="method-type"><b>&gt;</b> {copy.prompt.split(" ").map((word,i) =>
               <span key={i}>{i > 0 && " "}<span className="method-token"><Letters text={word}/></span></span>
             )}</span>
-            <span className="method-focus">{copy.check} <span className="method-answer">{copy.answer}<i /></span>.</span>
+            <span className="method-focus">{copy.check}<br />{copy.why} <span className="method-answer">{copy.answer}<i /></span>.</span>
           </h2>
         </div>
         <div className="method-beat method-paper">

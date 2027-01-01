@@ -70,6 +70,8 @@
 }
 .tool > div::after { content: ""; position: absolute; top: 9px; right: 8px; width: 5px; height: 5px; background: var(--lavender); }
 .tool .label { position: absolute; top: 4px; left: 7px; font-size: 12px; letter-spacing: 0; color: var(--mute); }
+.tool b + .label { inset: auto 7px 4px auto; }
+@media (max-width: 960px), (max-height: 680px) { .tool b + .label { display: none; } } /* no room under the name */
 .tool svg { width: 33%; min-width: 24px; fill: var(--canvas); }
 .tool b { font-size: 14px; line-height: 1.2; }
 @media (hover: hover) { .tool:hover > div { scale: 1.24; } }
@@ -92,7 +94,7 @@
 .letter { display: inline-block; }
 .hero-im { left: 13.7vw; top: calc(54.1svh - 7.9vw); font-size: 2.6vw; letter-spacing: 0; text-transform: uppercase; }
 .hero-name { left: 13.5vw; top: calc(54.1svh - 5.75vw); }
-.hero-build { left: 5.4vw; top: 27.5svh; visibility: hidden; }
+.hero-build { left: 5.4vw; top: 27.5svh; font-size: 12.4vw; line-height: 0.765; visibility: hidden; }
 .hero-build .word { display: table; }
 .hero-build .word + .word { margin-left: 0.74em; }
 .hero-ai { left: 7.2vw; top: calc(56.2svh - 5.75vw); font-size: 13.5vw; visibility: hidden; }
@@ -191,7 +193,7 @@
   .hero-offers { top: 76px; }
   .hero-type { font-size: 10vw; }
   .hero-name { left: 23vw; top: 38svh; }
-  .hero-build { left: 12vw; top: 24svh; }
+  .hero-build { left: 12vw; top: 24svh; font-size: 10vw; }
   .hero-ai { left: 20vw; top: 50svh; font-size: 10vw; }
   .hero-line { bottom: calc(100lvh - 100svh + var(--frame) + 48px); }
   .hero-actions { bottom: calc(var(--frame) + 48px); }
@@ -201,3 +203,12 @@
 
 /* Without JavaScript the hero is simply its first picture. */
 @media (scripting: none) { .hero { height: 100svh; } }
+
+/* Paper has no scroll and no blending: print the words alone. */
+@media print {
+  .hero { height: auto; }
+  .hero-stage { position: static; height: auto; padding: 24px 0; overflow: visible; }
+  .hero-stage > :not(.visually-hidden) { display: none; }
+  .hero-stage > .visually-hidden { position: static; width: auto; height: auto; clip-path: none; white-space: normal; font-size: 20px; }
+  .hero-stage > h1 { font-size: 44px; }
+}

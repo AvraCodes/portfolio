@@ -19,7 +19,7 @@
   mask-image: linear-gradient(transparent 5%,#000 40%,#000 60%,transparent 95%);
   opacity: .56; overflow: clip;
 }
-.method-roll > div { position: absolute; width: 100%; top: 50%; transform: translateY(-32%); }
+.method-roll > div { white-space: nowrap; position: absolute; width: 100%; top: 50%; transform: translateY(-32%); }
 .method-week { position: absolute; top: 84%; display: flex; gap: 8px; }
 .method-week span { padding: 6px 11px; border: 1px solid var(--line); background: rgb(12 8 21 / 65%); }
 .method-week b { font-weight: 500; }
@@ -42,8 +42,10 @@
 .method-data i { position: absolute; inset: 0; background: rgb(180 161 251 / .42); }
 .method-prompt h2 { font-size: min(6.85vw,14svh,142px); }
 .method-type, .method-focus, .method-sure, .method-right { display: block; }
+.method-focus { font-size: .78em; line-height: .97; margin-top: .2em; }
+.method-sure { font-size: min(6.4vw,12svh,130px); line-height: .95; margin-bottom: .1em; }
 .method-type b { font: 500 .43em/1 var(--mono); vertical-align: middle; color: var(--lavender); }
-.method-answer { position: relative; color: var(--lavender); }
+.method-answer { white-space: nowrap; position: relative; color: var(--lavender); }
 .method-answer i {
   position: absolute; inset: .12em -.06em; --bar: linear-gradient(var(--lavender) 0 0);
   background: var(--bar) left top, var(--bar) right top, var(--bar) left bottom, var(--bar) right bottom,
@@ -67,8 +69,9 @@
   .method-rigour h2 { font-size: 19vw; }
   .method-rename h2 { font-size: 18vw; }
   .method-prompt h2 { font-size: 9.5vw; max-width: 96vw; }
+  .method-focus { font-size: 6.8vw; text-wrap: balance; }
   .method-echo { font-size: 5.25vw; }
-  .method-sure { font-size: 9.9vw; }
+  .method-sure { font-size: 8.7vw; }
   .method-right { font-size: 27vw; }
   .method-right .method-stop { width: .21em; height: .21em; }
 }
@@ -81,7 +84,7 @@
 .method-live .method-roll { height: 100%; mask-image: linear-gradient(transparent 10%,#000 35%,#000 65%,transparent 90%); }
 .method-live .method-roll > div { transform: none; top: 0; }
 .method-live .method-paper { gap: 32px; }
-.method-live .method-paper .method-count { position: absolute; top: 26%; }
+.method-live .method-paper .method-count { position: absolute; top: 19%; }
 .method-live .method-echo { position: absolute; top: 50%; translate: 0 -50%; }
 .method-live .method-echo span + span {
   position: absolute; inset: 0; display: block; color: transparent; -webkit-text-stroke: 1px rgb(11 9 17 / .44);
@@ -106,7 +109,7 @@
   .method-live .method-roll > div { top: 32%; }
   .method-live .method-week { top: 86svh; }
   .method-live .method-rename { gap: 14vw; }
-  .method-live .method-paper .method-count { top: 34%; }
+  .method-live .method-paper .method-count { top: 32%; }
   .method-live .method-remnant { font-size: 27vw; width: .21em; height: .21em; }
   .method-cursor .tag { padding: 2px 5px; }
 }
@@ -115,6 +118,8 @@
   .method-live .method-rigour { gap: 42px; }
   .method-live .method-week { top: auto; bottom: 3svh; }
   .method-live .method-paper .method-count { top: 10%; }
+  .method-live .method-paper h2 { transform: none; }
+  .method-live .method-right, .method-live .method-remnant { font-size: min(23.5vw,36svh); }
 }
 .method-live:not([data-ready]) .method-beat:not(.method-models),
 .method-live:not([data-ready]) :is(.method-cursor,.method-remnant) { opacity: 0; }

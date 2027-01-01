@@ -6,7 +6,7 @@ export const services = {
   rows: [
     { title: ["AI agents"], slug: "coco",
       text: "coco checks messages for scams. A second agent argues the case for a genuine message.",
-      tags: "Claude, SwiftUI" },
+      tags: "Swift, SwiftUI" },
     { title: ["Data and", "back-end systems"], slug: "skynet",
       text: "Skynet tracks aircraft defects and blocks flight release while an aircraft is grounded.",
       tags: "FastAPI, PostgreSQL" },
