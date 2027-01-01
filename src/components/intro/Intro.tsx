@@ -20,6 +20,10 @@ export function Intro() {
   useEffect(() => {
     const html = document.documentElement, intro = root.current!;
     if (html.dataset.intro !== "on") return;
+    // This script came so late that the CSS fallback has already shown the page: leave it alone.
+    if (getComputedStyle(intro).visibility === "hidden") { delete html.dataset.intro; return; }
+    intro.style.animation = "none";
+    scrollTo(0, 0); // the page may have moved before this script could catch the wheel
     const $ = gsap.utils.selector(intro);
     const [film] = $(".intro-film"), [box] = $(".intro-box"), [size] = $(".intro-box span");
     const [clock] = $(".hud-foot > span"), [bar] = $(".hud-bar > span"), [chapter] = $(".intro-chapter");
@@ -45,7 +49,7 @@ export function Intro() {
       .to(box, { autoAlpha: 0, duration: 0.3, ease: "none" }, 1.25);
 
     const show = (index: number) => () => {
-      scenes.forEach((scene, i) => { scene.style.visibility = i === index ? "visible" : "hidden"; });
+      scenes.forEach((scene, i) => { scene.style.visibility = i === index ? "inherit" : "hidden"; });
       chapter.textContent = chapters[index];
     };
     const play = gsap.timeline({
@@ -87,8 +91,10 @@ export function Intro() {
       play.from(copy.querySelectorAll(".letter"), { yPercent: 112, duration: 0.7, ease: "expo.out", stagger: 0.035 }, CUTS.role + 0.05);
     }
 
+    let live = true;
     const skip = () => {
       if (exit.time() > 0) return;
+      live = false;
       play.pause();
       exit.timeScale(1 / 0.6).play();
     };
@@ -97,7 +103,7 @@ export function Intro() {
     const wheel = (event: WheelEvent) => { event.preventDefault(); event.stopPropagation(); if (Math.abs(event.deltaY) > 4) skip(); };
     const start = (event: TouchEvent) => { touch = event.touches[0].clientY; };
     const drag = (event: TouchEvent) => { event.preventDefault(); if (Math.abs(event.touches[0].clientY - touch) > 40) skip(); };
-    const key = (event: KeyboardEvent) => { if (event.key !== "Tab" && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); skip(); } };
+    const key = (event: KeyboardEvent) => { if (!/^(Tab|F\d+)$/.test(event.key) && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); skip(); } };
     const focus = (event: FocusEvent) => { if (!intro.contains(event.target as Node)) skip(); };
     const listeners = new AbortController(), { signal } = listeners;
     addEventListener("wheel", wheel, { capture: true, passive: false, signal });
@@ -108,7 +114,6 @@ export function Intro() {
     $("button")[0].addEventListener("click", skip, { signal });
     exit.eventCallback("onComplete", () => { done(); listeners.abort(); });
 
-    let live = true;
     const begin = () => { if (live && play.time() === 0) play.play(); };
     document.fonts.ready.then(begin);
     const late = setTimeout(begin, 900);

@@ -86,3 +86,15 @@ test("any key skips the intro, and a link to a section never shows it", async ({
   await expect(other.getByRole("button", { name: "Skip intro" })).toBeHidden();
   await other.context().close();
 });
+
+test("the page still appears if the scripts never load", async ({ page }) => {
+  await page.route("**/*.js", (route) => route.abort());
+  await page.goto("/");
+  const skip = page.getByRole("button", { name: "Skip intro" });
+  await expect(skip).toBeVisible();
+  // Jump to the end of the 10 second CSS fallback.
+  await page.evaluate(() => document.querySelector(".intro")!.getAnimations().forEach((animation) => animation.finish()));
+  await expect(skip).toBeHidden();
+  await expect(page.locator(".intro-hello")).toBeHidden();
+  await page.getByRole("link", { name: "See the work" }).click({ trial: true });
+});

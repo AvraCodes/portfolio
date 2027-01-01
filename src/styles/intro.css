@@ -13,7 +13,7 @@
 .intro-film, .intro-scene, .intro .push { position: absolute; inset: 0; }
 .intro-film { background: var(--canvas); isolation: isolate; }
 .intro-scene { overflow: hidden; isolation: isolate; visibility: hidden; background: var(--canvas); color: var(--ink); }
-.intro-hello { visibility: visible; }
+.intro-hello { visibility: inherit; } /* never "visible": it would outlive the fallback above */
 .intro-hello, .intro-role { --line-faint: rgb(11 9 17 / 0.06); }
 .intro .push { transform-origin: 50% 45%; }
 .intro .hero-ai { visibility: inherit; }
