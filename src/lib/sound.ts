@@ -9,7 +9,7 @@ const listeners = new Set<() => void>();
 let on: boolean | undefined, context: AudioContext | undefined, sleep = 0;
 let synth: ReturnType<typeof createSynth> | undefined, loading: Promise<ReturnType<typeof createSynth>> | undefined;
 
-export function soundOn() {
+function soundOn() {
   if (on === undefined) {
     try { on = localStorage.getItem(KEY) === "on"; } catch { on = false; }
   }

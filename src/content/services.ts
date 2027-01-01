@@ -1,12 +1,11 @@
 export const services = {
   title: "I build",
   intro: "I write the code that checks a message for a scam, the rules that block flight release for a grounded plane, and the screens that show why.",
-  tip: "Open →",
   stack: "Stack",
   caption: "Tools I use",
   rows: [
     { title: ["AI agents"], slug: "coco",
-      text: "coco flags possible scams in Mail and Messages. A second agent argues the case for a genuine message.",
+      text: "coco checks messages for scams. A second agent argues the case for a genuine message.",
       tags: "Claude, SwiftUI" },
     { title: ["Data and", "back-end systems"], slug: "skynet",
       text: "Skynet tracks aircraft defects and blocks flight release while an aircraft is grounded.",

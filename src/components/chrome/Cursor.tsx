@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, useMotion } from "@/lib/motion";
 
-const TARGETS = "a, button:not(.selection), .tool"; // a .selection already has its own frame
+const TARGETS = "a:not(.services-row), button:not(.selection), .tool"; // those two already answer by themselves
 
 /** Mouse only: a crosshair that turns into a selection box around whatever can be clicked. */
 export function Cursor() {

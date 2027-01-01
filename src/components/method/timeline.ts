@@ -78,14 +78,18 @@ export function direct(root: HTMLElement) {
         .to(one(name),{opacity:0,y:-24,duration:.3},to);
     };
 
+    // Letters rise from behind a hard edge a little below their own line.
+    const rise = (letters: NodeListOf<HTMLElement>, at: number, vars: gsap.TweenVars) =>
+      tl.fromTo(letters, {yPercent:120,clipPath:"inset(-20% -10% 100% -10%)"}, {yPercent:0,clipPath:"inset(-20% -10% -20% -10%)",ease:"expo.out",...vars}, at);
+
     tl.set(cursor,{x:w*.82,y:h*.78,opacity:0},0)
       .from(all(".method-mask > span"),{yPercent:110,duration:.9,stagger:.08,ease:"expo.out"},0)
       .to(all(".method-models h2,.method-models .method-count"),{opacity:0,y:-24,duration:.28},2.32)
       .to([week,one("roll")],{opacity:0,duration:.32},6.04);
 
     fade("rigour",2.53,6.04);
-    tl.from(all(".method-rigour .method-char,.method-rigour .method-stop"),{yPercent:100,opacity:0,stagger:.043,ease:"expo.out",duration:.86},2.57)
-      .to(cursor,{opacity:1,duration:.21},3.3)
+    rise(all(".method-rigour .method-char,.method-rigour .method-stop"),2.57,{stagger:.043,duration:.86});
+    tl.to(cursor,{opacity:1,duration:.21},3.3)
       .from(one("rigour .method-frame"),{clipPath:"inset(0% 100% 100% 0%)",duration:.7},4.05)
       .set(one("rigour .method-frame"),{clipPath:"none"},4.75)
       .from([lock,one("rigour .method-tag")],{opacity:0,scale:.8,duration:.17},4.75);
@@ -105,7 +109,8 @@ export function direct(root: HTMLElement) {
       .from(all(".method-replace .method-char"),{opacity:0,duration:.02,stagger:.25},8.2)
       .from(one("replace .method-frame"),{opacity:0,duration:.1},8.2)
       .from(one("lead i"),{scaleX:0,duration:.38},8.8)
-      .from(all(".method-lead .method-char"),{opacity:0,stagger:{each:.045,repeat:2,yoyo:true},duration:.07},9.1);
+      .from(all(".method-lead .method-char"),{opacity:0,stagger:{each:.045,repeat:2,yoyo:true},duration:.07},9.1)
+      .to(one("lead i"),{opacity:0,duration:.2},9.7);
     move(data.x+data.w*.57,data.y+data.h*.62,6.91,.84);
     click(7.75); click(7.87);
     move(ai.x+ai.w,ai.y+ai.h,8.17,.45);
@@ -127,12 +132,13 @@ export function direct(root: HTMLElement) {
     const sx = stop.x+stop.w/2, sy = stop.y+stop.h/2;
     tl.fromTo(one("paper"),{clipPath:circle(0,ax,ay)}, {clipPath:circle(radius,ax,ay),duration:1.3},14.25)
       .from(one("echo"),{clipPath:"inset(0% 100% 0% 0%)",duration:.9},15)
+      .from(all(".method-echo span + span"),{opacity:0,duration:.05},17.2) // on top of the first line they would thicken it
       .to(all(".method-echo span"),{yPercent:i=>(i-3)*100,duration:.44,stagger:.035},17.2)
       .to(one("echo"),{opacity:0,duration:.38},17.62)
       .from(one("sure"),{opacity:0,yPercent:90,duration:.65,ease:"expo.out"},18.1)
-      .from(all(".method-right .method-char"),{yPercent:90,opacity:0,duration:.68,stagger:.085,ease:"expo.out"},18.35)
       .from(one("right .method-stop"),{opacity:0,scale:0,duration:.38,ease:"back.out(3)"},19.1)
       .fromTo(line,{strokeDasharray:`${length} ${length*2}`,strokeDashoffset:length},{strokeDashoffset:0,duration:.95,ease:"none"},19.4);
+    rise(all(".method-right .method-char"),18.35,{duration:.68,stagger:.085});
     // Sample the real SVG path so the tip follows the same curve in both orientations.
     for (let i=0;i<=24;i++) {
       const point=line.getPointAtLength(length*i/24).matrixTransform(pen);

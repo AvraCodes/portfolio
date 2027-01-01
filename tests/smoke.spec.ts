@@ -1,5 +1,5 @@
 import { brotliCompressSync } from "node:zlib";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Response } from "@playwright/test";
 
 const returning = () => localStorage.setItem("intro", "seen");
 
@@ -164,10 +164,12 @@ const BUDGET = 185; // KB, brotli: about 115 for Next.js and React, 70 for ours
 
 test("the first load stays within its JavaScript budget", async ({ page }) => {
   const sizes: Promise<number>[] = [];
-  page.on("response", (response) => {
+  const weigh = (response: Response) => {
     if (response.url().includes("/_next/") && response.url().includes(".js")) sizes.push(response.body().then((body) => brotliCompressSync(body).length));
-  });
+  };
+  page.on("response", weigh);
   await page.goto("/", { waitUntil: "networkidle" });
+  page.off("response", weigh); // a late script must not outlive the test
   const total = (await Promise.all(sizes)).reduce((a, b) => a + b, 0) / 1024;
   console.log(`first load: ${total.toFixed(1)} KB of JavaScript`);
   expect(total).toBeGreaterThan(50); // otherwise nothing was measured
@@ -183,4 +185,22 @@ test("a wrong address gets a real 404 page, and shared links carry a picture", a
   const response = await page.request.get(new URL(image!).pathname);
   expect(response.headers()["content-type"]).toContain("image/");
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+});
+
+test("the bars get a dark fade over scrolling sections, and none over the hero", async ({ page, isMobile }) => {
+  await page.addInitScript(returning);
+  await page.goto("/");
+  const fade = () => page.evaluate(() => [getComputedStyle(document.body, "::before").opacity, getComputedStyle(document.body, "::after").opacity].join());
+  expect(await fade()).toBe("0,0");
+  const card = await page.locator(".work-card").nth(1).evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), card);
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.chrome)).toBe("hidden");
+  await page.evaluate((y) => scrollTo({ top: y - 200, behavior: "instant" }), card); // up brings the bars back
+  await expect.poll(fade).toBe("1,1");
+
+  if (!isMobile) return;
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await menu.getByRole("button", { name: /Sound/ }).click();
+  await expect(menu.getByRole("button", { name: /Sound/ })).toHaveAttribute("aria-pressed", "true");
 });

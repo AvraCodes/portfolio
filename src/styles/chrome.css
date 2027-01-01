@@ -140,7 +140,13 @@
 .nav, .hud-foot { transition: transform 0.7s var(--out), opacity 0.4s; }
 [data-chrome="hidden"] .nav:not(:has(:focus-visible)) { transform: translateY(-90px); opacity: 0; }
 [data-chrome="hidden"] .hud-foot { transform: translateY(60px); opacity: 0; }
-[data-motion="off"] .nav, [data-motion="off"] .hud-foot { transition: none; }
+body::before, body::after { content: ""; position: fixed; z-index: 49; inset: 0 0 auto; height: clamp(104px, 9.9vw, 170px); background: linear-gradient(var(--night-edge) 58%, transparent); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+body::after { inset: auto 0 0; height: clamp(92px, 8.7vw, 150px); rotate: 180deg; }
+[data-veil~="top"]:not([data-chrome="hidden"]) body::before, [data-veil~="foot"]:not([data-chrome="hidden"]) body::after { opacity: 1; }
+[data-motion="off"] :is(.nav, .hud-foot), [data-motion="off"] body::before, [data-motion="off"] body::after { transition: none; }
+/* Without JavaScript nothing can hide the bars or move the clock. */
+html:not([data-motion]) .nav { position: absolute; }
+html:not([data-motion]) .hud-foot { display: none; }
 
 @media (max-width: 760px) {
   .hud > i, .hud-place, .hud-frame::after { display: none; }
@@ -173,16 +179,16 @@
 
 /* Menu, phones only */
 .menu-open { display: none; }
-.menu-open i, .menu-top button i {
+.menu-open i, .menu-close i {
   display: inline-block;
   width: 18px;
   height: 7px;
   margin-left: 8px;
   border-block: 1.5px solid currentColor;
 }
-.menu-top button i { position: relative; height: 18px; border: 0; vertical-align: -5px; }
-.menu-top button i::before, .menu-top button i::after { content: ""; position: absolute; inset: 8px 0 auto; height: 1.5px; background: currentColor; rotate: 45deg; }
-.menu-top button i::after { rotate: -45deg; }
+.menu-close i { position: relative; height: 18px; border: 0; vertical-align: -5px; }
+.menu-close i::before, .menu-close i::after { content: ""; position: absolute; inset: 8px 0 auto; height: 1.5px; background: currentColor; rotate: 45deg; }
+.menu-close i::after { rotate: -45deg; }
 .menu {
   flex-direction: column; /* also while it closes */
   width: 100%;
@@ -203,9 +209,9 @@
 @starting-style { .menu[open] { translate: 0 -101%; } }
 .menu::backdrop { background: none; }
 html:has(.menu[open]) { overflow: hidden; }
-.menu-top { display: flex; justify-content: space-between; align-items: center; padding-inline: 4px; }
-.menu-top button, .menu-open { position: relative; font: inherit; letter-spacing: inherit; text-transform: inherit; }
-.menu-top button::before, .menu-open::before { content: ""; position: absolute; inset: -14px -10px; }
+.menu-top { display: flex; gap: 20px; align-items: center; padding-inline: 4px; }
+.menu-close, .menu-open { position: relative; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.menu-close::before, .menu-open::before { content: ""; position: absolute; inset: -14px -10px; }
 .menu nav { margin-top: auto; padding-top: 32px; }
 .menu nav p { padding-bottom: 18px; color: var(--mute); }
 .menu nav a { display: flex; align-items: baseline; gap: 16px; padding: 9px 0 7px; border-top: 1px solid var(--line); overflow: hidden; }

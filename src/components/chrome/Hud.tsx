@@ -19,8 +19,11 @@ function read() {
   const i = Math.max(0, found.findLastIndex(({ top }) => top <= middle)), now = found[i];
   if (!now) return null;
   const t = gsap.utils.clamp(0, 1, (middle - now.top) / ((found[i + 1]?.top ?? now.bottom) - now.top));
+  // A bar with a dark scrolling section under it gets a fade, so its text never prints over that section's own.
+  const under = (y: number) => found.findLast(({ top }) => top <= y)?.id;
+  const veil = [["top", 70], ["foot", innerHeight - 60]].filter(([, y]) => !["identity", "method", undefined].includes(under(y as number))).map(([bar]) => bar).join(" ");
   const light = document.documentElement.dataset.scene === "role" && now.id === "identity";
-  return { time: gsap.utils.interpolate(now.from, now.to, t), ...(light ? role : { number: now.number, name: now.name }) };
+  return { veil, time: gsap.utils.interpolate(now.from, now.to, t), ...(light ? role : { number: now.number, name: now.name }) };
 }
 
 export function Hud() {
@@ -38,11 +41,12 @@ export function Hud() {
       scene = root.dataset.scene;
       const now = read();
       scroll = now ? y : -1; // No chapters on this page: look again, so the clock is right after going home.
-      if (!now) return;
+      if (!now) { delete root.dataset.chrome; delete root.dataset.chapter; delete root.dataset.veil; label = ""; return; }
       // Hide on the way down, return on the way up. The hero's first screen always shows it.
       if (y < innerHeight * 0.6 || y < last - 4) delete root.dataset.chrome;
       else if (y > last + 4) root.dataset.chrome = "hidden";
       if (Math.abs(y - last) > 4) last = y;
+      if (root.dataset.veil !== now.veil) root.dataset.veil = now.veil;
       clock.current!.textContent = timecode(now.time);
       bar.current!.style.transform = `scaleX(${now.time / total})`;
 
@@ -71,6 +75,7 @@ export function Hud() {
       scramble?.kill();
       delete root.dataset.chrome;
       delete root.dataset.chapter;
+      delete root.dataset.veil;
     };
   }, []);
 

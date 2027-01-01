@@ -57,3 +57,9 @@ test("the empty part of the nav lets clicks through to the page", async ({ page 
   });
   expect(through).toBe(true);
 });
+
+test("a page without chapters always shows its nav", async ({ page }) => {
+  await page.goto("/work/skynet");
+  await page.evaluate(() => { document.documentElement.dataset.chrome = "hidden"; }); // as left behind by the home page
+  await expect(page.locator("html")).not.toHaveAttribute("data-chrome");
+});

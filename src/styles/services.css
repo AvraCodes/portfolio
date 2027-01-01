@@ -1,5 +1,6 @@
 .services-section { position: relative; padding-block: 8.33svh 10vw; }
 [data-motion="on"] .method-section:not([data-still]) + .services-section { margin-top: -28lvh; }
+@media print { [data-motion="on"] .method-section:not([data-still]) + .services-section { margin-top: 0; } }
 .services-header {
   margin: 0 var(--margin) 5.55vw;
   display: grid;

@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { navLinks } from "@/content/chapters";
 import { site } from "@/content/site";
+import { SoundSwitch } from "./Sound";
 
 /** Phones only. The native dialog brings the focus trap, Escape and the inert page behind it. */
 export function Menu() {
@@ -14,7 +15,8 @@ export function Menu() {
       <dialog className="menu label" ref={dialog} aria-label="Menu" data-lenis-prevent>
         <div className="menu-top">
           <span className="nav-logo" aria-hidden="true">{site.initials}<i /></span>
-          <button type="button" onClick={close}>Close <i aria-hidden="true" /></button>
+          <SoundSwitch />
+          <button className="menu-close" type="button" onClick={close}>Close <i aria-hidden="true" /></button>
         </div>
         <nav aria-label="Menu">
           <p>Index</p>
