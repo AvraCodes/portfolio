@@ -225,6 +225,7 @@ test("scrolling restyles only what moves, not the whole page", async ({ page, br
   const done = new Promise((resolve) => cdp.once("Tracing.tracingComplete", resolve));
   await cdp.send("Tracing.end");
   await done;
-  expect(passes.length).toBeGreaterThan(0);
-  expect(passes.reduce((a, b) => a + b, 0) / frames).toBeLessThan(300); // the page has about 1,400 elements
+  const restyled = passes.reduce((a, b) => a + b, 0) / frames;
+  expect(restyled).toBeGreaterThan(0); // otherwise nothing was measured
+  expect(restyled).toBeLessThan(300); // the page has about 1,400 elements
 });

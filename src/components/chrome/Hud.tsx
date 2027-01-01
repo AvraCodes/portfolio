@@ -44,7 +44,7 @@ export function Hud() {
       if (!now) { delete root.dataset.chrome; delete root.dataset.chapter; delete root.dataset.veil; label = ""; return; }
       // Hide on the way down, return on the way up. The hero's first screen always shows it.
       if (y < innerHeight * 0.6 || y < last - 4) delete root.dataset.chrome;
-      else if (y > last + 4) root.dataset.chrome = "hidden";
+      else if (y > last + 4 && !document.activeElement?.matches(".nav :focus-visible")) root.dataset.chrome = "hidden";
       if (Math.abs(y - last) > 4) last = y;
       if (root.dataset.veil !== now.veil) root.dataset.veil = now.veil;
       clock.current!.firstChild!.nodeValue = timecode(now.time); // every frame, so without replacing the node

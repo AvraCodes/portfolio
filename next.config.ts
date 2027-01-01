@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
+// Everything comes from this site. Pages are static, so there is no nonce to give their inline scripts.
+const policy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+];
+const ancestors = "frame-ancestors 'self' https://vercel.com";
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
@@ -21,7 +34,8 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://vercel.com" },
+          // Vercel adds its comment toolbar to previews, and next dev needs eval.
+          { key: "Content-Security-Policy", value: (process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview" ? [...policy, ancestors] : [ancestors]).join("; ") },
         ],
       },
     ];
