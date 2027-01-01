@@ -87,3 +87,4 @@
   .footer-row p:first-child { flex-basis: 100%; }
   .footer-row > a { margin-left: auto; }
 }
+@media (max-width: 359px) { .closing-role { white-space: normal; line-height: 1.7; } }
