@@ -64,7 +64,9 @@
 .work-tag, .work-caption { position: absolute; font: 400 var(--label)/1.4 var(--mono); }
 .work-tag { bottom: calc(100% + 9px); color: #9b98a8; letter-spacing: .04em; }
 .work-caption { left: 3%; bottom: 4%; padding: 3px 7px; background: #100f14; color: var(--canvas); font-size: 12px; }
+.work-scene { container-type: size; }
 .work-scene img { object-fit: cover; }
+@container (min-aspect-ratio: 2) { .work-scene img { object-fit: contain; } } /* wider than the still itself */
 .work-scene, .work-scene img, .work-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .work-selection { position: absolute; inset: 0; opacity: 0; border: 1px solid var(--canvas); pointer-events: none; }
 .work-selection span { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); }

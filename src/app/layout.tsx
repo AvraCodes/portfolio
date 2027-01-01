@@ -13,6 +13,8 @@ import "@/styles/hero.css";
 import "@/styles/intro.css";
 import "@/styles/stage.css";
 import "@/styles/work.css";
+import "@/styles/method.css";
+import "@/styles/services.css";
 import "@/styles/about.css";
 import "@/styles/contact.css";
 
@@ -50,11 +52,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${satoshi.variable} ${mono.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: early }} /></head>
       <body>
+        <SmoothScroll /> {/* first, so it can measure the page before any section starts its motion */}
         <a className="skip-link label" href="#main">Skip to content</a>
         <Nav />
         {children}
         <Hud />
-        <SmoothScroll />
         <Cursor />
       </body>
     </html>
