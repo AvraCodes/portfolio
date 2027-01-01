@@ -5,5 +5,7 @@ reviews:
     base_branches: ["^redesign$"]
   # Comments only: nothing but AvraCodes commits to this repository.
   finishing_touches:
-    docstrings: { enabled: false }
     unit_tests: { enabled: false }
+    autofix: { enabled: false }
+    fix_ci: { enabled: false }
+    resolve_merge_conflict: { enabled: false }

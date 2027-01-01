@@ -99,7 +99,7 @@ src/
 public/                media only (work/, portrait, film, icons, resume)
 scripts/               silhouette tracing, film render, font download
 tests/                 smoke test
-docs/                  PLAN, RESUME (research/ and handoffs/ are local only)
+docs/                  PLAN (RESUME, research/ and handoffs/ are local only)
 ```
 
 Every old component, style and screenshot that is not reused is deleted in the first PR.
@@ -131,7 +131,7 @@ Audits run after PRs 4, 7, 11, 14, 18, 20 and 23. QA and oversight run at every 
 - Node pinned to 24.x everywhere. The Satoshi download checks a fixed file hash and fails the build rather than silently changing the font.
 
 ### What stays out of the public repo
-`docs/research/` and `docs/handoffs/` stay on this Mac, git-ignored. Reference screenshots, private notes and the original photo live outside the repo. Final film cuts are committed once; drafts never.
+`docs/RESUME.md`, `docs/research/` and `docs/handoffs/` stay on this Mac, git-ignored. Reference screenshots, private notes and the original photo live outside the repo. Final film cuts are committed once; drafts never.
 
 ### Old links
 `/work/alvyn`, `/work/brewweb`, `/work/skynet` and the resume path keep working. `/work/job-queue` and `/work/geodisha` go to the work section. The older `/projects` and `/about` redirects are repointed to the new sections.

@@ -42,6 +42,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          git log --format='%an <%ae>' "$BASE..HEAD" | sort -u | tee authors.txt
-          ! grep -vxF 'AvraCodes <150118974+AvraCodes@users.noreply.github.com>' authors.txt
-          ! git log --format=%B "$BASE..HEAD" | grep -i '^co-authored-by:'
+          git log --format='%an <%ae>' "$BASE..HEAD" > authors.txt
+          git log --format=%B "$BASE..HEAD" > messages.txt
+          if grep -vxF 'AvraCodes <150118974+AvraCodes@users.noreply.github.com>' authors.txt; then exit 1; fi
+          if grep -i '^co-authored-by:' messages.txt; then exit 1; fi

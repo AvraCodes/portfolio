@@ -10,8 +10,8 @@ const nextConfig: NextConfig = {
       { source: "/contact", destination: "/#contact", permanent: false },
       { source: "/blogs/:path*", destination: "/", permanent: true },
       { source: "/assets/resume/:file*", destination: "/avra-paul-resume.pdf", permanent: true },
-      { source: "/work/job-queue", destination: "/#work", permanent: false },
-      { source: "/work/geodisha", destination: "/#work", permanent: false },
+      // alvyn, brewweb and skynet leave this list when their new case pages exist.
+      { source: "/work/:slug(job-queue|geodisha|alvyn|brewweb|skynet)", destination: "/#work", permanent: false },
     ];
   },
   async headers() {

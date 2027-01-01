@@ -26,7 +26,7 @@ test("content is there with reduced motion and without JavaScript", async ({ bro
 });
 
 test("old links and the résumé still resolve", async ({ request }) => {
-  for (const path of ["/projects", "/about", "/contact", "/blogs/any", "/work/job-queue", "/work/geodisha", "/assets/resume/old.pdf", "/avra-paul-resume.pdf", "/robots.txt", "/sitemap.xml"]) {
+  for (const path of ["/projects", "/about", "/contact", "/blogs/any", "/work/job-queue", "/work/geodisha", "/work/alvyn", "/work/brewweb", "/work/skynet", "/assets/resume/old.pdf", "/avra-paul-resume.pdf", "/robots.txt", "/sitemap.xml"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
