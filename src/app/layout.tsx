@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { Hud } from "@/components/chrome/Hud";
+import { Nav } from "@/components/chrome/Nav";
+import { SmoothScroll } from "@/components/chrome/SmoothScroll";
 import { site } from "@/content/site";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
+import "@/styles/chrome.css";
 
 const satoshi = localFont({
   variable: "--font-satoshi",
@@ -31,7 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${satoshi.variable} ${mono.variable}`}>
       <body>
         <a className="skip-link label" href="#main">Skip to content</a>
+        <Nav />
         {children}
+        <Hud />
+        <SmoothScroll />
       </body>
     </html>
   );
