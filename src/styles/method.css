@@ -33,7 +33,7 @@
 .method-lock { display: flex; align-items: center; gap: 7px; right: -1px; bottom: calc(100% + 8px); }
 .method-frame .method-lock[data-open] { background: var(--night-edge); color: var(--canvas); border: 1px solid var(--line); }
 .method-rename h2 { font-size: min(13vw, 24svh, 270px); line-height: .86; letter-spacing: -.045em; }
-.method-lead { display: block; font-size: .45em; position: relative; padding-bottom: .12em; white-space: pre; word-spacing: .14em; }
+.method-lead { display: block; font-size: .45em; position: relative; padding-bottom: .12em; white-space: pre; letter-spacing: -.015em; }
 .method-lead i { position: absolute; inset: auto 0 0; height: 1px; background: var(--canvas); transform-origin: left; }
 .method-replace { display: block; position: relative; color: var(--lavender); }
 .method-replace .method-frame { inset: .02em -.1em; background: rgb(180 161 251 / 9%); }

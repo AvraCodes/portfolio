@@ -39,7 +39,7 @@ export function WorkMotion() {
       panel.addEventListener("click", e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         // Selecting the text must not open the project, but a picture has no text to select.
-        if (!frame.contains(e.target as Node) && window.getSelection()?.toString()) return;
+        if (!host.contains(e.target as Node) && window.getSelection()?.toString()) return;
         if (!link.contains(e.target as Node)) link.click();
       }, { signal });
       link.addEventListener("focus", () => {

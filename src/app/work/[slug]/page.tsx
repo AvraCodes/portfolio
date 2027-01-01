@@ -16,7 +16,7 @@ export async function generateMetadata(props: Props, parent: ResolvingMetadata):
   const { slug, name, type, blurb } = await find(props);
   const title = `${name}, ${type} by ${site.name}`, url = `/work/${slug}`;
   const { images } = (await parent).openGraph ?? {}; // the home page's picture, until a case has its own
-  return { title, description: blurb, alternates: { canonical: url }, openGraph: { title, description: blurb, url, images } };
+  return { title, description: blurb, alternates: { canonical: url }, openGraph: { title, description: blurb, url, images, siteName: site.name, type: "website" } };
 }
 
 export default async function CasePage(props: Props) {

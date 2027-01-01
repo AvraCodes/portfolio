@@ -75,7 +75,7 @@ test("a picture opens its project even while text is selected", async ({ page })
   await card.locator(".work-blurb").click({ trial: true });
   await card.locator(".work-blurb").dispatchEvent("click");
   await expect(page).toHaveURL(/#work-coco$/);
-  await card.locator(".work-frame").dispatchEvent("click");
+  await card.locator(".work-scene").dispatchEvent("click");
   await expect(page).toHaveURL(/\/work\/coco$/);
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
 
