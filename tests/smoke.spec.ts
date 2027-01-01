@@ -132,3 +132,19 @@ test("text that animates in ends up as plain, visible text", async ({ page }) =>
   await expect(title).toHaveCSS("opacity", "1");
   await expect(title.locator("div")).toHaveCount(0);
 });
+
+test("starting further down or printing leaves nothing blank", async ({ page }) => {
+  await page.addInitScript(returning);
+  await page.goto("/#contact");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
+  const mark = page.locator(".about mark").first();
+  await mark.scrollIntoViewIfNeeded();
+  await expect(mark).toHaveCSS("background-size", "100% 100%");
+
+  await page.goto("about:blank");
+  await page.goto("/");
+  const title = page.getByRole("heading", { name: "Bring the hard part" });
+  await expect(title).toHaveCSS("opacity", "0");
+  await page.emulateMedia({ media: "print" });
+  await expect(title).toHaveCSS("opacity", "1");
+});

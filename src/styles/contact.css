@@ -4,8 +4,9 @@
 .marquees { padding-block: 5.6vw 1vw; border-block: 1px solid var(--line); overflow: hidden; user-select: none; }
 .marquee-row { display: flex; width: max-content; font: 900 clamp(52px, 8.6vw, 190px) / 1 var(--sans); letter-spacing: -0.04em; text-transform: uppercase; will-change: transform; }
 .marquee-row .square { margin: 0 0.42em; vertical-align: 0.26em; }
-.marquees svg { display: block; width: 100%; min-width: 900px; margin-top: 1.4vw; overflow: visible; cursor: grab; touch-action: pan-y; }
-.marquees svg:active { cursor: grabbing; }
+.marquees svg { display: block; width: 100%; min-width: 900px; margin-top: 1.4vw; overflow: visible; pointer-events: none; touch-action: pan-y; }
+[data-motion="on"] .marquees svg { pointer-events: auto; cursor: grab; }
+[data-motion="on"] .marquees svg:active { cursor: grabbing; }
 .marquees text { font: 900 100px var(--sans); letter-spacing: -0.03em; fill: transparent; stroke: rgb(237 236 241 / 0.4); stroke-width: 1; }
 
 .contact-body { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.2vw; padding: 90px var(--margin) 0; }
@@ -50,6 +51,7 @@
 .closing canvas { position: absolute; left: 0; width: 100%; pointer-events: none; visibility: hidden; }
 .closing[data-dots] canvas { visibility: visible; }
 .closing[data-dots] p { color: transparent; }
+@media print { .closing canvas { display: none; } .closing[data-dots] p { color: inherit; } }
 .closing-ruler { position: absolute; left: calc(var(--margin) * 0.62); top: 0; bottom: 0; width: 7px; border: solid rgb(237 236 241 / 0.4); border-width: 1px 0; }
 .closing-ruler::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 1px; background: rgb(237 236 241 / 0.4); }
 .closing-ruler .size { position: absolute; left: 12px; top: 50%; padding: 2px 4px; font-size: 11px; transform: translateY(-50%); }

@@ -26,9 +26,9 @@ export function Portrait() {
 
   useEffect(() => {
     if (!motion || !matchMedia("(hover: hover)").matches) return;
-    const el = frame.current!, canvas = el.querySelector("canvas")!, context = canvas.getContext("2d")!;
+    const el = frame.current!, canvas = el.querySelector("canvas")!, context = canvas.getContext("2d", { willReadFrequently: true })!;
     const spot = { x: 0, y: 0, tx: 0, ty: 0, size: 0, target: 0 };
-    let light: Uint8ClampedArray | undefined, W = 0, H = 0, running = false;
+    let light: Uint8ClampedArray | undefined, W = 0, H = 0, sampled = 0, running = false;
 
     const load = () => {
       const images = [...el.querySelectorAll("img")];
@@ -43,7 +43,8 @@ export function Portrait() {
       light = context.getImageData(0, 0, W, H).data;
       context.clearRect(0, 0, W, H);
     };
-    const tick = (_: number, ms: number) => {
+    const tick = (time: number, ms: number) => {
+      if (time - sampled > 0.5) { load(); sampled = time; } // the clouds move and the window may have been resized
       const ease = (rate: number) => 1 - Math.exp((-rate * Math.min(ms, 50)) / 1000);
       spot.x += (spot.tx - spot.x) * ease(9);
       spot.y += (spot.ty - spot.y) * ease(9);
@@ -78,14 +79,11 @@ export function Portrait() {
       gsap.ticker.add(tick);
     };
     const leave = () => { spot.target = 0; };
-    const reset = () => { light = undefined; };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
-    addEventListener("resize", reset);
     return () => {
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
-      removeEventListener("resize", reset);
       gsap.ticker.remove(tick);
       context.clearRect(0, 0, W, H);
     };

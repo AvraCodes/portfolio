@@ -26,7 +26,7 @@ export function ClosingName() {
     const ratio = Math.min(2, devicePixelRatio);
     const mouse = { x: -9999, y: -9999 };
     let home = new Float32Array(), from = new Float32Array(), off = new Float32Array(), speed = new Float32Array();
-    let count = 0, step = 3, reach = 90, W = 0, H = 0, near = false, last = -1, still = 0, gone = false;
+    let count = 0, step = 3, reach = 90, W = 0, H = 0, travel = 0, near = false, last = -1, still = 0, gone = false;
 
     const build = async () => {
       await document.fonts.ready;
@@ -38,6 +38,8 @@ export function ClosingName() {
       canvas.height = H * ratio;
       canvas.style.height = `${H}px`;
       canvas.style.top = `${-size / 2}px`;
+      // On tall screens the page ends before the name has climbed far, so it must finish within what is left.
+      travel = (document.documentElement.scrollHeight - scrollY - frame.top) * 0.85;
       step = Math.max(2.4, size / 70);
       reach = Math.max(90, size * 0.6);
       const sample = document.createElement("canvas");
@@ -64,7 +66,7 @@ export function ClosingName() {
     };
     const tick = () => {
       if (!near || !count) return;
-      const box = el.getBoundingClientRect(), p = gsap.utils.clamp(0, 1, (innerHeight * 0.98 - box.top) / (innerHeight * 0.4));
+      const box = el.getBoundingClientRect(), p = gsap.utils.clamp(0, 1, (innerHeight * 0.98 - box.top) / Math.min(innerHeight * 0.4, travel));
       const eased = 1 - Math.pow(1 - p, 3), mx = mouse.x - box.left, my = mouse.y - box.top + (H - box.height) / 2;
       const close = mx > -reach && mx < W + reach && my > -reach && my < H + reach;
       still = close || p !== last ? 0 : still + 1;

@@ -12,7 +12,7 @@ gsap.registerPlugin(SplitText);
 export function Reveals() {
   const motion = useMotion();
 
-  useGSAP(() => {
+  useGSAP((_, contextSafe) => {
     if (!motion) return;
     const quick = innerWidth < 1024 ? 0.74 : 1;
     const play: Record<string, (el: HTMLElement) => void> = {
@@ -33,14 +33,19 @@ export function Reveals() {
       marks() {}, // CSS does the sweep once data-in is set
     };
 
-    const items = gsap.utils.toArray<HTMLElement>("[data-reveal]:not([data-in])").filter((el) => el.getBoundingClientRect().bottom > 0);
     const show = (el: HTMLElement) => { el.dataset.in = ""; el.style.opacity = ""; };
+    const start = contextSafe!((el: HTMLElement) => play[el.dataset.reveal!](el)); // so that switching motion off also undoes these
+    const items = gsap.utils.toArray<HTMLElement>("[data-reveal]:not([data-in])").filter((el) => {
+      if (el.getBoundingClientRect().bottom > 0) return true;
+      show(el); // already scrolled past
+      return false;
+    });
     const seen = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         seen.unobserve(target);
         show(target as HTMLElement);
-        play[(target as HTMLElement).dataset.reveal!]((target as HTMLElement));
+        start(target as HTMLElement);
       }
     }, { rootMargin: "0px 0px -6% 0px" });
     for (const el of items) {
