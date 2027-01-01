@@ -54,7 +54,7 @@ test("scrolling the hero plays its scenes", async ({ page }) => {
   await expect(root).toHaveAttribute("data-motion", "on");
   await expect(root).not.toHaveAttribute("data-scene");
   await expect(page.getByRole("link", { name: "See the work" })).toBeVisible();
-  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.evaluate(() => window.scrollTo({ top: document.getElementById("identity")!.offsetHeight - innerHeight, behavior: "instant" }));
   await expect(root).toHaveAttribute("data-scene", "role");
   // Gone from view means gone from the tab order too.
   await expect(page.getByRole("link", { name: "See the work" })).toBeHidden();
@@ -113,4 +113,38 @@ test("the phone menu opens, traps focus and closes", async ({ page, isMobile }) 
   await page.getByRole("button", { name: "Menu" }).tap();
   await menu.getByRole("link", { name: "Work" }).tap();
   await expect(menu).toBeHidden();
+});
+
+test("the email address copies, and says so", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.addInitScript(returning);
+  await page.goto("/");
+  await page.getByRole("button", { name: /Copy email address/ }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Email address copied" })).toBeAttached();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("avrapaul17@gmail.com");
+});
+
+test("text that animates in ends up as plain, visible text", async ({ page }) => {
+  await page.addInitScript(returning);
+  await page.goto("/");
+  const title = page.getByRole("heading", { name: "Bring the hard part" });
+  await title.scrollIntoViewIfNeeded();
+  await expect(title).toHaveCSS("opacity", "1");
+  await expect(title.locator("div")).toHaveCount(0);
+});
+
+test("starting further down or printing leaves nothing blank", async ({ page }) => {
+  await page.addInitScript(returning);
+  await page.goto("/#contact");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
+  const mark = page.locator(".about mark").first();
+  await mark.scrollIntoViewIfNeeded();
+  await expect(mark).toHaveCSS("background-size", "100% 100%");
+
+  await page.goto("about:blank");
+  await page.goto("/");
+  const title = page.getByRole("heading", { name: "Bring the hard part" });
+  await expect(title).toHaveCSS("opacity", "0");
+  await page.emulateMedia({ media: "print" });
+  await expect(title).toHaveCSS("opacity", "1");
 });

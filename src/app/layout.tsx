@@ -11,6 +11,9 @@ import "@/styles/base.css";
 import "@/styles/chrome.css";
 import "@/styles/hero.css";
 import "@/styles/intro.css";
+import "@/styles/stage.css";
+import "@/styles/about.css";
+import "@/styles/contact.css";
 
 const satoshi = localFont({
   variable: "--font-satoshi",

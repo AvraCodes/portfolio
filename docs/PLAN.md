@@ -56,7 +56,7 @@ The owner asked for the manifesto to stay as close to the reference as possible:
 - Manifesto 4: "> Anyone can call an API." / "Few check the ANSWER." with the focus landing on ANSWER
 - Manifesto 5: "The model makes it quick." multiplies into rows, then "I make sure it's RIGHT."
 - About rotator, "I check for": leaks / drift / bad joins / injections / silent failures
-- Contact title: "Send the messy data."
+- Contact title: "Bring the hard part." (the owner rejected "Send the messy data": it reads as data cleaning. Present Avra as AI engineer, data engineer and data scientist)
 
 ## 4. Technical approach
 

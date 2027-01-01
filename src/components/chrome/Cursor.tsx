@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, useMotion } from "@/lib/motion";
 
-const TARGETS = "a, button, .tool";
+const TARGETS = "a, button:not(.selection), .tool"; // a .selection already has its own frame
 
 /** Mouse only: a crosshair that turns into a selection box around whatever can be clicked. */
 export function Cursor() {
@@ -41,7 +41,9 @@ export function Cursor() {
       mouse.y = event.clientY;
       cross.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
       cross.toggleAttribute("data-flip", mouse.x > innerWidth - 130);
-      readout.textContent = `X ${String(Math.round(mouse.x)).padStart(4, "0")} Y ${String(Math.round(mouse.y)).padStart(4, "0")}`;
+      const tip = (event.target as Element).closest?.<HTMLElement>("[data-tip]")?.dataset.tip;
+      cross.toggleAttribute("data-tipped", !!tip);
+      readout.textContent = tip ?? `X ${String(Math.round(mouse.x)).padStart(4, "0")} Y ${String(Math.round(mouse.y)).padStart(4, "0")}`;
       aim((event.target as Element).closest?.<HTMLElement>(TARGETS) ?? null);
       if (target?.matches(".button")) {
         const rect = target.getBoundingClientRect();
