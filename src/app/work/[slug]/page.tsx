@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 // What sits between the three texts of each case.
 const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
   coco: [
-    <Figure key="1" id="01.1" title="Inbox stress test" note="Switch a stage off"><Inbox /></Figure>,
+    <Figure key="1" id="01.1" title="Inbox stress test" note="Each setting is its own recorded run"><Inbox /></Figure>,
     <Figure key="2" id="01.2" title="One message, six steps" note="Only steps 03 to 05 use a model"><Steps /></Figure>,
   ],
 };

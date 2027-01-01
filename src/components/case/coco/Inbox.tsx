@@ -21,7 +21,7 @@ export function Inbox() {
         <div className="inbox-stages label">
           <span>Rules</span>
           <button type="button" role="switch" aria-checked={on.classifier} onClick={() => setMode(on.classifier ? "rules" : "classifier")}>Classifier<i /></button>
-          <button type="button" role="switch" aria-checked={on.skeptic} onClick={() => setMode(on.skeptic ? "classifier" : "skeptic")}>Skeptic<i /></button>
+          <button type="button" role="switch" aria-checked={on.skeptic} onClick={() => setMode(on.skeptic ? "classifier" : "skeptic")}>Triage + skeptic<i /></button>
         </div>
       </div>
       <ul className="inbox-list" tabIndex={0} aria-label="Test messages">
