@@ -173,3 +173,14 @@ test("the first load stays within its JavaScript budget", async ({ page }) => {
   expect(total).toBeGreaterThan(50); // otherwise nothing was measured
   expect(total).toBeLessThan(BUDGET);
 });
+
+test("a wrong address gets a real 404 page, and shared links carry a picture", async ({ page }) => {
+  await page.addInitScript(returning);
+  expect((await page.goto("/nothing-here"))!.status()).toBe(404);
+  await page.getByRole("link", { name: "Back to the start" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/avra paul/i);
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  const response = await page.request.get(new URL(image!).pathname);
+  expect(response.headers()["content-type"]).toContain("image/");
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+});

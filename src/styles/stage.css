@@ -38,3 +38,11 @@
 @media (max-width: 760px) { .stage { perspective: 90vw; } .stage::before, .stage::after { opacity: 0.55; } }
 /* Paper shows what has not scrolled in yet, and no overlay on every sheet. */
 @media print { [data-reveal] { opacity: 1 !important; } .hud, .nav, .skip-link { display: none; } }
+
+/* 404 */
+.lost { display: grid; align-content: center; justify-items: start; gap: 28px; min-height: 100svh; padding: 110px var(--margin) 90px; }
+.lost h1 { font: 900 clamp(52px, 10.6vw, 230px) / 0.84 var(--sans); letter-spacing: -0.045em; text-transform: uppercase; }
+.lost > p:not(.eyebrow) { max-width: 26em; color: rgb(237 236 241 / 0.74); }
+.lost > div { display: flex; flex-wrap: wrap; gap: 14px; }
+/* The film clock only means something on the page it measures. */
+body:not(:has(#identity)) .hud-foot { display: none; }
