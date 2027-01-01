@@ -15,6 +15,7 @@ import "@/styles/stage.css";
 import "@/styles/work.css";
 import "@/styles/method.css";
 import "@/styles/services.css";
+import "@/styles/case.css";
 import "@/styles/about.css";
 import "@/styles/contact.css";
 

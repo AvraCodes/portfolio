@@ -36,14 +36,13 @@ export function Hud() {
       const y = window.scrollY;
       if (y === scroll && scene === root.dataset.scene) return;
       scene = root.dataset.scene;
+      const now = read();
+      scroll = now ? y : -1; // No chapters on this page: look again, so the clock is right after going home.
+      if (!now) return;
       // Hide on the way down, return on the way up. The hero's first screen always shows it.
       if (y < innerHeight * 0.6 || y < last - 4) delete root.dataset.chrome;
       else if (y > last + 4) root.dataset.chrome = "hidden";
       if (Math.abs(y - last) > 4) last = y;
-
-      const now = read();
-      scroll = now ? y : -1; // No chapters on this page: look again, so the clock is right after going home.
-      if (!now) return;
       clock.current!.textContent = timecode(now.time);
       bar.current!.style.transform = `scaleX(${now.time / total})`;
 

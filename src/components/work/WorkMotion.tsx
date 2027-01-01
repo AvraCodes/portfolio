@@ -3,16 +3,9 @@
 import { useRef } from "react";
 import { gsap, useGSAP, useMotion } from "@/lib/motion";
 import type { Slug } from "@/content/projects";
+import { scenes } from "./scenes";
 import type { Scene } from "./scenes/player";
 
-const loaders = {
-  coco: () => import("./scenes/coco"),
-  skynet: () => import("./scenes/skynet"),
-  sidestep: () => import("./scenes/sidestep"),
-  adrian: () => import("./scenes/adrian"),
-  brewweb: () => import("./scenes/brewweb"),
-  alvyn: () => import("./scenes/alvyn"),
-};
 const clamp = gsap.utils.clamp(0, 1);
 
 export function WorkMotion() {
@@ -40,6 +33,8 @@ export function WorkMotion() {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         // Selecting the text must not open the project, but a picture has no text to select.
         if (!host.contains(e.target as Node) && window.getSelection()?.toString()) return;
+        // The picture that was opened grows into the case page (see case.css).
+        cards.forEach((other) => { other.frame.style.viewTransitionName = other.frame === frame ? "case" : "none"; });
         if (!link.contains(e.target as Node)) link.click();
       }, { signal });
       link.addEventListener("focus", () => {
@@ -80,14 +75,14 @@ export function WorkMotion() {
           if (inView && playing) scene.play(); else scene.pause();
         } else if (!loading && top < 3.5 * vh && top + height > -vh) {
           loading = true;
-          loaders[slug]().then(({ mount }) => {
+          scenes[slug]().then(({ mount }) => {
             if (signal.aborted) return;
             scene = mount(host);
             if (inView && playing) scene.play();
           }).catch(() => { loading = false; }); // The HTML poster remains available offline.
         }
       }
-      return { target, card, update,
+      return { target, card, frame, update,
         measure() { chip.textContent = frame.offsetWidth + " × " + frame.offsetHeight; },
         destroy() { visibility.disconnect(); leave(); scene?.destroy(); card.removeAttribute("data-open"); card.removeAttribute("style"); },
       };
