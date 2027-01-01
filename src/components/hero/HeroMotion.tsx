@@ -48,6 +48,9 @@ export function HeroMotion() {
       const word = one(".hero-type.difference .hero-data .word:last-child"), line = word.parentElement!;
       const size = parseFloat(getComputedStyle(line).fontSize);
       dot.style.cssText = `left:${line.offsetLeft + word.offsetLeft + word.offsetWidth + size * 0.02}px;top:${line.offsetTop + word.offsetTop + size * 0.69}px;width:${size * 0.14}px;height:${size * 0.14}px`;
+      // On narrow, tall screens the head comes down to meet the headline. hero.css does the same for the first pose.
+      const meet = (w: number, y: number) => (mobile ? y : Math.max(y, 0.541 - (0.92 * w * head) / H));
+      poses = poses.map((pose, i) => (i === 1 ? pose : { ...pose, y: meet(pose.w, pose.y) }));
       drawn = -1;
     };
 
