@@ -46,8 +46,8 @@ export function HeroMotion() {
       H = ui.clientHeight;
       reach = Math.hypot(W, stage.clientHeight);
       top = section.offsetTop;
-      end = top + section.offsetHeight;
-      run = section.offsetHeight - stage.offsetHeight;
+      end = top + section.offsetHeight - stage.offsetHeight; // fully covered by the work section
+      run = section.offsetHeight - stage.offsetHeight * 2;
       head = figures[0].getBoundingClientRect().width / 3 / (new DOMMatrix(getComputedStyle(figures[0]).transform).a || 1) / RASTER;
       const word = one(".hero-type.difference .hero-build .word:last-child"), line = word.parentElement!;
       const size = parseFloat(getComputedStyle(line).fontSize);

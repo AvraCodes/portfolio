@@ -11,14 +11,16 @@ const GLYPHS = "ABCDEFGHKLMNPRSTUVXYZ0123456789/";
 /** Where the page is, as a film would say it: seconds on an 18 second clock, and the chapter. */
 function read() {
   const middle = innerHeight / 2;
-  for (const chapter of chapters) {
+  const found = chapters.flatMap((chapter) => {
     const box = document.getElementById(chapter.id)?.getBoundingClientRect();
-    if (!box || box.bottom <= middle) continue;
-    const t = gsap.utils.clamp(0, 1, (middle - box.top) / box.height);
-    const light = document.documentElement.dataset.scene === "role" && chapter.id === "identity";
-    return { time: gsap.utils.interpolate(chapter.from, chapter.to, t), ...(light ? role : { number: chapter.number, name: chapter.name }) };
-  }
-  return { time: total, number: "08", name: "Contact" };
+    return box ? [{ ...chapter, top: box.top, bottom: box.bottom }] : [];
+  });
+  // Sections overlap, so a chapter lasts until the next one reaches the middle.
+  const i = Math.max(0, found.findLastIndex(({ top }) => top <= middle)), now = found[i];
+  if (!now) return null;
+  const t = gsap.utils.clamp(0, 1, (middle - now.top) / ((found[i + 1]?.top ?? now.bottom) - now.top));
+  const light = document.documentElement.dataset.scene === "role" && now.id === "identity";
+  return { time: gsap.utils.interpolate(now.from, now.to, t), ...(light ? role : { number: now.number, name: now.name }) };
 }
 
 export function Hud() {
@@ -38,9 +40,10 @@ export function Hud() {
       if (y < innerHeight * 0.6 || y < last - 4) delete root.dataset.chrome;
       else if (y > last + 4) root.dataset.chrome = "hidden";
       if (Math.abs(y - last) > 4) last = y;
-      scroll = y;
 
       const now = read();
+      scroll = now ? y : -1; // No chapters on this page: look again, so the clock is right after going home.
+      if (!now) return;
       clock.current!.textContent = timecode(now.time);
       bar.current!.style.transform = `scaleX(${now.time / total})`;
 

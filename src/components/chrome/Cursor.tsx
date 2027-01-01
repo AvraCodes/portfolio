@@ -32,6 +32,12 @@ export function Cursor() {
       const box = next.getBoundingClientRect(); // the fill starts from the side the pointer came in
       next.style.setProperty("--side", mouse.x > box.left + box.width / 2 ? "100%" : "0%");
     };
+    const look = (under: Element | null) => {
+      const tip = under?.closest?.<HTMLElement>("[data-tip]")?.dataset.tip;
+      cross.toggleAttribute("data-tipped", !!tip);
+      readout.textContent = tip ?? `X ${String(Math.round(mouse.x)).padStart(4, "0")} Y ${String(Math.round(mouse.y)).padStart(4, "0")}`;
+      aim(under?.closest?.<HTMLElement>(TARGETS) ?? null);
+    };
     const hide = () => { aim(null); delete html.dataset.cursor; };
     const move = (event: PointerEvent) => {
       // A pen or finger brings its own pointer, and an open dialog covers this one.
@@ -41,10 +47,7 @@ export function Cursor() {
       mouse.y = event.clientY;
       cross.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
       cross.toggleAttribute("data-flip", mouse.x > innerWidth - 130);
-      const tip = (event.target as Element).closest?.<HTMLElement>("[data-tip]")?.dataset.tip;
-      cross.toggleAttribute("data-tipped", !!tip);
-      readout.textContent = tip ?? `X ${String(Math.round(mouse.x)).padStart(4, "0")} Y ${String(Math.round(mouse.y)).padStart(4, "0")}`;
-      aim((event.target as Element).closest?.<HTMLElement>(TARGETS) ?? null);
+      look(event.target as Element);
       if (target?.matches(".button")) {
         const rect = target.getBoundingClientRect();
         pull = { x: (mouse.x - (rect.left - pull.x + rect.width / 2)) * 0.22, y: (mouse.y - (rect.top - pull.y + rect.height / 2)) * 0.3 };
@@ -57,7 +60,7 @@ export function Cursor() {
         wait = 100;
         const under = document.elementFromPoint(mouse.x, mouse.y);
         if (under?.closest("dialog")) hide();
-        else aim(under?.closest<HTMLElement>(TARGETS) ?? null);
+        else look(under);
       }
       const ease = 1 - Math.exp((-20 * Math.min(ms, 50)) / 1000);
       open += ((target ? 1 : 0) - open) * ease;

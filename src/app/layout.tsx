@@ -12,6 +12,7 @@ import "@/styles/chrome.css";
 import "@/styles/hero.css";
 import "@/styles/intro.css";
 import "@/styles/stage.css";
+import "@/styles/work.css";
 import "@/styles/about.css";
 import "@/styles/contact.css";
 
