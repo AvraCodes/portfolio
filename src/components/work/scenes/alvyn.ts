@@ -18,7 +18,7 @@ export function mount(element: HTMLElement) {
     p.box(0,0,w,630,"#100f0e");
     c.save();
     c.translate(0,270*(1-pulse(t,.95,8,.9)));
-    p.text(-17,31,python.read,42,"#847e78",500,"left",true);
+    p.text(7,31,python.read,(w-14)/(python.read.length*.6),"#847e78",500,"left",true);
     p.text(7,110,python.error,size,red,500,"left",true);
     p.box(0,88,(size*6.6+23)*pulse(t,1.04,8,.57),7,red);
     p.text(w-22,101,python.exception,size*.61,red,500,"right",true);

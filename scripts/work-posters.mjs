@@ -1,14 +1,15 @@
-// Redraws the still picture of every project from its scene. Run it with the dev server on port 3000 after changing a scene.
+// Redraws the still picture of every project from its scene. After changing a scene, start the site and run:
+// node scripts/work-posters.mjs http://localhost:3000
 // The scene modules are served to the page under /__poster, so the site's own fonts apply and no debug route is needed.
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 import ts from "typescript";
-import sharp from "sharp";
-import { readFile, readdir, stat } from "node:fs/promises";
+import { readFile, readdir, stat, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
+const base = process.argv[2] ?? "http://localhost:3000";
 const browser = await chromium.launch({channel:"chrome"});
 try {
-  const page = await browser.newPage({reducedMotion:"reduce",viewport:{width:1440,height:900}});
+  const page = await browser.newPage({reducedMotion:"reduce",viewport:{width:1440,height:900},deviceScaleFactor:2});
   await page.route("**/__poster/**",async route=>{
     const key = new URL(route.request().url()).pathname.split("/__poster/")[1];
     if(!/^(?:content\/projects|scenes\/(?:player|[a-z]+))$/.test(key)) return route.abort();
@@ -17,7 +18,7 @@ try {
     const body = ts.transpile(source,{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext});
     await route.fulfill({contentType:"text/javascript",body});
   });
-  await page.goto("http://localhost:3000/#work",{timeout:90000});
+  await page.goto(base+"/#work",{timeout:90000});
   await page.waitForSelector(".work-card");
   await page.evaluate(async()=>{
     await document.fonts.ready;
@@ -29,8 +30,10 @@ try {
     const dir = "public/work/"+slug+"/";
     for(const mobile of [false,true]){
       const size=mobile?"mobile":"desktop";
-      const [width,height]=mobile?[358,304]:[858,630];
-      const data=await page.evaluate(async({slug,width,height})=>{
+      // Wider than any frame: the page crops the empty backdrop at the sides, never the artwork.
+      const [width,height]=mobile?[640,320]:[750,315];
+      const quality=["brewweb","adrian","sidestep"].includes(slug)?.88:.96;
+      const data=await page.evaluate(async({slug,width,height,quality})=>{
         const {mount}=await import("/__poster/scenes/"+slug);
         const el=document.createElement("div");
         el.style.cssText="position:fixed;top:0;left:0;width:"+width+"px;height:"+height+"px";
@@ -42,11 +45,12 @@ try {
         const poster=capture(0);
         if(poster!==capture(scene.duration)||capture(1.34)!==capture(1.34+scene.duration)) throw new Error("Loop mismatch "+slug);
         if(poster===capture(2.7)) throw new Error("Static scene "+slug);
+        scene.seek(0);
+        const webp=el.firstChild.toDataURL("image/webp",quality);
         scene.destroy();el.remove();
-        return poster.split(",")[1];
-      },{slug,width,height});
-      const raw=Buffer.from(data,"base64");
-      await sharp(raw).webp({quality:["brewweb","adrian","sidestep"].includes(slug)?88:96}).toFile(dir+size+".webp");
+        return webp.split(",")[1];
+      },{slug,width,height,quality});
+      await writeFile(dir+size+".webp",Buffer.from(data,"base64"));
     }
     let bytes=0;
     for (const name of await readdir(dir)) bytes+=(await stat(dir+name)).size;

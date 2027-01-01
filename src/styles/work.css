@@ -24,7 +24,7 @@
 .work-index a { display: flex; align-items: center; gap: 12px; min-height: 44px; overflow: hidden; }
 .work-index span, .work-spec dt, .work-count { color: var(--mute); }
 .work-index b { position: relative; font-weight: 500; }
-.work-index b::after { content: attr(data-name); position: absolute; inset: 100% 0 auto; color: var(--lavender); }
+.work-index b::after { content: attr(data-name); content: attr(data-name) / ""; position: absolute; inset: 100% 0 auto; color: var(--lavender); }
 .work-index a { clip-path: inset(calc(50% - .75em) -5px); }
 .work-index a:focus-visible { clip-path: none; }
 .work-index a:focus-visible b::after { display: none; }
@@ -64,6 +64,7 @@
 .work-tag, .work-caption { position: absolute; font: 400 var(--label)/1.4 var(--mono); }
 .work-tag { bottom: calc(100% + 9px); color: #9b98a8; letter-spacing: .04em; }
 .work-caption { left: 3%; bottom: 4%; padding: 3px 7px; background: #100f14; color: var(--canvas); font-size: 12px; }
+.work-scene img { object-fit: cover; }
 .work-scene, .work-scene img, .work-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .work-selection { position: absolute; inset: 0; opacity: 0; border: 1px solid var(--canvas); pointer-events: none; }
 .work-selection span { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); }
@@ -120,8 +121,11 @@
   .work-panel { padding-block: 65px 36px; gap: 16px; }
   .work-frame { height: min(34svh,78vw); }
 }
+/* Cards taller than the screen scroll past instead of stacking, so nothing is cut off. */
+@media (max-height: 520px), (max-width: 760px) and (max-height: 600px) {
+  .work-active .work-card { position: relative; --c: 0 !important; }
+}
 @media (max-height: 520px) {
-  .work-active .work-card { position: relative; }
   .work-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding-block: 62px; align-items: center; }
   .work-panel .work-info, .work-card:nth-of-type(even) .work-info { grid-area: 1/2; padding: 0; }
   .work-panel .work-frame, .work-card:nth-of-type(even) .work-frame { grid-area: 1/1; height: 34vw; }
@@ -134,12 +138,18 @@
 
 /* The incoming sheet crosses another 6vh before the phone layout pins.
    Its anchor follows the content, keeping direct links and keyboard focus aligned. */
-@media (max-width: 760px) and (min-height: 521px) {
+@media (max-width: 760px) and (min-height: 601px) {
   [data-motion="on"] .work-target { position: relative; top: 6lvh; }
   [data-motion="on"] .work-panel { min-height: 106lvh; padding-top: calc(6lvh + 12.85svh); }
   .work-active .work-card { top: -6lvh; }
 }
-@media (max-width: 760px) and (min-height: 521px) and (max-height: 740px) {
+@media (max-width: 760px) and (min-height: 601px) and (max-height: 740px) {
   [data-motion="on"] .work-panel { padding-top: calc(6lvh + 65px); }
 }
 @media (scripting: none) { .work-section { margin-top: 0; } }
+
+@media print {
+  .work-active .work-card { position: relative; --c: 0 !important; }
+  .work-active .work-card .work-clip { clip-path: none; }
+  .work-active :is(.work-line span, .work-spec div, .work-blurb, .work-link) { opacity: 1 !important; transform: none !important; }
+}

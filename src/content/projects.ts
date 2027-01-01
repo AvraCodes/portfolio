@@ -28,7 +28,7 @@ export const projects = [
   {
     slug: "alvyn", name: "Alvyn", type: "AI data analyst", built: "FastAPI, Gemini, pandas, matplotlib",
     blurb: "Ask a question about a dataset and Alvyn writes Python to answer it. If the script fails, it reads the error and tries again.",
-    caption: "64 test messages", alt: "A Python KeyError is corrected and letters fall into a plot of 64 synthetic message risk scores.",
+    caption: "Illustration, 64 coco test scores", alt: "A Python KeyError is corrected and letters fall into a plot of 64 synthetic message risk scores.",
   },
 ] as const;
 

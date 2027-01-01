@@ -8,9 +8,9 @@ export function mount(element: HTMLElement) {
     const focus = pulse((time + 3) % 8, 1.55, 6.9, .8);
     stage(p, w, "#30202a", "#0c0813");
     const drift = 210 * Math.sin(angle) ** 3;
-    for (let i = -3; i <= 3; i++) {
+    for (let i = -4; i <= 4; i++) {
       const x = i * 257 + drift;
-      if (Math.abs(x)>w/2+135) continue;
+      if (Math.abs(x)>p.view.w/2+135) continue;
       const panel = ((i+4)%3)-1;
       const position = Math.abs(x / 257);
       c.save();
@@ -58,6 +58,6 @@ export function mount(element: HTMLElement) {
       c.fillStyle=shade; c.fillRect(-121,-204,242,408);
       c.restore();
     }
-    reflection(p,w,540,"#0c0813");
+    reflection(p,540,"#0c0813");
   }, ["/work/coco/dog.webp"]);
 }

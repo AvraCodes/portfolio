@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
@@ -12,9 +12,11 @@ const find = async ({ params }: Props) => {
 
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
 
-export async function generateMetadata(props: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug, name, type, blurb } = await find(props);
-  return { title: `${name}, ${type} by ${site.name}`, description: blurb, alternates: { canonical: `/work/${slug}` } };
+  const title = `${name}, ${type} by ${site.name}`, url = `/work/${slug}`;
+  const { images } = (await parent).openGraph ?? {}; // the home page's picture, until a case has its own
+  return { title, description: blurb, alternates: { canonical: url }, openGraph: { title, description: blurb, url, images } };
 }
 
 export default async function CasePage(props: Props) {

@@ -17,7 +17,7 @@ function read() {
   });
   // Sections overlap, so a chapter lasts until the next one reaches the middle.
   const i = Math.max(0, found.findLastIndex(({ top }) => top <= middle)), now = found[i];
-  if (!now) return { time: 0, number: chapters[0].number, name: chapters[0].name };
+  if (!now) return null;
   const t = gsap.utils.clamp(0, 1, (middle - now.top) / ((found[i + 1]?.top ?? now.bottom) - now.top));
   const light = document.documentElement.dataset.scene === "role" && now.id === "identity";
   return { time: gsap.utils.interpolate(now.from, now.to, t), ...(light ? role : { number: now.number, name: now.name }) };
@@ -40,9 +40,10 @@ export function Hud() {
       if (y < innerHeight * 0.6 || y < last - 4) delete root.dataset.chrome;
       else if (y > last + 4) root.dataset.chrome = "hidden";
       if (Math.abs(y - last) > 4) last = y;
-      scroll = y;
 
       const now = read();
+      scroll = now ? y : -1; // No chapters on this page: look again, so the clock is right after going home.
+      if (!now) return;
       clock.current!.textContent = timecode(now.time);
       bar.current!.style.transform = `scaleX(${now.time / total})`;
 

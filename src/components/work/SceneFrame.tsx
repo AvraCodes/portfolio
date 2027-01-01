@@ -9,7 +9,7 @@ export function SceneFrame({ project, index }: { project: Project; index: number
         <div className="work-clip" role="img" aria-label={alt}>
           <div className="work-scene">
             <picture>
-              <source media="(max-width:760px)" srcSet={`/work/${slug}/mobile.webp`} />
+              <source media="(max-width:1100px),(max-height:520px)" srcSet={`/work/${slug}/mobile.webp`} />
               {/* Local, pre-sized poster doubles as the script-free scene. */}
               <img loading="lazy" src={`/work/${slug}/desktop.webp`} alt="" />
             </picture>

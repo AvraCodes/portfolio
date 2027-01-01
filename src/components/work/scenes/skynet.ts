@@ -14,9 +14,9 @@ export function mount(element: HTMLElement) {
     const size = m ? 29 : 19;
     const w = m ? 742 : 858;
     stage(p,w,"#151615","#050607");
-    for (let n = 0; n < 24; n++) {
-      p.box(w/2 + (n-12)*42,0,1,630,"#ffffff09");
-      p.box(0,315+(n-12)*42,w,1,"#ffffff09");
+    for (let n = -20; n <= 20; n++) {
+      p.box(w/2+n*42,p.view.y,1,p.view.h,"#ffffff09");
+      p.box(p.view.x,315+n*42,p.view.w,1,"#ffffff09");
     }
     c.translate(w/2,315+4*Math.sin(time*Math.PI/5));
     c.scale(m?.87:.8,m?.87:.8);

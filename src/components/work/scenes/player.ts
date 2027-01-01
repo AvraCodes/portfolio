@@ -8,6 +8,8 @@ export const pulse = (t: number, start: number, end: number, ramp = .35) =>
 export const ink = "#101012";
 
 export class Pen {
+  /** The part of the scene the frame shows. It reaches past the artwork when the frame is wider or taller. */
+  view = { x: 0, y: 0, w: 0, h: 0 };
   constructor(readonly ctx: CanvasRenderingContext2D, readonly sans: string, readonly mono: string) {}
   box(x: number, y: number, w: number, h: number, color: string, radius = 0) {
     const c = this.ctx;
@@ -42,9 +44,14 @@ export function player(host: HTMLElement, duration: number, paint: Paint, assets
   let seconds = 0, playing = false, ready = false, dead = false, last = 0, raf = 0;
   const draw = () => {
     if (!ready || dead) return;
-    const mobile = host.clientWidth / host.clientHeight < 1.27;
+    const mobile = host.clientWidth < 700, width = mobile ? 742 : 858;
+    // One scale for both directions: the artwork always fits whole, and the backdrop fills the rest.
+    const k = Math.min(canvas.width / width, canvas.height / 630);
+    const w = canvas.width / k, h = canvas.height / k;
+    pen.view = { x: (width - w) / 2, y: (630 - h) / 2, w, h };
     c.save();
-    c.scale(canvas.width / (mobile ? 742 : 858), canvas.height / 630);
+    c.scale(k, k);
+    c.translate(-pen.view.x, -pen.view.y);
     paint(pen, seconds, mobile, images);
     c.restore();
   };
@@ -83,25 +90,25 @@ export function player(host: HTMLElement, duration: number, paint: Paint, assets
 
 // A low-contrast studio backdrop. The reflected strip samples only the finished artwork.
 export function stage(p: Pen, width: number, center: string, edge: string) {
-  const c = p.ctx;
+  const c = p.ctx, { x, y, w, h } = p.view;
   const light = c.createRadialGradient(width / 2, 310, 0, width / 2, 310, width * .67);
   light.addColorStop(0, center);
   light.addColorStop(1, edge);
   c.fillStyle = light;
-  c.fillRect(0, 0, width, 630);
+  c.fillRect(x, y, w, h);
 }
-export function reflection(p: Pen, width: number, floor: number, color: string) {
-  const c = p.ctx;
+export function reflection(p: Pen, floor: number, color: string) {
+  const c = p.ctx, { x, y, w, h } = p.view;
   c.save();
-  c.beginPath(); c.rect(0, floor+5, width, 630-floor-5); c.clip();
+  c.beginPath(); c.rect(x, floor+5, w, y+h-floor-5); c.clip();
   c.translate(0, floor * 2 + 10);
   c.scale(1, -1);
   c.globalAlpha = .18;
-  c.drawImage(c.canvas, 0, 0, width, 630);
+  c.drawImage(c.canvas, x, y, w, h);
   c.restore();
   const fade = c.createLinearGradient(0, floor, 0, 625);
   fade.addColorStop(0, "transparent");
   fade.addColorStop(1, color);
   c.fillStyle = fade;
-  c.fillRect(0, floor, width, 630-floor);
+  c.fillRect(x, floor, w, y+h-floor);
 }

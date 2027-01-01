@@ -65,6 +65,6 @@ export function mount(element: HTMLElement) {
     p.text(w/2,h/2+(m?10:6),clients[(step+1+(time%3>2.25?1:0))%3],m?28:17,"white",500,"center",true);
     p.box(w-39,h/2,19,2,"white");p.box(w-30,h/2-9,2,19,"white");
     c.restore();
-    reflection(p,w,544,"#0c0c0c");
+    reflection(p,544,"#0c0c0c");
   },["coffee","dancer","globe"].map(name=>"/work/brewweb/"+name+".webp"));
 }

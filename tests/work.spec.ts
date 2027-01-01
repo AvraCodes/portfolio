@@ -65,3 +65,38 @@ test("project cards fit every width", async ({ page, isMobile }) => {
     await expect.poll(overflow, { message: `${width}px` }).toEqual([]);
   }
 });
+
+test("a picture opens its project even while text is selected", async ({ page }) => {
+  await page.goto("/#work-coco");
+  await page.waitForSelector(".work-active");
+  const card = page.locator('[data-project="coco"]');
+  await expect(card).toHaveAttribute("data-open", "");
+  await card.locator(".work-blurb").evaluate((el) => getSelection()!.selectAllChildren(el));
+  await card.locator(".work-blurb").click({ trial: true });
+  await card.locator(".work-blurb").dispatchEvent("click");
+  await expect(page).toHaveURL(/#work-coco$/);
+  await card.locator(".work-frame").dispatchEvent("click");
+  await expect(page).toHaveURL(/\/work\/coco$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+
+  // Back home at the same scroll position, the clock has to read the page again.
+  await page.locator("main a").click();
+  await expect(page.locator(".work-active")).toBeVisible();
+  await expect(page.locator(".hud-foot").last()).toContainText("WORK", { ignoreCase: true });
+});
+
+test("short screens scroll through the cards, and print shows everything", async ({ page }) => {
+  for (const size of [{ width: 844, height: 390 }, { width: 375, height: 553 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/#work");
+    await page.waitForSelector(".work-active");
+    await expect(page.locator(".work-card").first()).toHaveCSS("position", "relative");
+    await page.locator(".work-target").nth(1).evaluate((el) => el.scrollIntoView());
+    await expect(page.locator(".work-panel").first()).toHaveCSS("transform", /none|matrix\(1, 0, 0, 1, 0, 0\)/);
+  }
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.emulateMedia({ media: "print" });
+  for (const part of [".work-blurb", ".work-link", ".work-line span"])
+    await expect(page.locator(".work-card").last().locator(part).first()).toHaveCSS("opacity", "1");
+  await expect(page.locator(".work-card").last().locator(".work-line span").first()).toHaveCSS("transform", "none");
+});
