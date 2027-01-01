@@ -1,43 +1,16 @@
 import { site } from "@/content/site";
 import { tools } from "@/content/tools";
 import { HeroMotion } from "./HeroMotion";
-import { silhouette } from "./silhouette";
+import { Figure, Line, Type } from "./Type";
 
-// Letters are separate boxes so they can rise one by one, which switches the font's own kerning off.
-const KERN: Record<string, number> = { AV: -0.075, VR: -0.02, RA: -0.01, PA: -0.07, AU: -0.01, AT: -0.085, TA: -0.085 };
-
-function Line({ id, words }: { id: string; words: string[] }) {
-  return (
-    <div className={`hero-${id}`} data-line={id}>
-      {words.map((word) => (
-        <span className="word" key={word}>
-          {[...word].map((letter, i) => (
-            <span className="letter" key={i} style={{ marginLeft: `${KERN[word[i - 1] + letter] ?? 0}em` }}>{letter}</span>
-          ))}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/**
- * The headline inverts exactly at the silhouette's edge because it is drawn twice: once with color-burn,
- * then with difference. Neither copy may have a wrapper with a transform, opacity, filter or z-index.
- */
-function Type({ blend }: { blend: "burn" | "difference" }) {
-  return (
-    <div className={`hero-type ${blend}`} aria-hidden="true">
-      <div className="hero-im" data-line="im"><span className="word"><span className="letter">I’m</span></span></div>
-      <Line id="name" words={site.name.toUpperCase().split(" ")} />
-      <Line id="data" words={["DATA", "SCIENTIST"]} />
-      <Line id="ai" words={["AI", "ENGINEER"]} />
-      <div className="hero-line" data-line="line">I build AI agents and data tools,<br />then try hard to break them.</div>
-    </div>
-  );
-}
-
-const Figure = ({ className }: { className: string }) => (
-  <svg className={`hero-figure ${className}`} viewBox="-1500 0 3000 2870" aria-hidden="true"><path d={silhouette} /></svg>
+const headline = (
+  <>
+    <div className="hero-im" data-line="im"><span className="word"><span className="letter">I’m</span></span></div>
+    <Line id="name" words={site.name.toUpperCase().split(" ")} />
+    <Line id="data" words={["DATA", "SCIENTIST"]} />
+    <Line id="ai" words={["AI", "ENGINEER"]} />
+    <div className="hero-line" data-line="line">I build AI agents and data tools,<br />then try hard to break them.</div>
+  </>
 );
 
 export function Hero() {
@@ -67,8 +40,8 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-light"><div className="hero-grid" /><Figure className="ink" /></div>
-        <Type blend="burn" />
-        <Type blend="difference" />
+        <Type blend="burn">{headline}</Type>
+        <Type blend="difference">{headline}</Type>
         <svg className="hero-rim" aria-hidden="true"><circle r="0" /></svg>
         <i className="hero-dot" aria-hidden="true" />
 

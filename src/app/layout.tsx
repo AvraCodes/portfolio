@@ -9,6 +9,7 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/chrome.css";
 import "@/styles/hero.css";
+import "@/styles/intro.css";
 
 const satoshi = localFont({
   variable: "--font-satoshi",
@@ -31,9 +32,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0c0815", colorScheme: "dark" };
 
+// Runs before the first paint, so neither the intro nor the motion setting can flash the wrong state.
+const early = `(function(d,l,m){
+  try{l=localStorage;m=l.motion}catch(e){}
+  var on=m?m==="on":!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  d.motion=on?"on":"off";
+  if(on&&l&&!l.intro&&location.pathname==="/"&&!location.hash&&!(navigator.connection||{}).saveData)d.intro="on";
+})(document.documentElement.dataset)`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${satoshi.variable} ${mono.variable}`}>
+    <html lang="en" className={`${satoshi.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: early }} /></head>
       <body>
         <a className="skip-link label" href="#main">Skip to content</a>
         <Nav />

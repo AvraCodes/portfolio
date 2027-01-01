@@ -119,7 +119,10 @@
   margin-right: 10px;
   border: 1px solid currentColor;
 }
-.nav-motion[aria-pressed="true"] i { background: currentColor; }
+/* Driven by the attribute the early script sets, so the label is right before React starts. */
+.nav-motion span::after { content: "off"; }
+[data-motion="on"] .nav-motion span::after { content: "on"; }
+[data-motion="on"] .nav-motion i { background: currentColor; }
 
 .nav, .hud-foot { transition: transform 0.7s var(--out), opacity 0.4s; }
 [data-chrome="hidden"] .nav:not(:has(:focus-visible)) { transform: translateY(-90px); opacity: 0; }

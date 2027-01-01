@@ -36,7 +36,7 @@ export function HeroMotion() {
     const dot = one(".hero-dot"), offers = all(".hero-offers li"), sentence = all("[data-line=line]"), tags = all(".hero-role li");
     const root = document.documentElement;
 
-    let W = 0, H = 0, reach = 0, top = 0, run = 1, head = 0, mobile = false, poses = POSES.desktop;
+    let W = 0, H = 0, reach = 0, top = 0, end = 0, run = 1, head = 0, mobile = false, poses = POSES.desktop;
     const measure = () => {
       mobile = matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
       poses = mobile ? POSES.mobile : POSES.desktop;
@@ -44,6 +44,7 @@ export function HeroMotion() {
       H = ui.clientHeight;
       reach = Math.hypot(W, stage.clientHeight);
       top = section.offsetTop;
+      end = top + section.offsetHeight;
       run = section.offsetHeight - stage.offsetHeight;
       head = figures[0].getBoundingClientRect().width / 3 / (new DOMMatrix(getComputedStyle(figures[0]).transform).a || 1) / RASTER;
       const word = one(".hero-type.difference .hero-data .word:last-child"), line = word.parentElement!;
@@ -128,7 +129,7 @@ export function HeroMotion() {
     const tick = (_: number, ms: number) => {
       const moved = scrollY - scrolled, dt = Math.min(ms, 50) / 1000;
       scrolled = scrollY;
-      if (scrollY > top + run + H) return; // scrolled out of view
+      if (scrollY > end) return; // scrolled out of view
       let p = toProgress(clamp(0, 1, (scrollY - top) / run));
       if (!motion) {
         p = p < 0.1 ? 0 : p < 0.45 ? 0.3 : 1; // three still pictures

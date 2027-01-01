@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test";
 
+const returning = () => localStorage.setItem("intro", "seen");
+
 test("home loads cleanly and never scrolls sideways", async ({ page }) => {
   const problems: string[] = [];
   page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
   page.on("pageerror", (error) => problems.push(String(error)));
   page.on("requestfailed", (request) => problems.push(`${request.url()} ${request.failure()?.errorText}`));
+  await page.addInitScript(returning);
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/avra paul/i);
   const overflow = await page.evaluate(() => {
@@ -45,6 +48,7 @@ test("motion follows the system setting until the visitor chooses", async ({ bro
 });
 
 test("scrolling the hero plays its scenes", async ({ page }) => {
+  await page.addInitScript(returning);
   await page.goto("/");
   const root = page.locator("html");
   await expect(root).toHaveAttribute("data-motion", "on");
@@ -55,4 +59,30 @@ test("scrolling the hero plays its scenes", async ({ page }) => {
   // Gone from view means gone from the tab order too.
   await expect(page.getByRole("link", { name: "See the work" })).toBeHidden();
   await expect(page.getByText("I keep score.")).toBeVisible();
+});
+
+test("the intro plays once, opens onto the page by itself and never returns", async ({ page }) => {
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(page.getByRole("button", { name: "Skip intro" })).toBeVisible();
+  await expect(root).not.toHaveAttribute("data-intro", { timeout: 12_000 });
+  await page.reload();
+  await expect(root).toHaveAttribute("data-motion", "on");
+  await expect(root).not.toHaveAttribute("data-intro");
+});
+
+test("any key skips the intro, and a link to a section never shows it", async ({ page, browser, baseURL }) => {
+  await page.goto("/");
+  const skip = page.getByRole("button", { name: "Skip intro" });
+  await expect(skip).toBeVisible();
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(page.locator("html")).not.toHaveAttribute("data-intro", { timeout: 1500 });
+  }).toPass({ timeout: 5000 }); // well before the 7 s it takes on its own
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  const other = await (await browser.newContext({ baseURL })).newPage();
+  await other.goto("/#identity");
+  await expect(other.getByRole("button", { name: "Skip intro" })).toBeHidden();
+  await other.context().close();
 });

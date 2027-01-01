@@ -1,9 +1,9 @@
-.hero {
+.hero, .intro {
   --head: min(55.56svh, 39.93vw);
   --x: 50.1vw;
   --y: max(10svh, 54.1svh - var(--head) * 0.92);
-  height: 330lvh; /* one screen that stays, plus the run that plays the scenes */
 }
+.hero { height: 330lvh; } /* one screen that stays, plus the run that plays the scenes */
 .hero-stage {
   position: sticky;
   top: 0;
@@ -163,7 +163,8 @@
 }
 
 @media (max-width: 760px) and (orientation: portrait) {
-  .hero { --head: min(69.2vw, 36svh); --x: 62.3vw; --y: 19svh; height: 200lvh; }
+  .hero, .intro { --head: min(69.2vw, 36svh); --x: 62.3vw; --y: 19svh; }
+  .hero { height: 200lvh; }
   .hero-type .word { display: table; }
   .hero-type .word + .word { margin-left: 0; }
   .hero-im { left: 34px; top: calc(33.5svh - 26px); font-size: 20px; }
