@@ -43,3 +43,16 @@ test("motion follows the system setting until the visitor chooses", async ({ bro
   await expect(root).toHaveAttribute("data-motion", "on");
   await context.close();
 });
+
+test("scrolling the hero plays its scenes", async ({ page }) => {
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-motion", "on");
+  await expect(root).not.toHaveAttribute("data-scene");
+  await expect(page.getByRole("link", { name: "See the work" })).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect(root).toHaveAttribute("data-scene", "role");
+  // Gone from view means gone from the tab order too.
+  await expect(page.getByRole("link", { name: "See the work" })).toBeHidden();
+  await expect(page.getByText("I keep score.")).toBeVisible();
+});

@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/chrome.css";
+import "@/styles/hero.css";
 
 const satoshi = localFont({
   variable: "--font-satoshi",
