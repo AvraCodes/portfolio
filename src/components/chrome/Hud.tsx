@@ -28,11 +28,12 @@ export function Hud() {
 
   useEffect(() => {
     const root = document.documentElement;
-    let scroll = -1, last = 0, label = "", scramble: gsap.core.Tween | undefined;
+    let scroll = -1, last = 0, label = "", scene: string | undefined, scramble: gsap.core.Tween | undefined;
 
     const update = () => {
       const y = window.scrollY;
-      if (y === scroll) return;
+      if (y === scroll && scene === root.dataset.scene) return;
+      scene = root.dataset.scene;
       // Hide on the way down, return on the way up. The hero's first screen always shows it.
       if (y < innerHeight * 0.6 || y < last - 4) delete root.dataset.chrome;
       else if (y > last + 4) root.dataset.chrome = "hidden";

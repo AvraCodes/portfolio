@@ -47,3 +47,26 @@ button { border: 0; padding: 0; background: none; color: inherit; font: inherit;
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 2px 20px 0;
+  font: 500 var(--label-l) / 1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(var(--fill) 0 0) 0 / 0 100% no-repeat, var(--ground);
+  transition: background-size 0.5s var(--out), color 0.3s;
+}
+.button.solid { --ground: var(--canvas); --fill: var(--ink); color: var(--ink); }
+.button.ghost { --ground: rgb(10 7 18 / 0.78); --fill: var(--canvas); color: var(--canvas); box-shadow: inset 0 0 0 1px rgb(237 236 241 / 0.4); }
+.button span { transition: transform 0.5s var(--out); }
+.button:hover, .button:focus-visible { background-size: 100% 100%, auto; }
+.button.solid:is(:hover, :focus-visible) { color: var(--canvas); }
+.button.ghost:is(:hover, :focus-visible) { color: var(--ink); }
+.button:hover span { transform: translateX(4px); }
+@media (max-width: 760px) { .button { min-height: 44px; } }

@@ -122,7 +122,7 @@
 .nav-motion[aria-pressed="true"] i { background: currentColor; }
 
 .nav, .hud-foot { transition: transform 0.7s var(--out), opacity 0.4s; }
-[data-chrome="hidden"] .nav:not(:focus-within) { transform: translateY(-90px); opacity: 0; }
+[data-chrome="hidden"] .nav:not(:has(:focus-visible)) { transform: translateY(-90px); opacity: 0; }
 [data-chrome="hidden"] .hud-foot { transform: translateY(60px); opacity: 0; }
 [data-motion="off"] .nav, [data-motion="off"] .hud-foot { transition: none; }
 
