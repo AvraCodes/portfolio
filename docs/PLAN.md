@@ -147,7 +147,7 @@ One merge commit from `redesign` into `main`, after the owner approves. Rollback
 |---|---|
 | Blend mode or CSS 3D stutters on Safari or phones | Measured at M1 before anything is built on it; WebGL fallback above |
 | Mobile checked only in emulation | Owner opens the M1 preview on a real phone |
-| Site reads as a copy of the reference | Match layout and motion, but own words, silhouette, media and toys. Footer credit: "Design inspired by Diego Gomes" (owner agreed) |
+| Site reads as a copy of the reference | Match layout and motion, but own words, silhouette, media and toys. No footer credit (owner asked to remove it) |
 | Synthetic or recorded demos mistaken for live ones | Labelled on screen |
 | Main keeps moving (activity commits) | They touch only `.activity` and `README.md`; main is merged into `redesign` before go-live, and the README keeps its timestamp marker |
 | Film quality without footage | Built from site scenes and the portrait; the site works without it, so it can ship later |
