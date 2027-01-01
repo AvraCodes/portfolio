@@ -91,6 +91,10 @@ test("short screens scroll through the cards, and print shows everything", async
     await expect(page.locator(".work-card").first()).toHaveCSS("position", "relative");
     await page.locator(".work-target").nth(1).evaluate((el) => el.scrollIntoView());
     await expect(page.locator(".work-panel").first()).toHaveCSS("transform", /none|matrix\(1, 0, 0, 1, 0, 0\)/);
+    if (size.height < 520) for (const card of await page.locator(".work-card").all()) {
+      const room = await card.evaluate((el) => el.querySelector(".work-panel")!.getBoundingClientRect().top + innerHeight - el.querySelector(".work-link")!.getBoundingClientRect().bottom);
+      expect(room, (await card.getAttribute("data-project"))!).toBeGreaterThan(24); // inside the frame line
+    }
   }
   await page.evaluate(() => scrollTo(0, 0));
   await page.emulateMedia({ media: "print" });

@@ -144,6 +144,10 @@
 body::before, body::after { content: ""; position: fixed; z-index: 49; inset: 0 0 auto; height: clamp(104px, 9.9vw, 170px); background: linear-gradient(var(--night-edge) 58%, transparent); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
 body::after { inset: auto 0 0; height: clamp(92px, 8.7vw, 150px); rotate: 180deg; }
 [data-veil~="top"]:not([data-chrome="hidden"]) body::before, [data-veil~="foot"]:is([data-tracking], [data-skimming], :not([data-chrome="hidden"])) body::after { opacity: 1; }
+@media (max-height: 520px) { /* no room to keep it on short screens */
+  [data-chrome="hidden"] .hud-foot { transform: translateY(60px); opacity: 0; }
+  [data-veil~="foot"][data-chrome="hidden"] body::after { opacity: 0; }
+}
 [data-motion="off"] :is(.nav, .hud-foot), [data-motion="off"] body::before, [data-motion="off"] body::after { transition: none; }
 /* Without JavaScript nothing can hide the bars or move the clock. */
 html:not([data-motion]) .nav { position: absolute; }

@@ -136,12 +136,15 @@
   .work-active .work-card { position: relative; --c: 0 !important; }
 }
 @media (max-height: 520px) {
-  .work-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding-block: 44px 30px; align-items: center; }
+  .work-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding-block: 40px 30px; align-items: center; }
   .work-panel .work-info, .work-card:nth-of-type(even) .work-info { grid-area: 1/2; padding: 0; }
   .work-panel .work-frame, .work-card:nth-of-type(even) .work-frame { grid-area: 1/1; height: 34vw; }
-  .work-panel .work-info h3 { font-size: 7vw; margin: 10px 0 14px; }
-  [data-project="comment-category-prediction"] .work-info h3 { font-size: 5vw; }
-  .work-blurb { margin: 12px 0 14px; }
+  .work-panel .work-info h3 { font-size: 6vw; margin: 8px 0 10px; }
+  /* The long name takes two lines instead of three, so the button stays above the bottom bar. */
+  [data-project="comment-category-prediction"] .work-info h3 { font-size: 3.9vw; }
+  [data-project="comment-category-prediction"] .work-line { display: inline-block; margin: -.06em .18em -.06em 0; }
+  .work-blurb { margin: 8px 0 12px; }
+  .work-tag { margin-left: 16px; } /* clear of the corner mark */
 }
 .work-active .work-header:not([data-open]) .work-line:last-child::after { opacity: 0; }
 .work-active .work-header[data-open] .work-line:last-child::after { animation: work-row .7s .35s backwards; }
