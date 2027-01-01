@@ -82,3 +82,30 @@ test("links to later sections land on them, and switching motion keeps the place
     }
   }
 });
+
+test("the system's reduced-motion switch also keeps the place", async ({ page }) => {
+  await page.goto("/#services");
+  await page.waitForSelector(".method-live");
+  const top = () => page.locator("#services").evaluate((el) => Math.abs(el.getBoundingClientRect().top));
+  for (const reducedMotion of ["reduce", "no-preference"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await expect(page.locator("html")).toHaveAttribute("data-motion", reducedMotion === "reduce" ? "off" : "on");
+    await page.waitForTimeout(300);
+    expect(await top(), reducedMotion).toBeLessThan(20);
+  }
+});
+
+test("a link past the film still lands if the film fails to load, and it can start later", async ({ page }) => {
+  await page.route("**/*.js", async (route) => {
+    const response = await route.fetch();
+    if ((await response.text()).includes("method-count")) await route.abort(); // the film's own script
+    else await route.fulfill({ response });
+  });
+  await page.goto("/404-first");
+  await page.goto("/#services");
+  await expect(page.locator(".method-section")).toHaveAttribute("data-still", "");
+  expect(await page.locator("#services").evaluate((el) => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(20);
+  const motion = page.getByRole("button", { name: /motion/i });
+  await motion.evaluate((el: HTMLElement) => el.click());
+  await expect(page.locator(".method-section")).not.toHaveAttribute("data-still");
+});

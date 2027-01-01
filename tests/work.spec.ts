@@ -79,8 +79,8 @@ test("a picture opens its project even while text is selected", async ({ page })
   await expect(page).toHaveURL(/\/work\/coco$/);
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
 
-  // Back home at the same scroll position, the clock has to read the page again.
-  await page.locator("main a").click();
+  // Back home, the clock has to read the page again.
+  await page.locator(".case-close").click();
   await expect(page.locator(".work-active")).toBeVisible();
   await expect(page.locator(".hud-foot").last()).toContainText("WORK", { ignoreCase: true });
 });

@@ -24,17 +24,20 @@ export function motionOn() {
 export function setMotion(on: boolean) {
   choice = on ? "on" : "off";
   try { localStorage.setItem(KEY, choice); } catch { /* storage blocked: the choice lasts for this page only */ }
-  listeners.forEach((listener) => listener());
+  notify();
 }
 
+// Everyone hears it in one go, so that React switches the whole page at once and the reader's place can be kept.
+const notify = () => listeners.forEach((listener) => listener());
+let media: MediaQueryList | undefined;
+
 function subscribe(listener: () => void) {
-  const media = matchMedia(QUERY);
+  if (!media) {
+    media = matchMedia(QUERY);
+    media.addEventListener("change", notify);
+  }
   listeners.add(listener);
-  media.addEventListener("change", listener);
-  return () => {
-    listeners.delete(listener);
-    media.removeEventListener("change", listener);
-  };
+  return () => { listeners.delete(listener); };
 }
 
 export const useMotion = () => useSyncExternalStore(subscribe, motionOn, () => false);

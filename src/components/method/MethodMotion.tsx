@@ -8,8 +8,8 @@ export function MethodMotion() {
   const motion = useMotion();
 
   useGSAP(() => {
-    if (!motion) return;
     const root = marker.current!.parentElement!;
+    if (!motion) { delete root.dataset.still; return; }
     root.classList.add("method-live");
     let dispose: (() => void) | undefined;
     let stopped = false;
@@ -19,8 +19,10 @@ export function MethodMotion() {
       import("./timeline").then(({ direct }) => {
         if (!stopped) dispose = direct(root);
       }).catch(() => {
+        const next = root.nextElementSibling!, before = next.getBoundingClientRect().top;
         root.classList.remove("method-live");
         root.dataset.still = ""; // gives the scroll length back too
+        if (before < innerHeight) scrollBy({ top: next.getBoundingClientRect().top - before, behavior: "instant" });
       });
     }, { rootMargin: "150% 0px" });
     near.observe(root);

@@ -1,8 +1,21 @@
+import type { ReactNode } from "react";
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/content/projects";
+import { Case, Figure } from "@/components/case/Case";
+import { Inbox } from "@/components/case/coco/Inbox";
+import { Steps } from "@/components/case/coco/Steps";
+import { cases } from "@/content/cases";
+import { projects, type Slug } from "@/content/projects";
 import { site } from "@/content/site";
+
+// What sits between the three texts of each case.
+const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
+  coco: [
+    <Figure key="1" id="01.1" title="Inbox stress test" note="Each setting is its own recorded run"><Inbox /></Figure>,
+    <Figure key="2" id="01.2" title="One message, six steps" note="Only steps 03 to 05 use a model"><Steps /></Figure>,
+  ],
+};
 
 type Props = { params: Promise<{ slug: string }> };
 const find = async ({ params }: Props) => {
@@ -20,7 +33,9 @@ export async function generateMetadata(props: Props, parent: ResolvingMetadata):
 }
 
 export default async function CasePage(props: Props) {
-  const { slug, name, type, blurb } = await find(props);
+  const project = await find(props), { slug, name, type, blurb } = project;
+  const study = cases[slug], [first, second] = figures[slug] ?? [];
+  if (study) return <Case project={project} study={study} first={first} second={second} />;
   return (
     <>
       <div className="stage" aria-hidden="true" />
