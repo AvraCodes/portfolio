@@ -16,7 +16,7 @@ test("the divider follows a drag and the arrow keys, and picking a taken site sw
   await expect(page.getByRole("group", { name: "Right side" }).getByRole("button", { name: "Noir Cafe" })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("the window snaps to the nearest captured width and says what changed", async ({ page }) => {
+test("the window snaps to the nearest captured width and says what changed", async ({ page, isMobile }) => {
   await page.goto("/work/brewweb");
   const pane = page.locator(".resize-window"), screen = page.getByRole("group", { name: "Screen" });
   await screen.scrollIntoViewIfNeeded();
@@ -30,12 +30,22 @@ test("the window snaps to the nearest captured width and says what changed", asy
   const stage = (await page.locator(".resize-stage").boundingBox())!, box = (await pane.boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2); // a click alone changes nothing
   await expect(screen.getByRole("button", { name: "Phone" })).toHaveAttribute("aria-pressed", "true");
-  await page.mouse.move(box.x + 4, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(stage.x + stage.width - 2, box.y + box.height / 2, { steps: 5 });
-  await page.mouse.up();
+  const pull = async (from: number, to: number) => {
+    await page.mouse.move(from, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+  };
+  // From the grip outwards; a phone has no room there, so drag across the picture.
+  await (isMobile ? pull(box.x + 4, stage.x + stage.width - 2) : pull(box.x + box.width - 3, stage.x + stage.width + 60));
   await expect(screen.getByRole("button", { name: "Desktop" })).toHaveAttribute("aria-pressed", "true");
   await expect.poll(width).toBe("1440");
+
+  if (isMobile) return;
+  await screen.getByRole("button", { name: "Phone" }).click();
+  await expect.poll(width).toBe("390");
+  await pull(box.x + 3, stage.x + 2);
+  await expect(screen.getByRole("button", { name: "Desktop" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("swiping up or down over a figure scrolls the page and leaves the figure alone", async ({ page, isMobile }) => {
