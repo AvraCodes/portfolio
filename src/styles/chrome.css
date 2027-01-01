@@ -114,7 +114,7 @@
   transition: transform 0.5s var(--out);
 }
 .nav > nav a:hover::after, .nav > nav a:focus-visible::after { transform: none; transform-origin: 0 0; }
-.nav-motion, .nav-sound { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.nav-motion, .nav-sound { white-space: nowrap; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .nav-sound { display: flex; align-items: center; gap: 10px; }
 .nav-sound i { display: flex; align-items: end; gap: 2px; height: 11px; }
 .nav-sound b { width: 2px; height: 100%; background: currentColor; transform: scaleY(var(--h, 0.45)); transform-origin: 0 100%; }
@@ -252,10 +252,11 @@ html:has(.menu[open]) { overflow: hidden; }
   .nav-resume { gap: 5px; padding: 6px 8px; }
   .nav { gap: clamp(9px,3.4vw,18px); }
 }
-@media (max-width: 370px) {
-  .nav-motion { white-space: nowrap; }
+@media (max-width: 389px) {
   .nav-motion span, .nav-resume span { display: none; }
 }
+@media (max-width: 335px) { .nav { gap: 8px; } }
+@media (min-width: 761px) and (max-width: 819px) { .nav, .nav > nav { gap: 18px; } }
 @media (max-width: 760px) and (scripting: none) {
   .nav-resume { position: absolute; right: 0; top: 34px; }
 }

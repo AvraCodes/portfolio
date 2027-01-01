@@ -71,6 +71,7 @@
 .tool > div::after { content: ""; position: absolute; top: 9px; right: 8px; width: 5px; height: 5px; background: var(--lavender); }
 .tool .label { position: absolute; top: 4px; left: 7px; font-size: 12px; letter-spacing: 0; color: var(--mute); }
 .tool b + .label { inset: auto 7px 4px auto; }
+@media (max-width: 960px), (max-height: 680px) { .tool b + .label { display: none; } } /* no room under the name */
 .tool svg { width: 33%; min-width: 24px; fill: var(--canvas); }
 .tool b { font-size: 14px; line-height: 1.2; }
 @media (hover: hover) { .tool:hover > div { scale: 1.24; } }

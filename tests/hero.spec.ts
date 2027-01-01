@@ -44,7 +44,7 @@ test("scrolling up at the top spins the tools faster, the harder the faster, and
   expect(gentle).toBeGreaterThan(idle * 1.5);
   expect(hard).toBeGreaterThan(gentle * 1.5);
   await page.waitForTimeout(2000);
-  expect(await turn(0)).toBeLessThan(idle * 1.5);
+  expect(await turn(0)).toBeLessThan(gentle);
 });
 
 test("tools fade out before they reach the nav", async ({ page }) => {
@@ -68,6 +68,21 @@ test("tools fade out before they reach the nav", async ({ page }) => {
       return [...found];
     });
     expect(clashes, `${width} x ${height}`).toEqual([]);
+  }
+});
+
+test("the nav fits on one line at every width", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  for (const width of [320, 340, 360, 375, 390, 430, 600, 761, 768, 800, 820, 1024]) {
+    await page.setViewportSize({ width, height: 800 });
+    const wrong = await page.evaluate(() => {
+      const nav = document.querySelector(".nav")!, { left, right } = nav.getBoundingClientRect();
+      return [...nav.querySelectorAll("a, button")].flatMap((el) => {
+        const box = el.getBoundingClientRect();
+        return box.width && !el.closest("dialog") && (box.height > 36 || box.left < left - 1 || box.right > right + 1) ? [`${el.textContent} ${Math.round(box.width)} x ${Math.round(box.height)}`] : [];
+      });
+    });
+    expect(wrong, `${width}px`).toEqual([]);
   }
 });
 

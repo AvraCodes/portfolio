@@ -34,9 +34,9 @@ export function HeroMotion() {
     const figures = all<SVGElement>(".hero-figure"), light = one(".hero-light"), rim = one<SVGCircleElement>(".hero-rim circle");
     const grid = one(".hero-grid"), floor = one(".hero-floor"), ring = one(".hero-ring"), cards = all(".tool");
     const dot = one(".hero-dot"), offers = all(".hero-offers li"), sentence = all("[data-line=line]"), tags = all(".hero-role li");
-    const root = document.documentElement, bar = document.querySelector<HTMLElement>(".nav")!, list = one(".hero-offers");
+    const root = document.documentElement, bar = document.querySelector<HTMLElement>(".nav")!, offered = one(".hero-offers");
 
-    let W = 0, H = 0, reach = 0, top = 0, end = 0, run = 1, head = 0, side = 0, tall = 0, nav = 0, mobile = false, poses = POSES.desktop;
+    let W = 0, H = 0, reach = 0, top = 0, end = 0, run = 1, head = 0, side = 0, tall = 0, nav = 0, list = { right: 0, bottom: 0 }, mobile = false, poses = POSES.desktop;
     const measure = () => {
       mobile = matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
       poses = mobile ? POSES.mobile : POSES.desktop;
@@ -46,6 +46,7 @@ export function HeroMotion() {
       reach = Math.hypot(W, tall);
       side = Math.max(...cards.map((card) => card.offsetWidth)); // the waiting ones measure nothing
       nav = bar.offsetTop + bar.offsetHeight;
+      list = { right: offered.offsetLeft + offered.offsetWidth, bottom: offered.offsetTop + offered.offsetHeight };
       top = section.offsetTop;
       end = top + section.offsetHeight - stage.offsetHeight; // fully covered by the work section
       run = section.offsetHeight - stage.offsetHeight * 2;
@@ -145,8 +146,10 @@ export function HeroMotion() {
           // Cards fade out before they reach the nav, or the list below it.
           const near3d = 1400 / (1400 - pz), half = side * scale * near3d * 0.5;
           const edge = tall / 2 + (py - tall / 2) * near3d - half, left = W / 2 + (px - W / 2) * near3d - half;
-          const limit = p < 0.16 && left < list.offsetLeft + list.offsetWidth + 10 ? list.offsetTop + list.offsetHeight : nav;
-          card.style.opacity = String(fade * part(edge, limit + 2, limit + 26)); // never on the ring itself: that would flatten the 3D scene
+          const limit = p < 0.16 && left < list.right + 10 ? list.bottom : nav;
+          const shown = fade * part(edge, limit + 2, limit + 26);
+          card.style.opacity = String(shown); // never on the ring itself: that would flatten the 3D scene
+          card.style.visibility = shown ? "" : "hidden"; // nothing to hover or click where nothing shows
         });
       } else ring.style.visibility = "hidden";
       drawn = p;
