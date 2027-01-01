@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Resize } from "@/components/case/brewweb/Resize";
+import { Split } from "@/components/case/brewweb/Split";
 import { Case, Figure } from "@/components/case/Case";
 import { Inbox } from "@/components/case/coco/Inbox";
 import { Steps } from "@/components/case/coco/Steps";
@@ -14,6 +16,10 @@ const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
   coco: [
     <Figure key="1" id="01.1" title="Inbox stress test" note="Each setting is its own recorded run"><Inbox /></Figure>,
     <Figure key="2" id="01.2" title="One message, six steps" note="Only steps 03 to 05 use a model"><Steps /></Figure>,
+  ],
+  brewweb: [
+    <Figure key="1" id="05.1" title="Two clients, one frame" note="Drag the divider"><Split /></Figure>,
+    <Figure key="2" id="05.2" title="One site, three widths" note="Pull the edge of the window"><Resize /></Figure>,
   ],
 };
 

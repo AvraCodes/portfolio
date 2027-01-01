@@ -35,6 +35,20 @@ export const cases: Partial<Record<Slug, Case>> = {
       source: "First three: 64 synthetic messages, written without looking at the detectors. Last: a sample of the public UCI SMS Spam set, from the UK and Singapore. Much of that spam is marketing, not fraud.",
     },
   },
+  brewweb: {
+    lede: "BrewWeb is the web studio I founded. We design and build sites for clients. Here are three of them: a cafe, a dance academy and a growth consultancy.",
+    facts: [
+      ["Type", "Web studio"],
+      ["My role", "Founder"],
+      ["Built with", "Next.js, React, GSAP, Three.js"],
+      ["Clients", "Noir Cafe, Nrityam, GeoDisha"],
+      ["Result", "All three sites are live"],
+    ],
+    link: { name: "Visit BrewWeb", href: "https://brew-web.vercel.app/" },
+    goal: "Three clients with almost nothing in common. Noir sells coffee. Nrityam teaches Bharatanatyam online. GeoDisha advises other companies on growth. One template would have made them look like the same business, so each site got its own type, colour and way of moving.",
+    challenge: "Each home page leads with one big picture and a lot of movement. That is easy on a wide screen and hard on a phone, where a line of text down the side or a globe next to the headline has no room. So the layout changes with the width. It doesn’t just shrink.",
+    result: "All three sites are online, and you can open each one from here. The screens above are captures of the live pages from January 2027, without chat buttons, client figures and dashboard panels. I have no traffic or sales numbers for them, so this page doesn’t claim any.",
+  },
 };
 
 export const cocoSteps = [
