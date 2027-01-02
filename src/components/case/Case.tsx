@@ -55,7 +55,10 @@ export function Case({ project, study, first, second }: { project: Project; stud
         <p className="case-lede" data-reveal="words">{study.lede}</p>
         <div className="case-facts">
           <dl>{study.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-          {study.link && <a className="button ghost" href={study.link.href} target="_blank" rel="noopener">{study.link.name} <span aria-hidden="true">↗</span></a>}
+          <p className="case-links">
+            {study.demo && <a className="button solid" href={study.demo} target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>}
+            {study.link && <a className="button ghost" href={study.link.href} target="_blank" rel="noopener">{study.link.name} <span aria-hidden="true">↗</span></a>}
+          </p>
         </div>
       </div>
       <Text title="The goal">{study.goal}</Text>

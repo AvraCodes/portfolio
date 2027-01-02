@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("the rules refuse bad moves, and the right roles can fly the flight to Closed", async ({ page }) => {
   await page.goto("/work/skynet");
+  await expect(page.getByRole("link", { name: "Live demo" })).toHaveAttribute("href", "https://airman-two.vercel.app");
   const toy = page.locator(".skynet"), says = toy.locator(".skynet-says");
   const as = (role: string) => toy.getByRole("button", { name: role, exact: true }).click();
   const act = (action: string) => toy.getByRole("button", { name: action }).click();

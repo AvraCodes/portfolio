@@ -33,6 +33,9 @@
 .case-facts dd { margin: 0; }
 .case-facts dl > div:last-child dd { color: var(--lavender); }
 
+.case-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.case-links:empty { display: none; } /* private code, no demo */
+
 .case-text { margin: var(--gap) var(--margin) 0 calc(var(--margin) + 15vw); max-width: 639px; }
 .case-text ~ .case-text { margin-left: calc(var(--margin) + 37.5vw); }
 .case-text ~ .case-text ~ .case-text { margin-left: calc(var(--margin) + 15vw); }

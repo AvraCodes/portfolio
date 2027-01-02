@@ -5,6 +5,8 @@ export type Case = {
   facts: [label: string, value: string][];
   /** Left out when the code is private. */
   link?: { name: string; href: string };
+  /** A running copy that visitors can try. */
+  demo?: string;
   goal: string;
   challenge: string;
   result: string;
@@ -101,6 +103,7 @@ export const cases: Record<Slug, Case> = {
       ["Result", "No flight closes without an approved training record"],
     ],
     link: { name: "Source code", href: "https://github.com/AvraCodes/Airman" },
+    demo: "https://airman-two.vercel.app",
     goal: "A training flight passes through many hands. A dispatcher releases it, an instructor writes it up and the chief instructor signs it off. If one of them skips a step, the next person trusts a status that isn’t true. I wanted the software to say no before that happens.",
     challenge: "Hiding a button in the browser isn’t a rule, because anyone can still call the API. So the server checks every request again: first the role, then the flight, then the aircraft. Fixing a defect doesn’t put the aircraft back in service either. Maintenance has to do that as its own step.",
     result: "A flight closes only after the chief instructor or an admin approves its training record, and only if no defect reported on that flight is still open. Every change of status goes into an audit log with the person who made it. Skynet is a demo with made-up flights. No flight school uses it.",

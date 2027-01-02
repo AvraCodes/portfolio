@@ -83,12 +83,15 @@ export function WorkMotion() {
           }).catch(() => { loading = false; }); // The HTML poster remains available offline.
         }
       }
-      return { target, card, frame, update,
-        measure() { chip.textContent = frame.offsetWidth + " × " + frame.offsetHeight; },
+      return { target, card, frame, chip, update,
         destroy() { visibility.disconnect(); leave(); scene?.destroy(); card.removeAttribute("data-open"); card.removeAttribute("data-settled"); card.removeAttribute("style"); },
       };
     });
-    const resize = new ResizeObserver(() => { cards.forEach(c => c.measure()); draw(); });
+    const resize = new ResizeObserver(() => {
+      const sizes = cards.map(({ frame }) => frame.offsetWidth + " × " + frame.offsetHeight);
+      cards.forEach(({ chip }, i) => { chip.textContent = sizes[i]; });
+      draw();
+    });
     let last = -1;
     function draw(fast = false) {
       last = scrollY;

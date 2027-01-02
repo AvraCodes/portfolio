@@ -29,6 +29,7 @@ export function Film() {
     const close = () => dialog.close();
     const closed = () => {
       video.pause();
+      if (document.fullscreenElement) document.exitFullscreen();
       hold(false);
       gsap.ticker.wake();
     };

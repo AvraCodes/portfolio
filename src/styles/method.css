@@ -101,14 +101,14 @@
 .method-live .method-models { position: absolute; }
 .method-live .method-rename h2 { position: relative; }
 .method-live .method-rename .method-lead { position: absolute; bottom: 100%; width: 100%; }
-.method-live .method-rename { padding-top: min(5.8vw,10svh); gap: min(8vw,15svh); }
+.method-live .method-rename { padding-bottom: min(1.1vw,2svh); gap: min(7.4vw,14svh); }
 .method-live .method-rigour { padding-top: 1.6svh; }
 .method-live .method-paper h2 { transform: translateY(3svh); }
 @media (max-width:760px) and (orientation:portrait) {
   .method-live .method-roll { mask-image: linear-gradient(transparent 34%,#000 46%,#000 54%,transparent 66%); }
   .method-live .method-roll > div { top: 32%; }
   .method-live .method-week { top: 86svh; }
-  .method-live .method-rename { gap: 14vw; }
+  .method-live .method-rename { padding: 5.8vw 0 0; gap: 14vw; }
   .method-live .method-paper .method-count { top: 32%; }
   .method-live .method-remnant { font-size: 27vw; width: .21em; height: .21em; }
   .method-cursor .tag { padding: 2px 5px; }
