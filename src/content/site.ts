@@ -17,6 +17,14 @@ export const site = {
   season: "Winter 2026",
 };
 
+export const shareImage = {
+  url: new URL("/avra-paul-cover.png", site.url).href,
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: `${site.name}, ${site.role}, in a black-and-white portrait framed by crimson waves`,
+};
+
 export const hero = {
   headline: ["Data scientist", "& AI engineer"],
   standfirst:

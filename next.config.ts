@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Routes and files from the previous site, so old links keep working.
+      { source: "/opengraph-image", destination: "/avra-paul-cover.png", permanent: true },
       { source: "/projects", destination: "/#contents", permanent: true },
       { source: "/about", destination: "/#letter", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
