@@ -2,12 +2,6 @@
 
 import { useState, type MouseEvent } from "react";
 
-// Left edge, right edge and height of each ripple in the bridge viewBox.
-const reflection = [
-  [742, 861, 198], [753, 848, 204], [778, 863, 211], [758, 834, 218],
-  [791, 838, 226], [780, 809, 236], [797, 816, 248],
-] as const;
-
 // One cantilever and half the suspended span, mirrored about the river centre.
 const heights = [120, 111, 99, 84, 67, 46, 22, 44, 62, 77, 89, 98, 104, 108, 110, 110, 110];
 const lowerChord = (i: number) => 133 - Math.max(0, 5 - Math.abs(i - 6)) * 4;
@@ -65,12 +59,7 @@ export function HowrahBridge() {
             d={`M0 ${199 + i * 7}h1400`} opacity={1 - i / 7} />
         ))}
       </g>
-      <g data-reflection="" stroke="var(--red)" strokeLinecap="round">
-        <path pathLength="1" opacity=".56" strokeWidth="1.5"
-          d="M1330 204h-36m-28 0h-9M1242 214h-48m-61 0h-20M1205 201h-14m-32 0h-54M1143 224h-29m-52 0h-10M1090 209h-37m-19 0h-9M1020 201h-21m-39 0h-32M997 219h-40m-40 0h-14M958 209h-42m-16 0h-12M916 229h-25" />
-        <path pathLength="1" strokeWidth="3"
-          d={reflection.map(([from, to, y]) => `M${to} ${y}H${from}`).join("")} />
-      </g>
+      <path data-reflection="" stroke="var(--red)" strokeWidth="3" d="M742 198h119m-108 6h95m-70 7h85m-105 7h76m-43 8h47m-58 10h29m-12 12h19" />
       <g onClick={sail}>
         <g data-ferry="">
           <path fill="transparent" d="M480 180h136v56H480Z" />

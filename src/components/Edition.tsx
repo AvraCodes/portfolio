@@ -5,23 +5,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PrintRoom, type PrintItem } from "./PrintRoom";
 import { useSwipe } from "./useSwipe";
 
-const editions = ["Waves", "Monogram", "Ribbon", "Halo", "Plume"];
+const editions = ["Waves", "Monogram", "Folds", "Orbit", "Ribbon", "Arcade"];
 
 export function Edition({ children, issue, season }: { children: ReactNode; issue: string; season: string }) {
   const artwork = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [opening, setOpening] = useState(true);
   const [paused, setPaused] = useState(false);
   const rotationLabel = paused ? "Resume cover rotation" : "Pause cover rotation";
 
   const swipe = useSwipe(step => {
     setPaused(true);
-    turn(step);
+    setIndex(i => (i + step + editions.length) % editions.length);
   });
 
-  function turn(step: number) {
-    setOpening(false);
-    setIndex(i => (i + step + editions.length) % editions.length);
+  function advance() {
+    setIndex(current => (current + 1) % editions.length);
   }
 
   useEffect(() => {
@@ -33,7 +31,7 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
     function sync() {
       window.clearInterval(timer);
       if (visible && !document.hidden && !motion.matches) {
-        timer = window.setInterval(() => turn(1), 6000);
+        timer = window.setInterval(advance, 3000);
       }
     }
 
@@ -53,12 +51,12 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
   }, [paused]);
 
   return (
-    <div {...swipe} ref={artwork} className="edition" data-edition={index} data-opening={opening ? "" : undefined}>
+    <div {...swipe} ref={artwork} className="edition" data-edition={index}>
       <div className="cover__dateline intro-fade">
         <span className="edition__issue">Issue {issue}</span>
         <em>The Data Issue</em>
         <div className="edition__controls">
-          <button type="button" onClick={() => { setPaused(true); turn(1); }}>
+          <button type="button" onClick={() => { setPaused(true); advance(); }}>
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
               <path d="M3 6H1v13h11v-2" /><path d="M5 1h12v14H5z" />
               <path d="M8 11l3-5 3 5" />

@@ -334,7 +334,6 @@ a:hover {
 
 .cover {
   position: relative;
-  overflow: clip;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -438,7 +437,6 @@ html:has(.hdr.is-docked) .mast {
 }
 
 .cover__body {
-  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: 45fr 55fr;
@@ -447,38 +445,7 @@ html:has(.hdr.is-docked) .mast {
   padding-top: 0.5rem;
 }
 
-.cover__body > .ribbon {
-  position: absolute;
-  grid-area: 1 / 1 / 2 / -1;
-  left: calc(-1 * var(--m));
-  bottom: 0;
-  width: calc(100% + 2 * var(--m));
-  height: 100%;
-  max-width: none;
-  pointer-events: none;
-  visibility: hidden;
-  opacity: 0;
-}
-
-.ink-flow {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
-  stroke-width: .95;
-}
-
-#brief, #letter { margin-top: clamp(4.5rem, 8vw, 8rem); }
-@media (max-width: 767px) {
-  .ink-flow { stroke-width: 1; }
-  .ink-flow path:nth-of-type(even) { display: none; }
-}
-
 .cover__portrait {
-  z-index: 4;
   touch-action: pan-y pinch-zoom;
   grid-column: 2;
   grid-row: 1;
@@ -489,7 +456,6 @@ html:has(.hdr.is-docked) .mast {
 }
 
 .cover-art {
-  container-type: size;
   position: absolute;
   inset: auto 0 0;
   width: 100%;
@@ -497,87 +463,68 @@ html:has(.hdr.is-docked) .mast {
   max-height: 48vw;
 }
 
-/* Match the original 640 × 540 print to the photo, with the curves bleeding past it. */
-.cover__body > :is(.waves, .monogram, .halo, .plume) {
+.cover-art svg {
   position: absolute;
-  grid-area: 1 / 2 / 2 / 3;
-  bottom: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  max-height: 48vw;
-  pointer-events: none;
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
 }
-.cover__body > :is(.waves, .halo, .plume) { overflow: visible; }
-.waves--return { z-index: 5; }
-.waves__side { display: none; }
-.monogram { font-family: var(--serif); }
+
+.cover-art .monogram { font-family: var(--serif); }
 
 [data-edition="0"] .waves,
 [data-edition="1"] .monogram,
-[data-edition="2"] .ribbon,
-[data-edition="3"] .halo,
-[data-edition="4"] .plume {
+[data-edition="2"] .folds,
+[data-edition="3"] .orbit,
+[data-edition="5"] .arcade,
+[data-edition="4"] .ribbon {
   visibility: visible;
   opacity: 1;
 }
 
-/* Fade the shoulder into paper inside the silhouette, never into the print. */
-.cover-cutout {
+.cover-art img {
   position: absolute;
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-  width: min(100%, 93.6cqh);
-  background: var(--paper);
-  mask: url("/avra.webp") center / 100% 100% no-repeat;
-}
-.cover-cutout img {
-  display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-height: 117%;
   mask-image: linear-gradient(to right, black 87%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hdr__nav a { transition: background-size .4s var(--ease-out); }
-  /* Covers dissolve into each other: the old ink fades while the next is drawn. Transitions, not
-     animations, so a change part-way carries on from what is on the page. Hidden ink resets unseen. */
-  .edition { --fade: 1.8s; --draw: 2.6s; --flow: cubic-bezier(.45, .05, .35, 1); }
-  .cover__body > svg { transition: opacity var(--fade) ease-in-out, visibility var(--fade); }
-  .cover__body > :is(.waves, .ribbon, .plume) path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: -1;
-    transition: stroke-dashoffset 0s var(--fade);
+  /* Keep the departing ink on the page while the next plate develops. */
+  .cover-art svg {
+    transition: opacity .48s ease, visibility .48s;
   }
-  .cover__body > .waves--back path { stroke-dashoffset: 1; }
-  .monogram text { translate: var(--shift, -45px); transition: translate 0s var(--fade); }
-  .monogram text:last-child { --shift: 45px; }
-  .cover__body > .halo {
-    transform: scaleY(.6);
-    transform-origin: center bottom;
-    transition: opacity var(--fade) ease-in-out, visibility var(--fade), transform 0s var(--fade);
+  [data-edition="0"] .waves path {
+    stroke-dasharray: 950;
+    animation: draw-wave 1.1s var(--ease-out) both;
   }
-  [data-edition="0"] .cover__body > .waves path,
-  [data-edition="2"] .cover__body > .ribbon path,
-  [data-edition="4"] .cover__body > .plume path {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset var(--draw) var(--flow);
+  [data-edition="0"] .waves--front path {
+    animation-delay: .14s;
+    animation-name: draw-return;
   }
-  [data-edition="1"] .monogram text { translate: 0; transition: translate var(--draw) var(--flow); }
-  [data-edition="3"] .cover__body > .halo {
-    transform: none;
-    transition: opacity var(--fade) ease-in-out, visibility var(--fade), transform var(--draw) var(--flow);
-  }
-  /* The first cover draws itself as the page opens, then hands over to the transitions above. */
-  [data-opening] .waves path { animation: draw-wave 1.1s var(--ease-out) backwards; }
-  [data-opening] .waves--return path { animation-name: draw-return; animation-delay: .14s; }
+  [data-edition="3"] .orbit { animation: orbit-in 1.1s var(--ease-out) both; }
+  [data-edition="4"] .ribbon { animation: ribbon-in .9s var(--ease-io) both; }
+  [data-edition="4"] img + .ribbon { animation-delay: .1s; }
   .cover__dateline button:first-child svg { transition: transform 0.4s var(--ease-out); }
   .cover__dateline button:first-child:hover svg { transform: rotate(-12deg); }
+  [data-edition="1"] .monogram text { animation: typeset .9s var(--ease-out) both; }
+  .monogram text:last-child { --shift: 85px; }
+  [data-edition="2"] .folds path { animation: unfold 1s var(--ease-out) both; }
+  [data-edition="5"] .arcade path { stroke-dasharray: 1; animation: arch 1.4s var(--ease-io) both; }
 }
-@keyframes draw-return { from { stroke-dashoffset: -1; } }
-@keyframes draw-wave { from { stroke-dashoffset: 1; } }
+@keyframes draw-wave { from { stroke-dashoffset: 950; } }
+@keyframes draw-return { from { stroke-dashoffset: -950; } }
+@keyframes typeset { from { translate: var(--shift, -85px); opacity: 0; } }
+@keyframes unfold { from { transform: rotate(0); } }
+@keyframes arch { from { stroke-dashoffset: 1; } }
 
 @keyframes ink-in {
   from { clip-path: inset(0 100% 0 0); }
@@ -585,37 +532,16 @@ html:has(.hdr.is-docked) .mast {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.intro .cover-cutout img { animation: portrait-in 2.71s var(--ease-out) both; }
-  html.intro .cover-cutout {
+  html.intro .cover__portrait img {
     animation: focus-in 2.71s var(--ease-out) both;
     transform-origin: center bottom;
   }
-  html.intro [data-opening] .waves path { animation-duration: 1.93s; }
-  html.intro [data-opening] .waves--return path { animation-delay: .25s; }
+  html.intro [data-edition="0"] .waves path { animation-duration: 1.93s; }
+  html.intro [data-edition="0"] .waves--front path { animation-delay: .25s; }
 }
 
-/* On phones most of the return path is outside the viewport. Draw its visible half. */
-@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
-  .edition { --print-ease: cubic-bezier(.36,.04,.22,1); }
-  [data-opening] .waves path { animation-timing-function: var(--print-ease); }
-  [data-opening] .waves--return path { animation-name: return-phone; }
-  [data-edition="0"] .cover__body > .waves--return path { stroke-dashoffset: -.46; }
-  html.intro [data-opening] .waves--back path { animation-delay: .18s; }
-  html.intro [data-opening] .waves--return path { animation-delay: .55s; }
-  html.intro .cover-cutout,
-  html.intro .cover-cutout img {
-    animation-timing-function: var(--print-ease);
-    animation-duration: 2.15s;
-  }
-}
-@keyframes return-phone {
-  from { stroke-dashoffset: -1; }
-  to { stroke-dashoffset: -.46; }
-}
-
-@keyframes portrait-in { from { opacity: 0; } }
 @keyframes focus-in {
-  from { transform: scale(1.09); }
+  from { opacity: 0; transform: scale(1.09); }
 }
 
 .cover__intro {
@@ -660,23 +586,11 @@ html:has(.hdr.is-docked) .mast {
   .cover__body { padding-inline: 0; }
 }
 
-@media (min-width: 651px) and (max-width: 1023px) {
-  .cover__intro { padding-bottom: 4rem; padding-right: .75rem; }
-}
-
 @media (max-width: 650px) {
   .cover__body { grid-template-columns: 1fr; gap: 0; }
   .cover__portrait { grid-area: 1 / 1; min-height: clamp(13rem, 67vw, 23rem); }
-  .cover__body > .ribbon {
-    width: calc(180% + 3.6 * var(--m));
-    left: auto;
-    right: calc(-1 * var(--m));
-  }
-  .cover__body > :is(.waves, .monogram, .halo, .plume) { grid-area: 1 / 1 / 2 / 2; max-height: none; }
-  .waves__base { display: none; }
-  .waves__side { display: inline; }
   .cover-art { max-height: none; }
-  .cover-cutout { max-width: 84%; }
+  .cover-art img { max-width: 84%; }
   .cover__intro { border-top: 1px solid var(--hair); padding-top: 1.5rem; }
   .cover__role { font-size: clamp(2.375rem, 11.5vw, 4rem); }
   .cover__stand { max-width: 42ch; }
@@ -684,14 +598,14 @@ html:has(.hdr.is-docked) .mast {
 }
 
 @media (max-width: 900px) {
-  .monogram text { stroke: var(--red); stroke-width: 2; }
-  :is(.waves > g, .waves--return > path, .ribbon > path, .halo > g, .plume > path):nth-child(even) { display: none; }
-  :is(.waves > g, .waves--return > path, .ribbon > path, .halo > g, .plume > path):nth-child(odd) { stroke-width: 3; }
+  .cover-art .waves path:nth-child(even) { display: none; }
+  .cover-art .waves path:nth-child(odd) { stroke-width: 3; }
+  .cover-art .monogram text { stroke: var(--red); stroke-width: 2; }
 }
 
 @media (min-aspect-ratio: 2/1) and (min-width: 1024px) {
   .mast { font-size: min(30svh, calc((var(--vw, 1vw) * 100 - 2 * var(--m)) / var(--fit))); align-self: center; }
-  .cover__intro { padding-block: 0.5rem 2.5rem; }
+  .cover__intro { padding-block: 0.5rem 1rem; }
   .cover__role { font-size: clamp(2.25rem, 8svh, 5rem); }
   .cover__stand, .cover__cta { margin-top: 1rem; }
   .cover__portrait { min-height: 40svh; }
@@ -922,6 +836,8 @@ html:not(.js) :is(.work-index__head [role="group"], .cover__dateline button) { v
   .next .contents__art { transition: transform .65s var(--ease-out); }
   .next:is(:hover, :focus-visible) .contents__art { transform: rotate(-5deg); }
 }
+@keyframes orbit-in { from { transform: rotate(-24deg) scale(.88); } }
+@keyframes ribbon-in { from { clip-path: inset(0 50%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(10px); } }
 
 /* About */
@@ -1197,7 +1113,6 @@ html.measuring .spread {
   .sec { padding-block: 3rem 1.5rem; }
   .features {
     display: flex;
-    mask-image: linear-gradient(to left, transparent var(--m), black calc(var(--m) + 1rem));
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -1423,7 +1338,6 @@ html.js [data-develop]:not(.is-dev) img {
 }
 
 .corr__kicker h2 { font: inherit; }
-.page:has(.ink-flow) .corr__clock { margin-right: .8rem; }
 .corr__clock { font-size: var(--t-small); }
 .corr__clock time {
   margin-left: .5rem;
@@ -1439,18 +1353,12 @@ html.js [data-develop]:not(.is-dev) img {
   height: auto;
 }
 
-/* The clock sets the sky. Tapping the river previews the other sky. */
-.corr__river [data-reflection] {
-  opacity: var(--ripples, 1);
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--ripples, 1));
-}
-.corr__river { position: relative; z-index: 4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.corr:has([data-night="true"]) [data-flip="false"],
-.corr:not(:has([data-night="true"])) [data-flip="true"] {
-  --moon-offset: none;
-}
-.corr__shadow { transform: var(--moon-offset, translate(180px, -130px)); }
+/* The shadow makes the crescent: over the disc at night, clear of it by day. A tap swaps the two. */
+.corr__river { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.corr__shadow,
+.corr:has([data-night="true"]) [data-flip="true"] .corr__shadow { transform: translate(180px, -130px); }
+.corr:has([data-night="true"]) .corr__shadow,
+.corr [data-flip="true"] .corr__shadow { transform: none; }
 @media (prefers-reduced-motion: no-preference) {
   .corr__shadow { transition: transform 1.1s var(--ease-io); }
 }
