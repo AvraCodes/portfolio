@@ -1,0 +1,49 @@
+/* Only for the film. Everything else comes from the site's own styles. */
+html, body { overflow: hidden; background: var(--night-edge); }
+body > :not(.intro) { display: none; }
+.intro-skip, .intro-box { display: none !important; }
+.intro { animation: none !important; } /* the site hides a stuck intro after 10 seconds, and recording is slower than that */
+.film { background: var(--stage); color: var(--canvas); --line-faint: rgb(237 236 241 / 0.055); }
+
+.film-wall { position: absolute; left: 50%; top: 50%; display: grid; grid-template-columns: repeat(4, 100vw); gap: 6vw; transform-origin: 0 0; }
+.film-wall > div { position: relative; }
+.film-wall .screen { position: relative; height: 62vw; overflow: hidden; outline: 3px solid rgb(237 236 241 / 0.25); }
+.film-wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-wall p { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.6vw; font: 500 3.1vw/1 var(--mono); text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.film-wall b { font: 900 7.4vw/1 var(--sans); letter-spacing: -0.045em; color: var(--canvas); }
+
+.film-build h2 { position: absolute; left: var(--margin); top: 13vh; font: 900 15.6vw/0.8 var(--sans); letter-spacing: -0.05em; text-transform: uppercase; }
+.film-build h2 .letter { display: inline-block; }
+.film-build ul { position: absolute; left: var(--margin); right: var(--margin); bottom: 15.5vh; border-top: 1px solid var(--line); }
+.film-build li { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+.film-build .row { display: flex; justify-content: space-between; align-items: center; height: 7.9vh; padding: 0 1.2vw; font: 900 4.9vh/1 var(--sans); letter-spacing: -0.035em; text-transform: uppercase; }
+.film-build .row span { font: 500 var(--label-l)/1 var(--mono); letter-spacing: 0.08em; }
+.film-build .row.on { position: absolute; inset: 0; height: auto; background: var(--canvas); color: var(--ink); }
+
+.film-about .selection { position: absolute; right: var(--margin); top: 12vh; height: 74vh; aspect-ratio: 0.8; }
+.film-about .clip { position: absolute; inset: 0; overflow: hidden; }
+.film-about img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-about .sky { left: -12%; width: 124%; max-width: none; }
+.film-about canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.film-about h2 { position: absolute; left: var(--margin); bottom: 16vh; font: 900 10.6vw/0.84 var(--sans); letter-spacing: -0.05em; text-transform: uppercase; }
+.film-about h2 > span { position: relative; display: block; overflow: hidden; padding: 0.05em 0.03em 0.02em 0; }
+.film-about h2 > span > span { display: block; }
+.film-about h2 > :first-child { color: var(--lavender); }
+.film-about h2 > span > span + span { position: absolute; left: 0; top: 0.05em; white-space: nowrap; }
+
+.film-end canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-end p { position: absolute; left: 0; right: 0; text-align: center; }
+.film-end .roles { top: 66vh; font-size: var(--label-l); letter-spacing: 0.18em; }
+.film-end .mail { top: 71.5vh; color: var(--mute); letter-spacing: 0.04em; text-transform: none; }
+
+@media (max-width: 760px) {
+  .film-wall { grid-template-columns: repeat(2, 100vw); gap: 8vw; }
+  .film-wall .screen { height: 80vw; }
+  .film-wall p { font-size: 3.1vw; }
+  .film-wall b { font-size: 10vw; }
+  .film-build h2 { top: 16vh; font-size: 27vw; }
+  .film-build ul { bottom: 14vh; }
+  .film-build .row { height: 9.4vh; font-size: 7.4vw; }
+  .film-about .selection { left: var(--margin); right: var(--margin); top: 13vh; height: 52vh; aspect-ratio: auto; }
+  .film-about h2 { bottom: 12vh; font-size: 16.6vw; }
+}

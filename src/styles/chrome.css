@@ -100,9 +100,9 @@
 .nav > nav { display: flex; gap: 28px; }
 .nav { pointer-events: none; } /* the empty part lets clicks through to the page */
 .nav > * { pointer-events: auto; }
-.nav > nav a, .nav-motion, .nav-sound { position: relative; }
+.nav > nav a, .nav-film, .nav-motion, .nav-sound { position: relative; }
 /* A taller hit area than the 12px text, without moving anything. */
-.nav > nav a::before, .nav-motion::before, .nav-sound::before { content: ""; position: absolute; inset: -14px -10px; }
+.nav > nav a::before, .nav-film::before, .nav-motion::before, .nav-sound::before { content: ""; position: absolute; inset: -14px -10px; }
 .nav > nav a::after {
   content: "";
   position: absolute;
@@ -115,7 +115,8 @@
 }
 .nav > nav a:hover::after, .nav > nav a:focus-visible::after { transform: none; transform-origin: 0 0; }
 .nav-motion, .nav-sound { white-space: nowrap; font: inherit; letter-spacing: inherit; text-transform: inherit; }
-.nav-sound { display: flex; align-items: center; gap: 10px; }
+.nav-film, .nav-sound { display: flex; align-items: center; gap: 10px; }
+.nav-film i { width: 8px; height: 9px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .nav-sound i { display: flex; align-items: end; gap: 2px; height: 11px; }
 .nav-sound b { width: 2px; height: 100%; background: currentColor; transform: scaleY(var(--h, 0.45)); transform-origin: 0 100%; }
 .nav-sound[aria-pressed="false"] i { opacity: 0.55; }
@@ -158,7 +159,7 @@ html:not([data-motion]) .hud-foot { display: none; }
   .hud-frame::before { height: 6px; }
   .hud-foot { justify-content: space-between; left: 20px; right: 20px; bottom: 22px; padding-bottom: 10px; }
   .nav { left: 20px; right: 20px; top: 26px; }
-  .nav > nav { display: none; }
+  .nav > nav, .nav-film { display: none; }
   .nav { gap: 20px; }
   .nav-sound > span { position: absolute; clip-path: inset(50%); white-space: nowrap; } /* the bars alone fit */
   .nav-sound i { height: 14px; }
@@ -215,7 +216,7 @@ html:not([data-motion]) .hud-foot { display: none; }
 .menu[open] { display: flex; translate: 0 0; transition: translate 0.8s var(--out), display 0.8s allow-discrete, overlay 0.8s allow-discrete; }
 @starting-style { .menu[open] { translate: 0 -101%; } }
 .menu::backdrop { background: none; }
-html:has(.menu[open]) { overflow: hidden; }
+html:has(:is(.menu, .film-player)[open]) { overflow: hidden; }
 .menu-top { display: flex; gap: 20px; align-items: center; padding-inline: 4px; }
 .menu-close, .menu-open { position: relative; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .menu-close::before, .menu-open::before { content: ""; position: absolute; inset: -14px -10px; }
@@ -225,19 +226,43 @@ html:has(.menu[open]) { overflow: hidden; }
 .menu nav a:last-child { border-bottom: 1px solid var(--line); color: var(--lavender); }
 .menu nav a span { width: 22px; color: var(--mute); }
 .menu nav b { font: 900 min(12.5vw, 11svh) / 1.05 var(--sans); letter-spacing: -0.035em; }
-.menu nav a:last-child b { font-size: min(8.4vw, 9svh); }
+.menu nav a:nth-last-child(-n+2) b { font-size: min(8.4vw, 9svh); }
 .menu[open] nav b { animation: menu-row 0.7s var(--out) backwards; }
 .menu[open] nav a:nth-of-type(1) b { animation-delay: 0.25s; }
 .menu[open] nav a:nth-of-type(2) b { animation-delay: 0.32s; }
 .menu[open] nav a:nth-of-type(3) b { animation-delay: 0.39s; }
 .menu[open] nav a:nth-of-type(4) b { animation-delay: 0.46s; }
 .menu[open] nav a:nth-of-type(5) b { animation-delay: 0.53s; }
+.menu[open] nav a:nth-of-type(6) b { animation-delay: 0.6s; }
 @keyframes menu-row { from { transform: translateY(110%); } }
 .menu-foot { display: flex; gap: 28px; padding-top: 24px; letter-spacing: 0.02em; text-transform: none; }
 .menu-foot a { padding-block: 10px; }
 .menu-foot a:first-child { margin-right: auto; }
 [data-motion="off"] .menu, [data-motion="off"] .menu b { transition: none; animation: none; }
 @media (max-width: 760px) { .menu-open { display: block; } .nav { gap: 18px; } }
+
+/* Film player. It slides up and away like the menu. */
+.film-player {
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #070709;
+  overflow: hidden;
+  translate: 0 -101%;
+  transition: translate 1.05s cubic-bezier(0.87, 0, 0.13, 1), display 1.05s allow-discrete, overlay 1.05s allow-discrete;
+}
+.film-player[open] { display: grid; translate: 0 0; transition: none; animation: film-in 0.25s; }
+.film-player::backdrop { background: none; }
+@keyframes film-in { from { opacity: 0; } }
+.film-player video { width: 100%; height: 100dvh; object-fit: contain; animation: film-settle 0.5s; }
+@keyframes film-settle { from, to { pointer-events: none; } } /* the second half of a double-click would pause it */
+.film-player button { position: absolute; top: calc(var(--frame) + 12px); left: 50%; min-height: 44px; padding: 0 16px; background: #1a1722; color: var(--canvas); border: 1px solid rgb(237 236 241 / 0.3); transform: translateX(-50%); }
+[data-motion="off"] .film-player { transition: none; animation: none; }
 
 /* Without JavaScript the menu and the switches cannot work, so the plain links stay. */
 @media (scripting: none) {
@@ -262,7 +287,7 @@ html:has(.menu[open]) { overflow: hidden; }
   .nav-motion span, .nav-resume span { display: none; }
 }
 @media (max-width: 335px) { .nav { gap: 8px; } }
-@media (min-width: 761px) and (max-width: 819px) { .nav, .nav > nav { gap: 18px; } }
+@media (min-width: 761px) and (max-width: 899px) { .nav, .nav > nav { gap: calc((100vw - 640px) / 9); } }
 @media (max-width: 760px) and (scripting: none) {
   .nav-resume { position: absolute; right: 0; top: 34px; }
 }

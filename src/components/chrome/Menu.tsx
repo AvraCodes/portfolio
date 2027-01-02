@@ -28,6 +28,7 @@ export function Menu() {
             <a key={id} href={`/#${id}`} onClick={close}><span>{number}</span><b>{name}</b></a>
           ))}
           <a href={site.resume} target="_blank" rel="noopener" onClick={close}><span>PDF</span><b>Résumé</b></a>
+          <a href="/film/tall.mp4" data-film onClick={close}><span aria-hidden="true">▶</span><b>Film</b></a>
         </nav>
         <div className="menu-foot">
           <a href={`mailto:${site.email}`}>{site.email}</a>

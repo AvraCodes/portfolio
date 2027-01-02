@@ -25,7 +25,7 @@ test("content is there with reduced motion and without JavaScript", async ({ bro
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    for (const text of ["I build AI agents and data tools, then try hard to break them.", "Proof is the job.", "avrapaul17@gmail.com"]) await expect(page.getByText(text).last()).toBeVisible();
+    for (const text of ["I build AI agents and data tools, then try hard to break them.", "Proof is the job.", "avrapaul17@gmail.com"]) await expect(page.getByText(text).filter({ visible: true }).last()).toBeVisible();
     await context.close();
   }
 });
