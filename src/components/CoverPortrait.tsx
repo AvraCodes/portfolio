@@ -10,13 +10,6 @@ export function CoverPortrait() {
             <stop stopColor="var(--red)" stopOpacity=".16" />
             <stop offset="1" stopColor="var(--red)" />
           </linearGradient>
-          <linearGradient id="cover-ink" gradientUnits="userSpaceOnUse" x1="-260" x2="660">
-            <stop stopColor="var(--red)" stopOpacity=".16" />
-            <stop offset=".28" stopColor="var(--red)" />
-            <stop offset=".85" stopColor="var(--red)" />
-            <stop offset=".906" stopColor="var(--red)" stopOpacity=".08" />
-            <stop offset="1" stopColor="var(--red)" />
-          </linearGradient>
         </defs>
         {Array.from({ length: 32 }, (_, i) => {
           const curve = `C148 ${426-i*13} 201 ${-110+i*10} 371 ${166+i*6}
@@ -32,12 +25,12 @@ export function CoverPortrait() {
           );
         })}
       </svg>
-      <svg className="waves waves--return" aria-hidden="true" viewBox="0 0 640 540" fill="none" stroke="url(#cover-ink)">
+      <svg className="waves waves--return" aria-hidden="true" viewBox="0 0 640 540" fill="none" stroke="url(#upper-ink)">
         {Array.from({ length: 16 }, (_, i) => (
           <path key={i} pathLength="1" strokeWidth={1.1 + i / 10}
             d={`M-1250 ${536-i*.5} C-210 ${535-i*.25} -95 ${552-i*4} 0 ${511-i*4}
-              C194 ${409-i*3} 403 ${562-i*.5} 642 ${426+i*5}
-              C734 ${304+i*13} 830 ${425+i*5} 980 ${430+i*3}`} />
+              C194 ${305+i*3} 403 ${709-i*10} 642 ${366+i*8}
+              C678 ${314+i*11} 830 ${425+i*5} 980 ${430+i*3}`} />
         ))}
       </svg>
       <svg className="monogram" aria-hidden="true" viewBox="0 0 640 540" fill="var(--red)">

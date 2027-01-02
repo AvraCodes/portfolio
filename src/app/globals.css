@@ -510,6 +510,7 @@ html:has(.hdr.is-docked) .mast {
   opacity: 0;
 }
 .cover__body > :is(.waves, .halo, .plume) { overflow: visible; }
+.waves--return { z-index: 5; }
 .waves__side { display: none; }
 .monogram { font-family: var(--serif); }
 
