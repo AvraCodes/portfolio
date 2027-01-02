@@ -513,10 +513,10 @@ html:has(.hdr.is-docked) .mast {
   .cover-art svg { transition: opacity 2.2s ease-in-out, visibility 2.2s; }
   .cover-art :is(path, ellipse) {
     stroke-dasharray: 1;
-    stroke-dashoffset: calc(1 - var(--lead, 0));
+    stroke-dashoffset: calc(1px - var(--lead, 0) * 1px);
     transition: stroke-dashoffset 0s 2.2s;
   }
-  .cover-art .from-right path { stroke-dashoffset: calc(var(--tail, 0) - 1); }
+  .cover-art .from-right path { stroke-dashoffset: calc(var(--tail, 0) * 1px - 1px); }
   /* A and P are set from either side of the portrait. */
   .monogram text { translate: -85px; opacity: 0; transition: translate 0s 2.2s, opacity 0s 2.2s; }
   .monogram text:last-child { translate: 85px; }
@@ -538,7 +538,7 @@ html:has(.hdr.is-docked) .mast {
     }
   }
   [data-edition="0"] .waves.from-right path,
-  [data-edition="3"] .ribbon.from-right path { stroke-dashoffset: calc(-1 * var(--lead, 0)); }
+  [data-edition="3"] .ribbon.from-right path { stroke-dashoffset: calc(var(--lead, 0) * -1px); }
   [data-edition="1"] .monogram text { translate: 0; opacity: 1; transition: translate .9s var(--ease-out), opacity .9s var(--ease-out); }
   [data-edition="2"] .orbit g { transform: none; transition: transform 2.8s var(--pen); }
   /* The first cover draws once as the page opens, then hands over to the transitions. */
@@ -552,9 +552,9 @@ html:has(.hdr.is-docked) .mast {
   .cover__dateline button:first-child:hover svg { transform: rotate(-12deg); }
 }
 /* --lead and --tail are the shares of each line past the left and right of the screen, measured in
-   layout.tsx, so the draw is spent on what shows. */
-@keyframes draw-wave { from { stroke-dashoffset: calc(1 - var(--lead, 0)); } }
-@keyframes draw-return { from { stroke-dashoffset: calc(var(--tail, 0) - 1); } to { stroke-dashoffset: calc(-1 * var(--lead, 0)); } }
+   layout.tsx, so the draw is spent on what shows. Keep the px: Chrome jumps between unitless calc() values. */
+@keyframes draw-wave { from { stroke-dashoffset: calc(1px - var(--lead, 0) * 1px); } }
+@keyframes draw-return { from { stroke-dashoffset: calc(var(--tail, 0) * 1px - 1px); } to { stroke-dashoffset: calc(var(--lead, 0) * -1px); } }
 
 @keyframes ink-in {
   from { clip-path: inset(0 100% 0 0); }
