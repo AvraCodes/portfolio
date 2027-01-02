@@ -22,6 +22,9 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
     setIndex(current => (current + 1) % editions.length);
   }
 
+  // The boot script in layout.tsx measures on load and resize; arriving by an in-app link needs it too.
+  useEffect(() => { (window as Window & { ink?: () => void }).ink?.(); }, []);
+
   useEffect(() => {
     if (paused || !artwork.current) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
