@@ -12,7 +12,6 @@ import {
   site,
   tools,
 } from "@/content/site";
-import { CoverStory } from "@/components/CoverStory";
 import { ContentsList } from "@/components/ContentsList";
 import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
@@ -67,14 +66,23 @@ function Cover() {
           </p>
           <div className="cover__cta intro-fade" style={{ "--d": 4 } as React.CSSProperties}>
             <a className="btn" href="#contents">
-              Selected work <span aria-hidden="true">↓</span>
+              All projects <span aria-hidden="true">↓</span>
             </a>
             <a className="textlink" href={site.resume} target="_blank" rel="noopener">
               Résumé ↗
             </a>
           </div>
         </div>
-        <CoverStory />
+        <nav className="cover-picks intro-fade" aria-label="Featured case studies">
+          <h2>Inside this issue</h2>
+          {projects.filter((project) => project.coverLine).map((project) => (
+            <Link key={project.slug} href={`/work/${project.slug}`} transitionTypes={forward}>
+              <span className="cover-picks__name">{project.title}</span>
+              <span className="cover-picks__line">{project.coverLine}</span>
+              <span className="cover-picks__arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );
