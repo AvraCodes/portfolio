@@ -33,6 +33,7 @@ export type Project = {
   kind: string;
   deck: string;
   coverLine?: string;
+  preview: string;
   role: string;
   stack: string[];
   live?: string;
@@ -50,6 +51,7 @@ const P = "/work";
 export const projects: Project[] = [
   {
     slug: "alvyn",
+    preview: "Ask a question about a spreadsheet. Alvyn writes Python to answer it, reads its own errors and gets up to three tries to produce a chart.",
     coverLine: "An analyst that fixes its own code",
     title: "Alvyn",
     kind: "AI data analyst agent",
@@ -77,6 +79,7 @@ export const projects: Project[] = [
   },
   {
     slug: "adrian",
+    preview: "Some sites start tracking you before you click “Accept”. Adrian runs 13 privacy checks in a browser and shows where each problem starts.",
     coverLine: "What happens before you click ‘Accept’?",
     title: "Project Adrian",
     kind: "Privacy compliance scanner",
@@ -103,6 +106,7 @@ export const projects: Project[] = [
   },
   {
     slug: "coco",
+    preview: "A Mac app that explains suspicious texts in one sentence. In a test of 64 synthetic messages, coco caught all 46 scams without a false alarm.",
     title: "coco",
     kind: "Scam-catching Mac app",
     deck: "A tiny doberman in the Mac menu bar that checks messages for scams, explains each warning in one sentence and refuses orders hidden in the text.",
@@ -127,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skynet",
+    preview: "An aircraft with an open defect can’t fly. Skynet enforces that rule on the server and tracks each flight from scheduling to sign-off.",
     coverLine: "Who can clear a flight?",
     title: "AIRMAN Skynet",
     kind: "Flight-operations platform",
@@ -154,6 +159,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sidestep",
+    preview: "My mouse sent five button signals. macOS read three. I wrote a Swift app to turn the missing two into Back and Forward.",
     title: "Sidestep",
     kind: "macOS utility",
     deck: "My mouse sends five button bits and macOS reads three. Sidestep picks up the other two and turns them into Back and Forward.",
@@ -179,6 +185,7 @@ export const projects: Project[] = [
   },
   {
     slug: "brewweb",
+    preview: "A café, a dance academy and a consultancy each needed a different website. I founded BrewWeb and took all three from first call to launch.",
     title: "BrewWeb",
     kind: "Web studio, founder",
     deck: "The studio I founded to design and build websites for clients: a cafe, a dance academy and a growth consultancy so far.",

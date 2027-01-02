@@ -113,34 +113,24 @@ function Features() {
             data-head={p.title}
           >
             <div className="spread__in">
-              <p className="spread__meta">
-                <span>
-                  Feature {i + 1} of {projects.length}
-                </span>
+              <div className="spread__meta">
+                <span><em>{String(i + 1).padStart(2, "0")}</em> / {String(projects.length).padStart(2, "0")}</span>
                 <span>{p.kind}</span>
-              </p>
+                <a href="#contents">Contents <span aria-hidden="true">↑</span></a>
+              </div>
               <div className="spread__text">
                 <h3 className="spread__title" data-reveal="lines">
                   {p.title}
                 </h3>
-                <p className="spread__deck" data-reveal="rise">
-                  {p.deck}
-                </p>
-                <dl className="facts" data-reveal="rise">
-                  {p.facts.map((f) => (
-                    <div key={f.k}>
-                      <dt>{f.k}</dt>
-                      <dd>{f.v}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p className="spread__deck" data-reveal="rise">{p.preview}</p>
+                <p className="spread__tools" data-reveal="rise">{p.stack.slice(0, 3).join("  ·  ")}</p>
                 <p className="spread__links">
                   <Link className="btn" href={`/work/${p.slug}`} transitionTypes={forward}>
-                    Read the case study
+                    Read the case study <span aria-hidden="true">→</span>
                   </Link>
                   {p.live ? (
                     <a className="textlink" href={p.live} target="_blank" rel="noopener">
-                      Visit the live site
+                      Live site <span aria-hidden="true">↗</span>
                     </a>
                   ) : null}
                 </p>
