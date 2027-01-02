@@ -8,7 +8,7 @@ export function InkFlow() {
   useLayoutEffect(() => {
     const svg = ref.current!;
     const page = svg.parentElement!;
-    const portrait = page.querySelector<HTMLElement>(".cover__portrait")!;
+    const portrait = page.querySelector<HTMLElement>(".cover-art")!;
     const river = page.querySelector<SVGSVGElement>(".corr__river")!;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const gradient = svg.querySelector("linearGradient")!;
@@ -20,8 +20,11 @@ export function InkFlow() {
       const frame = portrait.getBoundingClientRect();
       const bank = river.getBoundingClientRect();
       const margin = w - frame.right + left;
-      const mobile = frame.width > w * .7;
-      const h = frame.height;
+      // Map the original lower sweep from the same centered viewBox as the rear print.
+      const unit = Math.min(frame.width / 640, frame.height / 540);
+      const originX = frame.left - left + frame.width / 2 - 320 * unit;
+      const originY = frame.top - top + frame.height / 2 - 270 * unit;
+      const point = (px: number, py: number) => `${originX + px * unit} ${originY + py * unit}`;
       const y = frame.bottom - top;
       // The river uses xMidYMid slice, which crops the two banks on phones.
       const scale = Math.max(w / 1400, bank.height / 260);
@@ -34,13 +37,13 @@ export function InkFlow() {
       paths.forEach((path, i) => {
         const t = i / (paths.length - 1);
         const x = w - margin * (.14 + .57 * t);
-        const crest = y - h * (.15 + .12 * t);
-        // Sweep under the desktop copy, over the shirt, then curl down the outside margin.
-        let d = mobile
-          ? `M-2 ${y-h*(.15+.17*t)} C${w*.29} ${y-h*(.39-.16*t)} ${w*.55} ${y+h*(.12-.26*t)} ${w*.77} ${crest}`
-          : `M-2 ${y-9-21*t} C${w*.28} ${y-40+40*t} ${w*.37} ${y+24-51*t} ${w*.5} ${y-h*(.11+.08*t)}
-             S${w*.71} ${y+h*(.06-.19*t)} ${w*.84} ${crest}`;
-        d += ` Q${x} ${crest-h*(.32-.22*t)} ${x} ${y}`;
+        const line = 15 * t;
+        const reach = Math.min(64, originX / unit * .45);
+        const end = 342 + line * 10;
+        const start = frame.width > w * .7 ? originY + (534-line*8)*unit : y-9-21*t;
+        let d = `M-2 ${start} C${originX*.6} ${start} ${point(-2-reach, 496-line*6+reach*(191-line*9)/196)} ${point(-2, 496-line*6)}
+          C${point(194, 305+line*3)} ${point(403, 709-line*10)} ${point(642, end)}
+          Q${x} ${originY+end*unit-(x-originX-642*unit)*(367-line*20)/239} ${x} ${y}`;
         path.setAttribute("d", d);
         const lead = path.getTotalLength();
 
