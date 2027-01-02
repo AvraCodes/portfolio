@@ -841,20 +841,31 @@ html:not(.js) :is(.work-index__head [role="group"], .cover__dateline button) { v
 /* About */
 .about {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 7vw, 8rem);
+  grid-template-columns: 32% 1fr;
+  gap: clamp(2rem, 5vw, 6rem);
 }
 
 .about__copy {
-  max-width: 52ch;
-  line-height: 1.65;
+  max-width: 56ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
-.about__copy p + p { margin-top: 1rem; }
+.about__copy p:first-child {
+  font: 400 clamp(1.625rem, 2.45vw, 2.75rem)/1.28 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.about__copy p + p { margin-top: 1.15em; }
+@media print {
+  .about__copy span { opacity: 1 !important; }
+}
+
 .staff__grid { padding-top: clamp(3rem, 6vw, 6rem); }
 
 @media (max-width: 767px) {
+  #letter { padding-top: calc(var(--hdr) + 1.25rem); }
   .about { grid-template-columns: 1fr; }
   .about .sec__title { margin: 0; }
 }

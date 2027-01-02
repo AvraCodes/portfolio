@@ -192,7 +192,7 @@ export default function Home() {
               </svg>
             </div>
             <div className="about__copy">
-              {letter.map((paragraph) => <p key={paragraph} data-reveal="rise">{paragraph}</p>)}
+              {letter.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>
           <div className="staff__grid" id="masthead">
