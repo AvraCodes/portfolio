@@ -118,3 +118,22 @@ test("flying through the projects shows their words at once and always says wher
   await page.locator("#about").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await expect(label).toContainText("/ 08 — About");
 });
+
+test("the position label never covers a card's button on a small phone", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Wide screens have room for both.");
+  for (const size of [{ width: 390, height: 664 }, { width: 375, height: 667 }, { width: 360, height: 640 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/#work");
+    await page.waitForSelector(".work-active");
+    for (const slug of ["alvyn", "zoya", "adrian", "comment-category-prediction"]) {
+      const covered = () => page.locator(`[data-project="${slug}"]`).evaluate((card) => {
+        const link = card.querySelector(".work-link")!.getBoundingClientRect(), label = [...document.querySelectorAll(".hud-foot")].at(-1)!.getBoundingClientRect();
+        return link.bottom > innerHeight || label.top < link.bottom;
+      });
+      // Scroll down to the card the way a thumb does, so the label sees the direction.
+      await page.evaluate((id) => scrollTo({ top: document.getElementById(id)!.getBoundingClientRect().top + scrollY - 60, behavior: "instant" }), `work-${slug}`);
+      for (let i = 0; i < 6; i++) await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => { scrollBy({ top: 10, behavior: "instant" }); done(); })));
+      await expect.poll(covered, { message: `${slug} at ${size.width} x ${size.height}` }).toBe(false);
+    }
+  }
+});

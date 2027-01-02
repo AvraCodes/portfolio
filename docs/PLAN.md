@@ -14,7 +14,7 @@ Inputs, kept locally: research/motion.md (timings, techniques) and research/visu
 | 02 | Hero: name inverts across a silhouette, 11 tool cards orbit it, 3 offers, 2 buttons, film HUD | Same layout. AVRA PAUL (9 characters, set about 29% larger so it fills the same width), silhouette traced from the owner's photo, 11 tools with evidence in the owner's code | Direct |
 | 02b | Figure shrinks right, two-line headline, floor grid | BUILD IT / BREAK IT. | Direct |
 | 03 | Circular wipe to light, one-line role, lede, 5 tags | AI ENGINEER (11 characters, the same length as the reference line), lede, 5 tags | Direct |
-| 04 | Selected work: header, index row, 6 pinned stacking cards with live mini-scenes | Same. Six projects, each scene built from that project's real output or interface | Direct |
+| 04 | Selected work: header, index row, 6 pinned stacking cards with live mini-scenes | Same. Eight projects, each with its own abstract study drawn in code, and a label that names the current one | Direct |
 | 05 | Manifesto: 5 scroll-driven beats edited by a fake collaborator's cursor | Same five mechanics, new words (section 3) | Direct, new copy |
 | 06 | Services: 5 rows, edge-aware fill, image trail, stack marquee | "I BUILD." with 5 rows that finish the sentence, each linked to a project that proves it | Renamed |
 | 07 | About: portrait with video on hover, "I make" rotator, experience, tools | Same. On hover the clouds behind the portrait drift while the figure stays still, plus a dither lens under the pointer. Made from the photo, so no video clip is needed | Adapted |

@@ -73,7 +73,7 @@ export function Hud() {
         n: next.length, duration: 0.42, ease: "none",
         onUpdate: () => {
           const done = Math.floor(state.n);
-          chapter.current!.textContent = next.slice(0, done) + next.slice(done).replace(/\w/g, () => gsap.utils.random(GLYPHS.split("")));
+          chapter.current!.firstChild!.nodeValue = next.slice(0, done) + next.slice(done).replace(/\w/g, () => gsap.utils.random(GLYPHS.split("")));
         },
       });
     };

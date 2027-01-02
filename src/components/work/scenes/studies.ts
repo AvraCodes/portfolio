@@ -97,7 +97,7 @@ function marks(pen: Pen, w: number, phase: number) {
 function plot(pen: Pen, w: number, phase: number) {
   const x = (i: number) => 52 - w / 2 + (i * (w - 104)) / (risks.length - 1);
   const active = floor((((phase / TAU) * 2) % 1) * risks.length);
-  pen.text(x(0), -242, "PYTHON  /  MATPLOTLIB", 17, "#a1bedc", 500, "left", true);
+  pen.text(x(0), -242, "ILLUSTRATION  /  64 MADE-UP SCORES", 17, "#a1bedc", 500, "left", true);
   pen.text(x(0), -180, 'plt.stem(df["risk"])', Math.round(w * 0.063), "#eef6ff", 500, "left", true);
   risks.forEach((value, i) => {
     const top = 196 - value * 3, color = active === i ? "#ffffff" : i < active ? "#8de7ff" : "#baacff";
