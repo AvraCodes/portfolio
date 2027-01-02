@@ -12,8 +12,11 @@ test("every project opens, stacks and can be reached with the keyboard", async (
   await page.locator(".work-index a").first().click();
   await expect.poll(() => anchors.first().evaluate((el) => Math.abs(Math.round(el.getBoundingClientRect().top)))).toBeLessThan(2);
   for (const [i, { slug, name }] of projects.entries()) {
-    await anchors.nth(i).evaluate((el) => el.scrollIntoView());
-    await expect(cards.nth(i)).toHaveAttribute("data-open", "");
+    // The index link's own smooth scroll may still have a frame to go, and that would undo one jump.
+    await expect(async () => {
+      await anchors.nth(i).evaluate((el) => el.scrollIntoView());
+      await expect(cards.nth(i)).toHaveAttribute("data-open", "", { timeout: 1000 });
+    }).toPass();
     await expect(cards.nth(i).locator("canvas")).toBeVisible();
     await expect(cards.nth(i).getByRole("link", { name: `View case for ${name}` })).toHaveAttribute("href", `/work/${slug}`);
     const response = await page.request.get(`/work/${slug}`, { maxRedirects: 0 });
