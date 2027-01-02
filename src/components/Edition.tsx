@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PrintRoom, type PrintItem } from "./PrintRoom";
 import { useSwipe } from "./useSwipe";
 
-const editions = ["Waves", "Monogram", "Folds", "Orbit", "Ribbon", "Arcade"];
+const editions = ["Waves", "Monogram", "Orbit", "Ribbon", "Arcade"];
 
 export function Edition({ children, issue, season }: { children: ReactNode; issue: string; season: string }) {
   const artwork = useRef<HTMLDivElement>(null);
