@@ -72,3 +72,24 @@
   }
   .caption { flex-direction: column; gap: 0.25rem; }
 }
+
+.tools, .tools div { display: flex; align-items: baseline; gap: 1.25rem; }
+.tools { margin-top: 1.2rem; flex-wrap: wrap; row-gap: 0; font-size: var(--t-small); }
+.tools small { color: var(--graphite); margin-left: auto; font-size: var(--t-micro); }
+.tools button {
+  font: inherit; color: inherit; cursor: pointer;
+  padding: 0; background: none; border: none; min-height: 44px;
+}
+.tools button:hover { color: var(--red); }
+.tools button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .35em; }
+.tools + .graph { margin-top: .65rem; }
+.graph[data-recent="true"] { grid-template-columns: repeat(13, 1fr); }
+.graph[data-recent="true"] i { aspect-ratio: 4 / 1; padding: 1.7%; }
+@media (max-width: 767px) {
+  .graph[data-recent="true"] i { aspect-ratio: 1 / 1; padding: 6%; }
+  .tools { gap: 0 1rem; }
+  .tools small { min-height: 1.5rem; width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .week i { transition: background-color .55s; }
+}

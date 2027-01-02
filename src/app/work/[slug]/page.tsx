@@ -6,6 +6,9 @@ import { projects, site } from "@/content/site";
 import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
+import { ZoyaExample } from "@/components/ZoyaExample";
+import { ProjectPrint } from "@/components/ProjectPrint";
+import { ShareStudy } from "@/components/ShareStudy";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { Plate } from "@/components/Plate";
 import { QueueDemo } from "@/components/QueueDemo";
@@ -37,7 +40,10 @@ export default async function CaseStudy({ params }: Props) {
   if (i < 0) notFound();
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
-  const dark = !p.cover;
+  const previous = projects[(i + projects.length - 1) % projects.length];
+  const zoya = slug === "zoya";
+  const dark = !p.cover && !zoya;
+  const builtTitle = zoya ? "What we built" : "What I built";
   const queue = slug === "job-queue";
 
   return (
@@ -70,7 +76,7 @@ export default async function CaseStudy({ params }: Props) {
               <dd>{p.stack.join(", ")}</dd>
             </div>
             <div>
-              <dt>Links</dt>
+              <dt>{zoya ? "Stage" : "Links"}</dt>
               <dd className="credits__links">
                 {p.live ? (
                   <a href={p.live} target="_blank" rel="noopener">
@@ -83,7 +89,8 @@ export default async function CaseStudy({ params }: Props) {
                   </a>
                 ) : null}
                 {queue ? <a href="#queue-demo">Try the demo</a> : null}
-                {!queue && !p.live && !p.code ? <span>Private repository, walkthrough on request</span> : null}
+                {zoya ? <span>Prototype</span> : null}
+                {!queue && !zoya && !p.live && !p.code ? <span>Private repository, walkthrough on request</span> : null}
               </dd>
             </div>
           </dl>
@@ -93,6 +100,8 @@ export default async function CaseStudy({ params }: Props) {
           <ViewTransition name={`shot-${p.slug}`} share="morph" default="none">
             {p.cover ? (
               <Plate plate={p.cover} sizes="100vw" ratio="21 / 10" reveal={false} preload />
+            ) : zoya ? (
+              <ZoyaExample><ProjectPrint slug={slug} /></ZoyaExample>
             ) : queue ? (
               <QueueDemo />
             ) : (
@@ -112,8 +121,8 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         </section>
 
-        <section className="case__sec" data-head="What I built">
-          <h2 className="case__label">What I built</h2>
+        <section className="case__sec" data-head={builtTitle}>
+          <h2 className="case__label">{builtTitle}</h2>
           <ul className="case__copy case__list">
             {p.built.map((b) => (
               <li key={b.slice(0, 24)} data-reveal="rise">
@@ -131,8 +140,8 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         ))}
 
-        <section className="case__sec" data-head="Under the hood">
-          <h2 className="case__label">Under the hood</h2>
+        <section className="case__sec" data-head={zoya ? "In progress" : "Under the hood"}>
+          <h2 className="case__label">{zoya ? "In progress" : "Under the hood"}</h2>
           <div className="case__copy">
             <p data-reveal="rise">{p.hood}</p>
           </div>
@@ -150,7 +159,12 @@ export default async function CaseStudy({ params }: Props) {
           </dl>
         </section>
 
+        <nav className="case__tools" aria-label="Case study actions">
+          <Link href={`/work/${previous.slug}`} transitionTypes={["nav-back"]}>← {previous.title}</Link>
+          <ShareStudy url={`${site.url}/work/${slug}`} />
+        </nav>
         <Link className="next" href={`/work/${next.slug}`} transitionTypes={["nav-forward"]} data-head="Next feature">
+          <ProjectPrint slug={next.slug} miniature />
           <span className="next__label">Next feature</span>
           <span className="next__title">{next.title}</span>
           <span className="next__kind">{next.kind}</span>

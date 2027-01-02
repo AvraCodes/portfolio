@@ -3,6 +3,21 @@ const red = "var(--red)";
 const paper = "var(--paper)";
 const ink = "var(--ink)";
 
+function Dialogue() {
+  return <>
+    {[ink, red].map((color, i) => (
+      <g key={color} transform={i ? "rotate(180 320 240)" : undefined}>
+        <g data-voice="">
+          <path d="M310 52H200a158 158 0 0 0-112 270l-24 94 135-48h111Z" fill={color} />
+          {Array.from({ length: 14 }, (_, n) => (
+            <path key={n} d={`M310 ${84+n*19}Q${210-n*8} 212 310 ${336-n*16}`} fill="none" stroke={paper} strokeWidth="2" />
+          ))}
+        </g>
+      </g>
+    ))}
+  </>;
+}
+
 function Analysis() {
   return <>
     <circle data-lift="" cx="443" cy="131" r="84" fill={red} />
@@ -96,7 +111,7 @@ function Studio() {
 }
 
 const prints: Record<string, React.ComponentType> = {
-  alvyn: Analysis, adrian: Privacy, coco: Message, skynet: Flight, "job-queue": Queue, brewweb: Studio,
+  zoya: Dialogue, alvyn: Analysis, adrian: Privacy, coco: Message, skynet: Flight, "job-queue": Queue, brewweb: Studio,
 };
 
 export function ProjectPrint({ slug, miniature = false }: { slug: string; miniature?: boolean }) {

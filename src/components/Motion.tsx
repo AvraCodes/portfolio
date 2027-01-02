@@ -70,6 +70,29 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         });
       });
 
+      gsap.utils.toArray<HTMLElement>(".sec__title, .case__label").forEach((el) => {
+        gsap.from(el, {
+          clipPath: "inset(0 100% 0 0)", duration: 0.85, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        });
+      });
+
+      const calendar = document.getElementById("github");
+      if (calendar) {
+        gsap.from(calendar.querySelectorAll("[data-week]"), {
+          y: 9, opacity: 0, stagger: 0.009, duration: 0.45,
+          scrollTrigger: { trigger: calendar, start: "top 80%", once: true },
+        });
+      }
+
+      const river = document.querySelector(".corr__river");
+      if (river) {
+        gsap.from(river.querySelector("[data-ferry]"), {
+          x: -145, ease: "none",
+          scrollTrigger: { trigger: river, start: "top bottom", end: "bottom 90%", scrub: 0.6 },
+        });
+      }
+
       // The print assembles once, with no pointer tracking or idle loop.
       gsap.utils.toArray<HTMLElement>(".project-print").forEach((print) => {
         const timeline = gsap.timeline({
@@ -81,6 +104,7 @@ export function Motion({ dock = false }: { dock?: boolean }) {
           const targets = print.querySelectorAll(selector);
           if (targets.length) timeline.from(targets, vars, 0.12);
         };
+        part("[data-voice]", { x: -80, opacity: 0 });
         part("[data-lift]", { y: 75, opacity: 0 });
         part("[data-line]", { opacity: 0, stagger: 0.016 });
         part("[data-iris]", { scale: 0.6, transformOrigin: "50% 50%" });

@@ -9,6 +9,7 @@ export function ContentsList({ items }: { items: Project[] }) {
           <a href={`#${p.slug}`}>
             <ProjectPrint slug={p.slug} miniature />
             <span className="contents__no">{String(i + 1).padStart(2, "0")}</span>
+            {i === 0 && <em className="contents__feature">Featured project</em>}
             <span className="contents__title">{p.title}</span>
             <span className="contents__kind">{p.kind}</span>
           </a>

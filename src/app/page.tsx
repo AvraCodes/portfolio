@@ -87,7 +87,7 @@ function Features() {
           >
             <div className="spread__in">
               <div className="spread__meta">
-                <span>{p.kind}</span>
+                <span><em className="spread__number">{String(i + 1).padStart(2, "0")}</em>{p.kind}</span>
                 <a href="#contents">All projects</a>
               </div>
               <div className="spread__text">
@@ -184,7 +184,7 @@ export default function Home() {
           <div className="about">
             <h2 className="sec__title">About me</h2>
             <div className="about__copy">
-              {letter.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {letter.map((paragraph) => <p key={paragraph} data-reveal="rise">{paragraph}</p>)}
             </div>
           </div>
           <div className="staff__grid" id="masthead">

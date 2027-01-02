@@ -39,7 +39,7 @@ export function HowrahBridge() {
         ))}
       </g>
       <path stroke="var(--red)" strokeWidth="3" d="M742 198h119m-108 6h95m-70 7h85m-105 7h76m-43 8h47m-58 10h29m-12 12h19" />
-      <path fill="currentColor" d="M510 208q35 5 76-2l-12 9h-56Zm13 0 6-11h25l9 10Z" />
+      <path data-ferry="" fill="currentColor" d="M510 208q35 5 76-2l-12 9h-56Zm13 0 6-11h25l9 10Z" />
     </svg>
   );
 }

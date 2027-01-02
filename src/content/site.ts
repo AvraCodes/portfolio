@@ -48,6 +48,27 @@ const P = "/work";
 
 export const projects: Project[] = [
   {
+    slug: "zoya",
+    title: "Zoya",
+    kind: "CBT chat prototype",
+    preview: "Nomesh Singh and I built a chat assistant that weaves PHQ-9 and GAD-7 questions into everyday conversation.",
+    deck: "Zoya is a prototype chat assistant based on cognitive behavioural therapy (CBT). Nomesh Singh and I built it with Qwen3-4B.",
+    role: "Co-developer with Nomesh Singh",
+    stack: ["Qwen3-4B", "FastAPI", "Next.js"],
+    plates: [],
+    facts: [
+      { k: "Stage", v: "Prototype" },
+      { k: "Questionnaires", v: "PHQ-9 and GAD-7" },
+      { k: "In progress", v: "Safety classifier and model fine-tuning" },
+    ],
+    problem: "How do you ask a structured set of questions without making the conversation feel like a form?",
+    built: [
+      "We built a chat interface around Qwen3-4B.",
+      "Zoya brings questions from the PHQ-9 and GAD-7 into the conversation as it unfolds.",
+    ],
+    hood: "We’re still fine-tuning the model and building the safety classifier. This is a prototype, and the example above is an illustration of the design.",
+  },
+  {
     slug: "alvyn",
     preview: "Alvyn turns questions about spreadsheets into charts. It writes and runs Python, then retries if the script fails.",
     title: "Alvyn",
@@ -209,11 +230,6 @@ export const projects: Project[] = [
 ];
 
 export const brief: { title: string; note: string; stack: string; live?: string; code?: string }[] = [
-  {
-    title: "Zoya",
-    note: "A prototype mental health chat assistant built with Nomesh Singh.",
-    stack: "FastAPI, Next.js, Qwen",
-  },
   {
     title: "Comment Category Prediction",
     note: "A Kaggle entry that classifies online comments into four categories.",
