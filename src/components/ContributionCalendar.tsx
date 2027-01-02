@@ -8,6 +8,15 @@ type Props = { start: number; counts: number[]; levels: string; profile: string;
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 
+function Smirk() {
+  return (
+    <svg className={styles.smirk} viewBox="0 0 48 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M8 11h9M30 6q5-4 10 0M35 12v1" />
+      <path pathLength="1" d="M11 23Q28 29 39 18" />
+    </svg>
+  );
+}
+
 export function ContributionCalendar({ profile, username, ...initial }: Props) {
   const section = useRef<HTMLElement>(null);
   const [{ start, counts, levels }, setCalendar] = useState(initial);
@@ -61,8 +70,8 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
   const [recent, setRecent] = useState(false);
   const [weekly, setWeekly] = useState(false);
   const [grass, setGrass] = useState(false);
+  const [worst, setWorst] = useState<"hidden" | "shown" | "seen">("hidden");
   useEffect(() => { ScrollTrigger.refresh(); }, [recent, weekly]);
-  const graph = useRef<HTMLDivElement>(null);
   const firstWeek = recent ? Math.ceil(counts.length / 7) - 13 : 0;
   const min = firstWeek * 7;
   const setSelected = (index: number | null) => select(index === null ? null : start + index * 86400000);
@@ -84,7 +93,7 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
   const peak = min + series.indexOf(maximum) * stride;
   const remark = selected === null ? ""
     : series[position] === 0 ? "I was outside. Allegedly."
-    : series[position] === maximum ? "Please check on me." : "";
+    : series[position] === maximum && worst !== "shown" ? "Please check on me." : "";
   const total = weeks.reduce((sum, count) => sum + count, 0);
   const horizontal = weekly ? 1 : 7;
   const steps: Record<string, number> = { ArrowLeft: -horizontal, ArrowRight: horizontal, ArrowUp: -1, ArrowDown: 1 };
@@ -99,16 +108,26 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
         {grass ? "Much better. Nobody committed anything. " : "I’m not proud of this number. I need to "}
         <button type="button" className="linkbtn" onClick={() => setGrass(!grass)}>{grass ? "Back to work" : "touch some grass"}</button>.
       </p>
+      <p className={styles.confession} aria-live="polite">
+        {worst === "shown" && `${maximum} in one ${weekly ? "week" : "day"}. Please check on me. `}
+        {worst === "seen" && "Thanks. I’m fine. Probably. "}
+        <button type="button" className="linkbtn" aria-label={worst === "seen" ? "Show it again" : undefined}
+          onClick={() => {
+            setSelected(worst === "shown" ? null : peak);
+            setWorst(worst === "shown" ? "seen" : "shown");
+          }}>
+          {worst === "seen" ? <Smirk /> : worst === "shown" ? "Saw it" : `See my worst ${weekly ? "week" : "day"}`}
+        </button>
+      </p>
       <div className={styles.tools}>
         <div role="group" aria-label="Contribution range">
           {[false, true].map(short => <button key={String(short)} aria-pressed={recent === short}
-            onClick={() => { setRecent(short); setSelected(null); }}>{short ? "13 weeks" : "Year"}</button>)}
+            onClick={() => { setRecent(short); setSelected(null); setWorst("hidden"); }}>{short ? "13 weeks" : "Year"}</button>)}
         </div>
-        <button aria-pressed={weekly} onClick={() => { setWeekly(!weekly); setSelected(null); }}>Weekly</button>
-        <button onClick={() => { graph.current?.focus({ preventScroll: true }); setSelected(peak); }}>Peak {weekly ? "week" : "day"}</button>
+        <button aria-pressed={weekly} onClick={() => { setWeekly(!weekly); setSelected(null); setWorst("hidden"); }}>Weekly</button>
         <small>{status}</small>
       </div>
-      <div ref={graph} className={styles.graph} data-recent={recent} data-weekly={weekly} data-grass={grass} role="slider" tabIndex={0} aria-label={weekly ? "Contributions by week" : "Contributions by date"}
+      <div className={styles.graph} data-recent={recent} data-weekly={weekly} data-grass={grass} role="slider" tabIndex={0} aria-label={weekly ? "Contributions by week" : "Contributions by date"}
         aria-valuemin={0} aria-valuemax={series.length - 1} aria-valuenow={position} aria-valuetext={description}
         onFocus={() => setSelected(day)}
         onBlur={() => setSelected(null)}

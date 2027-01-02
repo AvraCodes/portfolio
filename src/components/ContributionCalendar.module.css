@@ -26,10 +26,21 @@
 .heading a, .caption { font-size: var(--t-small); }
 .caption { color: var(--graphite); }
 
-.confession { margin-top: 1rem; }
-.confession button { font-size: inherit; padding-block: .6rem; margin-block: -.6rem; color: var(--red); }
+.confession { margin-top: 1rem; color: var(--graphite); font-size: var(--t-small); }
+.confession + .confession { margin-top: .2rem; }
+.smirk { display: inline-block; width: 2em; margin-block: -.4em; vertical-align: -.35em; }
+/* Room for the longer line, so the calendar holds still. */
+@media (max-width: 374px) { .confession + .confession { min-height: 3.1em; } }
+@media (prefers-reduced-motion: no-preference) {
+  .smirk { animation: tilt .7s .35s var(--ease-out) both; }
+  .smirk path:last-child { stroke-dasharray: 1; animation: smirk .6s .25s var(--ease-io) both; }
+}
+@keyframes smirk { from { stroke-dashoffset: 1; } }
+@keyframes tilt { to { rotate: -7deg; } }
+.confession button { font-size: inherit; padding-block: .6rem; margin-block: -.6rem; font-weight: 400; }
+.confession button:hover { color: var(--red); }
 .caption { align-items: start; }
-.caption em { font-family: var(--serif); color: var(--red); min-height: 1.55em; }
+.caption em { font-family: var(--serif); min-height: 1.55em; }
 
 .graph {
   display: grid;
