@@ -1,0 +1,94 @@
+// Cover illustrations use the same two inks as the masthead and portrait.
+const red = "var(--red)";
+const paper = "var(--paper)";
+const ink = "var(--ink)";
+
+function Analysis() {
+  return <>
+    <circle cx="443" cy="131" r="84" fill={red} />
+    <g fill="none" stroke={ink} strokeWidth="2.2">
+      {Array.from({ length: 31 }, (_, i) => (
+        <path key={i} d={`M28 ${290+i*4} C160 ${290+i*4} 165 ${70+i*13} 277 ${191+i*7} S463 ${450-i*10} 612 ${57+i*9}`} />
+      ))}
+    </g>
+    <path d="M28 418H612" stroke={ink} />
+  </>;
+}
+
+function Privacy() {
+  return <>
+    <path d="M24 240Q320 -65 616 240Q320 545 24 240Z" fill={ink} />
+    <circle cx="320" cy="240" r="142" fill={paper} />
+    <circle cx="320" cy="240" r="128" fill={red} />
+    {Array.from({ length: 72 }, (_, i) => (
+      <path key={i} transform={`rotate(${i*5} 320 240)`} d="M318 117L320 171 322 117Z" fill={paper} />
+    ))}
+    <circle cx="320" cy="240" r="74" fill={ink} />
+    <circle cx="349" cy="205" r="17" fill={paper} />
+    <path d="M64 167Q320 -79 576 167M64 313Q320 559 576 313" stroke={ink} fill="none" strokeWidth="2" />
+  </>;
+}
+
+function Message() {
+  return <>
+    <g transform="rotate(-9 320 260)">
+      <path d="M97 177L320 48 543 177V411H97Z" fill={ink} />
+      <path d="M143 107H497V360H143Z" fill={paper} stroke={ink} strokeWidth="2" />
+      <circle cx="320" cy="200" r="77" fill={red} />
+      <path d="M306 152H334L325 216H315Z" fill={paper} />
+      <circle cx="320" cy="235" r="10" fill={paper} />
+      <path d="M97 177L320 319 543 177V411H97Z" fill={ink} />
+      <path d="M97 411L268 286M543 411L372 286" stroke={paper} strokeWidth="2" />
+    </g>
+  </>;
+}
+
+function Flight() {
+  return <>
+    <g stroke={ink} fill="none" strokeWidth="1.4">
+      {[60, 110, 160, 210].map(r => <circle key={r} cx="320" cy="240" r={r} />)}
+      <path d="M320 10V470M60 240H580" strokeDasharray="3 6" />
+    </g>
+    <g transform="rotate(43 320 240)">
+      <path d="M301 260L258 510H382L339 260Z" fill={red} />
+      <path d="M320 52Q334 54 335 91L338 159 469 241V264L338 228 332 312 373 348V360L320 349 267 360V348L308 312 302 228 171 264V241L302 159 305 91Q306 54 320 52Z" fill={ink} stroke={paper} strokeWidth="3" />
+    </g>
+  </>;
+}
+
+function Pointer() {
+  return <>
+    {Array.from({ length: 13 }, (_, i) => (
+      <path key={i} transform={`translate(${52+i*30} ${142-i*7})`}
+        d="M0 0L181 157 94 164 140 259 95 281 49 185 0 246Z"
+        fill={i === 12 ? red : i === 0 ? ink : paper} stroke={i === 12 ? red : ink} strokeWidth="2" />
+    ))}
+  </>;
+}
+
+function Studio() {
+  return <>
+    <path d="M145 418V213A175 175 0 0 1 495 213V418Z" stroke={ink} strokeWidth="2" fill="none" />
+    <path d="M169 418V213A151 151 0 0 1 471 213V418Z" fill={ink} />
+    <circle cx="320" cy="188" r="82" fill={red} />
+    <path d="M144 241H496V420H144Z" fill={paper} />
+    {Array.from({ length: 14 }, (_, i) => (
+      <path key={i} d={`M${169-i*9} ${241+i*13}H${471+i*9}`} stroke={ink} strokeWidth={2+i*0.65} />
+    ))}
+    <path d="M169 241L52 415H588L471 241Z" fill="none" stroke={ink} strokeWidth="2" />
+  </>;
+}
+
+const prints: Record<string, React.ComponentType> = {
+  alvyn: Analysis, adrian: Privacy, coco: Message, skynet: Flight, sidestep: Pointer, brewweb: Studio,
+};
+
+export function ProjectPrint({ slug }: { slug: string }) {
+  const Print = prints[slug];
+  if (!Print) return null;
+  return (
+    <div className="project-print" data-plate="">
+      <svg viewBox="0 0 640 480" aria-hidden="true"><Print /></svg>
+    </div>
+  );
+}

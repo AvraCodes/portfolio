@@ -16,8 +16,7 @@ import { ContentsList } from "@/components/ContentsList";
 import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
-import { Plate } from "@/components/Plate";
-import { ScamPlate } from "@/components/ScamPlate";
+import { ProjectPrint } from "@/components/ProjectPrint";
 
 const forward = ["nav-forward"];
 
@@ -106,14 +105,12 @@ function Features() {
         Features
       </h2>
       {projects.map((p, i) => {
-        const dark = !p.cover;
         return (
           <article
             key={p.slug}
             id={p.slug}
             className={`spread ${i % 2 ? "spread--flip" : ""}`}
             data-head={p.title}
-            data-dark={dark ? "" : undefined}
           >
             <div className="spread__in">
               <p className="spread__meta">
@@ -156,15 +153,7 @@ function Features() {
                 aria-hidden="true"
               >
                 <ViewTransition name={`shot-${p.slug}`} share="morph" default="none">
-                  {p.cover ? (
-                    <Plate plate={p.cover} sizes="(min-width: 1024px) 50vw, 100vw" />
-                  ) : (
-                    <figure className="plate plate--diagram">
-                      <div className="plate__frame plate__frame--diagram" data-plate="">
-                        <ScamPlate uid="scam-spread" />
-                      </div>
-                    </figure>
-                  )}
+                  <ProjectPrint slug={p.slug} />
                 </ViewTransition>
               </Link>
             </div>
