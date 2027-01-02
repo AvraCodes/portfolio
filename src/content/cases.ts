@@ -12,6 +12,20 @@ export type Case = {
 };
 
 export const cases: Partial<Record<Slug, Case>> = {
+  adrian: {
+    lede: "Adrian opens a website in a real browser and looks for places where it falls short of India’s privacy law. Each finding shows the evidence and how to fix it.",
+    facts: [
+      ["Type", "Privacy scanner"],
+      ["Built with", "FastAPI, Chromium, Next.js, PostgreSQL"],
+      ["Checks", "13, run on up to 30 pages"],
+      ["Status", "Demo works. Testing on real sites is in progress"],
+      ["Result", "A score, the evidence and a list of fixes"],
+    ],
+    link: { name: "Source code", href: "https://github.com/AvraCodes/Project_Adrian" },
+    goal: "India’s data protection act asks for clear notices and real consent. Most of what goes wrong is easy to miss: a box that is already ticked, a tracker that fires before anyone agrees. I wanted a small business to see those faults on its own pages, in plain words.",
+    challenge: "Some faults are certain. A box is ticked in the page or it isn’t. Others need a person to judge, such as whether a notice says enough. Adrian keeps the two apart. What it can’t prove is marked for review and costs half. The checks are plain code, and the AI that helps with privacy notices is optional.",
+    result: "On the test shop, Adrian finds every planted fault and gives a score of 22 out of 100. A scan of 21 pages on my machine took about a minute. Adrian finds gaps. It is not legal advice, and a score of 100 doesn’t prove that a site follows the law.",
+  },
   coco: {
     lede: "coco is a doberman that lives in the Mac menu bar. It checks messages for scams, explains each warning in one sentence, and refuses orders hidden inside the text.",
     facts: [
