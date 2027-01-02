@@ -21,6 +21,8 @@ export function SmoothScroll() {
       root.classList.add("measuring");
       const top = el.getBoundingClientRect().top + window.scrollY;
       root.classList.remove("measuring");
+      // On phones the features are a swipeable row, so bring the right one across too.
+      el.closest(".features")?.scrollTo({ left: el.offsetLeft, behavior: lenis ? "smooth" : "auto" });
       if (lenis) lenis.scrollTo(top, { duration: 1.4 });
       else window.scrollTo({ top });
       return true;
