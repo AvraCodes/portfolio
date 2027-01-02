@@ -274,6 +274,7 @@ export const education = [
 ];
 
 export const letter = [
-  "I build data tools and AI agents. I’m especially interested in how they recover when something goes wrong.",
-  "I also run BrewWeb, a small web studio where I work directly with clients from the first sketch to launch.",
+  "Ads kept interrupting my music, so I built an app that mutes them. My mouse’s side buttons didn’t work on my Mac, so I built an app for that too.",
+  "That’s mostly how I learn: I bite off more than I can chew, then learn how to chew it. It’s how I ended up doing two degrees at once, and building a tiny doberman that lives in the menu bar and catches scam texts.",
+  "By day I’m a data engineering intern at SteelEye, working out why pipelines break and fixing them. I like that part more than I probably should.",
 ];
