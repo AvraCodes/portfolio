@@ -17,6 +17,7 @@ import "@/styles/method.css";
 import "@/styles/services.css";
 import "@/styles/case.css";
 import "@/styles/case-brewweb.css";
+import "@/styles/case-skynet.css";
 import "@/styles/about.css";
 import "@/styles/contact.css";
 

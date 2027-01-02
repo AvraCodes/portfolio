@@ -35,6 +35,20 @@ export const cases: Partial<Record<Slug, Case>> = {
       source: "First three: 64 synthetic messages, written without looking at the detectors. Last: a sample of the public UCI SMS Spam set, from the UK and Singapore. Much of that spam is marketing, not fraud.",
     },
   },
+  skynet: {
+    lede: "Skynet takes a training flight from the schedule to the final sign-off. Six roles share one board, and the server refuses any move that breaks the rules.",
+    facts: [
+      ["Type", "Flight operations demo"],
+      ["Built with", "FastAPI, React, PostgreSQL"],
+      ["Roles", "Six, each with its own rights"],
+      ["Tests", "19 in the backend, including the refusals"],
+      ["Result", "No flight closes without the chief instructor"],
+    ],
+    link: { name: "Source code", href: "https://github.com/AvraCodes/Airman" },
+    goal: "A training flight passes through many hands. A dispatcher releases it, an instructor writes it up and the chief instructor signs it off. If one of them skips a step, the next person trusts a status that isn’t true. I wanted the software to say no before that happens.",
+    challenge: "Hiding a button in the browser isn’t a rule, because anyone can still call the API. So the server checks every request again: first the role, then the flight, then the aircraft. Fixing a defect doesn’t put the aircraft back in service either. Maintenance has to do that as its own step.",
+    result: "A flight closes only after the chief instructor approves its training record, and only if no defect reported on that flight is still open. Every change of status goes into an audit log with the person who made it. Skynet is a demo with made-up flights. No flight school uses it.",
+  },
   brewweb: {
     lede: "BrewWeb is the web studio I founded. We design and build sites for clients. Here are three of them: a cafe, a dance academy and a growth consultancy.",
     facts: [

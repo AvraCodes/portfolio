@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Case, Figure } from "@/components/case/Case";
 import { Steps } from "@/components/case/coco/Steps";
-import { Inbox, Resize, Split } from "@/components/case/toys";
+import { Rights } from "@/components/case/skynet/Rights";
+import { Board, Inbox, Resize, Split } from "@/components/case/toys";
 import { cases } from "@/content/cases";
 import { number, projects, type Slug } from "@/content/projects";
 import { site } from "@/content/site";
@@ -16,6 +17,10 @@ const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
   coco: [
     <Figure key="1" id={fig("coco", 1)} title="Inbox stress test" note="Each setting is its own recorded run"><Inbox /></Figure>,
     <Figure key="2" id={fig("coco", 2)} title="One message, six steps" note="Only steps 03 to 05 use a model"><Steps /></Figure>,
+  ],
+  skynet: [
+    <Figure key="1" id={fig("skynet", 1)} title="Try to fly it" note="The rules are real, the flight is not"><Board /></Figure>,
+    <Figure key="2" id={fig("skynet", 2)} title="Who may do what" note="The server checks this on every request"><Rights /></Figure>,
   ],
   brewweb: [
     <Figure key="1" id={fig("brewweb", 1)} title="Two clients, one frame" note="Drag the divider"><Split /></Figure>,

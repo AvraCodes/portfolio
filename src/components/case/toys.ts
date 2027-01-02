@@ -7,3 +7,4 @@ import dynamic from "next/dynamic";
 export const Inbox = dynamic(() => import("./coco/Inbox").then((m) => m.Inbox));
 export const Split = dynamic(() => import("./brewweb/Split").then((m) => m.Split));
 export const Resize = dynamic(() => import("./brewweb/Resize").then((m) => m.Resize));
+export const Board = dynamic(() => import("./skynet/Board").then((m) => m.Board));

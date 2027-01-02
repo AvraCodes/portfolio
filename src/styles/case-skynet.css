@@ -1,0 +1,85 @@
+/* Skynet: a flight on a split-flap board */
+.skynet, .skynet-rights { --flap: #ffd23f; --red: #ff5445; }
+.skynet-board { position: relative; container-type: inline-size; padding: clamp(14px, 2vw, 32px); background: #0a1224; border: 1px solid var(--line); }
+.skynet-board dl { display: flex; flex-wrap: wrap; gap: 8px clamp(20px, 4vw, 64px); margin: 0 0 clamp(14px, 1.6vw, 26px); }
+.skynet-board dl > div { display: flex; gap: 10px; }
+.skynet-board dt { color: var(--mute); }
+.skynet-board dd { margin: 0; }
+.skynet-board [data-bad] dd { color: #ff8277; }
+.skynet-flaps { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.5cqw; }
+.skynet-flaps i { position: relative; height: min(13cqw, 17svh); overflow: hidden; background: var(--flap); color: var(--ink); font: 900 min(11.6cqw, 15.5svh)/min(13cqw, 17svh) var(--sans); text-align: center; letter-spacing: -0.03em; print-color-adjust: exact; }
+.skynet-flaps i::before { content: attr(data-now); }
+.skynet-flaps i::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: #0a1224; }
+[data-motion="on"] .skynet-flaps i[data-turned]::before { display: block; animation: skynet-flip 0.085s linear; }
+@keyframes skynet-flip { from { transform: scaleY(0.12); } }
+.skynet-stamp { position: absolute; right: 4cqw; bottom: 5cqw; rotate: -9deg; padding: 0.06em 0.22em 0.1em; border: 0.07em solid currentColor; background: #0a1224; color: var(--red); font: 900 min(9cqw, 13svh)/1 var(--sans); letter-spacing: -0.03em; text-transform: uppercase; }
+[data-motion="on"] .skynet-stamp { animation: skynet-stamp 0.22s cubic-bezier(0.5, 0, 0.9, 0.4) backwards; }
+@keyframes skynet-stamp { from { transform: scale(2.1); opacity: 0; } }
+[data-motion="on"] .skynet-board[data-refused="odd"] { animation: skynet-rattle-a 0.34s 0.2s linear; }
+[data-motion="on"] .skynet-board[data-refused="even"] { animation: skynet-rattle-b 0.34s 0.2s linear; }
+@keyframes skynet-rattle-a { 15% { transform: translate(-7px, 2px); } 40% { transform: translate(5px, -2px); } 65% { transform: translate(-3px, 1px); } 85% { transform: translate(1px); } }
+@keyframes skynet-rattle-b { 15% { transform: translate(-7px, 2px); } 40% { transform: translate(5px, -2px); } 65% { transform: translate(-3px, 1px); } 85% { transform: translate(1px); } }
+
+.skynet-says { min-height: 2.5em; margin: 22px 0 18px; max-width: 40em; font: 700 clamp(18px, 1.75vw, 31px)/1.25 var(--sans); letter-spacing: -0.015em; text-wrap: pretty; }
+.skynet-desk { display: grid; grid-template-columns: 2fr 1fr; gap: 12px 32px; }
+.skynet-roles, .skynet-actions { display: grid; gap: 1px; padding: 1px; background: var(--line); }
+.skynet-roles { grid-template-columns: repeat(6, auto); }
+.skynet-actions { grid-template-columns: repeat(4, 1fr); grid-row: 2; }
+.skynet-desk button { min-height: 46px; padding: 0 10px; background: var(--night-edge); font: inherit; letter-spacing: inherit; text-transform: inherit; transition: color 0.2s, background-color 0.2s; }
+.skynet-roles button { color: var(--mute); }
+.skynet-desk button:hover { color: var(--flap); }
+.skynet-desk button:focus-visible { outline-offset: -4px; }
+.skynet-actions button:active { background: var(--flap); color: var(--ink); }
+.skynet-roles button[aria-pressed="true"] { background: var(--flap); color: var(--ink); print-color-adjust: exact; }
+.skynet-roles button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
+.skynet-log { grid-area: 1 / 2 / 3; min-height: 152px; }
+.skynet-log > p { display: flex; align-items: center; justify-content: space-between; color: var(--mute); border-bottom: 1px solid var(--line); }
+.skynet-desk .skynet-log > p button { padding-right: 0; color: var(--canvas); }
+.skynet-log button:disabled { visibility: hidden; }
+.skynet-log ol { margin: 0; padding: 0; list-style: none; font: 400 12px/1.4 var(--mono); }
+.skynet-log li { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line-faint); }
+.skynet-log li span { color: var(--mute); }
+.skynet-log li b { margin-left: auto; font-weight: 500; color: var(--flap); }
+.skynet-log li[data-refused] b { color: #ff8277; }
+
+/* Skynet: who may do what */
+.skynet-rights { overflow-x: auto; }
+.skynet-rights table { width: 100%; border-collapse: collapse; }
+.skynet-rights :is(th, td) { border-bottom: 1px solid var(--line); text-align: left; }
+.skynet-rights thead th { padding: 0 12px 14px 0; font-weight: 400; color: var(--mute); vertical-align: bottom; }
+.skynet-rights tbody th { padding: 0 24px 0 0; height: clamp(46px, 4vw, 66px); font: 700 clamp(16px, 1.5vw, 26px)/1.1 var(--sans); letter-spacing: -0.02em; white-space: nowrap; }
+.skynet-rights td { width: 12.5%; }
+.skynet-rights td::before { content: ""; display: block; width: 62%; height: clamp(18px, 1.7vw, 28px); border: 1px solid var(--line); }
+.skynet-rights td[data-yes]::before { background: var(--flap); border-color: var(--flap); print-color-adjust: exact; }
+
+@media (max-width: 1100px) {
+  .skynet-desk { grid-template-columns: 1fr; }
+  .skynet-log, .skynet-actions { grid-area: auto; }
+  .skynet-roles { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .skynet-board { margin-inline: calc(var(--margin) * -1); padding: 14px var(--margin); border-inline: 0; }
+  .skynet-board dl { display: grid; grid-template-columns: auto auto; justify-content: space-between; }
+  .skynet-board dl > div { display: block; }
+  .skynet-flaps { gap: 3px; }
+  .skynet-flaps i { height: 15cqw; line-height: 15cqw; font-size: 12cqw; }
+  .skynet-stamp { font-size: 13cqw; }
+  .skynet-says { min-height: 3.8em; margin: 16px 0 12px; }
+  .skynet-actions { grid-template-columns: 1fr 1fr; }
+  .skynet-desk button { padding: 0 6px; letter-spacing: 0.01em; }
+  .skynet-rights { margin-inline: calc(var(--margin) * -1); padding-left: var(--margin); }
+  .skynet-rights table { width: 620px; }
+  .skynet-rights tbody th { position: sticky; left: 0; padding-right: 14px; background: var(--night-edge); }
+}
+/* A sideways phone: the board stays next to its buttons. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .skynet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 0 20px; }
+  .skynet-desk { grid-area: 1 / 2 / 3; }
+  .skynet-board dl { display: grid; grid-template-columns: auto auto; gap: 6px 12px; }
+  .skynet-board dl > div { display: block; }
+  .skynet-flaps i { height: 15cqw; line-height: 15cqw; }
+  .skynet-says { margin: 12px 0 0; }
+  .skynet-roles { grid-template-columns: repeat(3, 1fr); }
+  .skynet-actions { grid-template-columns: 1fr 1fr; }
+  .skynet-desk button { padding: 0 6px; letter-spacing: 0.01em; }
+}
