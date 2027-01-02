@@ -1,5 +1,9 @@
 import Image from "next/image";
 
+const initials = [["A", 4, 255], ["P", 404, 230]].map(([letter, x, width]) => (
+  <text key={letter} x={x} y="443" fontSize="480" textLength={width} lengthAdjust="spacingAndGlyphs">{letter}</text>
+));
+
 // Keep the photograph between the two layers of the cover print.
 // Waves and Ribbon run past the 640-wide plate to both screen edges. To the left they taper to a
 // strand, Waves under the cover text and Ribbon over it. Each join keeps the direction of the original curve.
@@ -14,22 +18,32 @@ export function CoverPortrait() {
                 C-150 ${500 - i} ${i - 90} ${(374.5 - i * 3.13 - i * i * .0405).toFixed(1)} 0 ${394 - i * 7} C148 ${426 - i * 13} 201 ${-110 + i * 10} 371 ${166 + i * 6} S558 ${260 - i * 9} 640 ${54 + i * 8} C674 ${-31 + i * 15} 760 ${120 + i * 5} 1100 ${150 + i * 5}`} />
           ))}
         </svg>
-        <svg className="monogram" viewBox="0 0 640 540" fill="var(--red)">
-          <text x="4" y="443" fontSize="480" textLength="255" lengthAdjust="spacingAndGlyphs">A</text>
-          <text x="404" y="443" fontSize="480" textLength="230" lengthAdjust="spacingAndGlyphs">P</text>
-        </svg>
-        <svg className="folds" viewBox="0 0 640 540" fill="var(--red)">
-          {Array.from({ length: 17 }, (_, i) => (
-            <path key={i} style={{ transform: `rotate(${(i-8)*10}deg)`, transformOrigin: "320px 470px" }} d="M320 470L295 156 320 136 345 156Z" />
-          ))}
+        <svg className="monogram" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
+          <clipPath id="initials-clip">{initials}</clipPath>
+          <g clipPath="url(#initials-clip)">
+            {Array.from({ length: 58 }, (_, i) => (
+              <path key={i} pathLength="1" strokeWidth={1.7 + i / 30}
+                d={`M0 ${88+i*7}C150 ${40+i*7} 250 ${136+i*7} 360 ${92+i*7}S560 ${40+i*7} 640 ${88+i*7}`} />
+            ))}
+          </g>
+          <g strokeWidth="1.5">{initials}</g>
         </svg>
         <svg className="orbit" viewBox="0 0 640 540" fill="none" stroke="var(--red)" strokeWidth="2">
-          {Array.from({ length: 21 }, (_, i) => (
-            <ellipse key={i} cx="320" cy="262" rx="311" ry={92+i*4} transform={`rotate(${-39+i*2} 320 262)`} />
-          ))}
+          <g>
+            {Array.from({ length: 21 }, (_, i) => (
+              <ellipse key={i} pathLength="1" cx="320" cy="262" rx="311" ry={92+i*4} transform={`rotate(${-39+i*2} 320 262)`} />
+            ))}
+          </g>
         </svg>
-        <svg className="ribbon" viewBox="0 0 640 540" fill="var(--red)">
-          <path d="M-1400 0H-760C-600 0 -500 2 -330 2C-130 2 -65 5 0 80Q320 450 640 80C705 5 740 8 820 8H1100V60H900C800 60 750 168 640 262Q320 536 0 262C-110 168 -90 12 -330 12C-500 12 -600 4 -760 4H-1400Z" />
+        <svg className="ribbon" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
+          {Array.from({ length: 20 }, (_, i) => {
+            const t = i / 20;
+            return (
+              <path key={i} pathLength="1" strokeWidth={1 + t * 1.4}
+                d={`M-1400 ${4*t}H-760C-600 ${4*t} -500 ${2+10*t} -330 ${2+10*t}C${-130+40*t} ${2+10*t} ${-65-45*t} ${5+163*t} 0 ${80+182*t}
+                  Q320 ${450+86*t} 640 ${80+182*t}C${705+45*t} ${5+163*t} ${740+60*t} ${8+52*t} ${820+80*t} ${8+52*t}H1100`} />
+            );
+          })}
         </svg>
         <svg className="arcade" preserveAspectRatio="none" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
           {Array.from({ length: 23 }, (_, i) => (
@@ -37,10 +51,12 @@ export function CoverPortrait() {
               d={`M${6+i*9} 540V${318+i*4}a${314-i*9} ${303-i*8} 0 0 1 ${628-i*18} 0V540`} />
           ))}
         </svg>
-        <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
+        <div className="cover-cutout">
+          <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
+        </div>
         <svg className="ribbon" viewBox="0 0 640 540" stroke="var(--red)" fill="none">
           {Array.from({ length: 12 }, (_, i) => (
-            <path key={i} strokeWidth={1+i*.3} d={`M-1400 ${5+i*.3}H-760C-600 ${5+i*.3} -500 ${14+i*.7} -330 ${14+i*.7}
+            <path key={i} pathLength="1" strokeWidth={1+i*.3} d={`M-1400 ${5+i*.3}H-760C-600 ${5+i*.3} -500 ${14+i*.7} -330 ${14+i*.7}
               C-90 ${14+i*.7} -110 ${168+i*6.6} 0 ${262+i*8}Q320 ${536+i*12} 640 ${262+i*8}C750 ${168+i*6.6} 800 ${66+i*6} 900 ${66+i*6}H1100`} />
           ))}
         </svg>

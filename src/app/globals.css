@@ -458,6 +458,7 @@ html:has(.hdr.is-docked) .mast {
 }
 
 .cover-art {
+  container-type: size;
   position: absolute;
   inset: auto 0 0;
   width: 100%;
@@ -480,39 +481,67 @@ html:has(.hdr.is-docked) .mast {
 
 [data-edition="0"] .waves,
 [data-edition="1"] .monogram,
-[data-edition="2"] .folds,
-[data-edition="3"] .orbit,
-[data-edition="5"] .arcade,
-[data-edition="4"] .ribbon {
+[data-edition="2"] .orbit,
+[data-edition="3"] .ribbon,
+[data-edition="4"] .arcade {
   visibility: visible;
   opacity: 1;
 }
 
-.cover-art img {
+/* Paper in the shape of the portrait keeps the print behind it while the photo develops. */
+.cover-cutout {
   position: absolute;
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-  width: auto;
+  width: min(100%, 93.6cqh);
+  background: var(--paper);
+  mask: url("/avra.webp") center / 100% 100% no-repeat, linear-gradient(to right, black 87%, transparent);
+  mask-composite: intersect;
+}
+.cover-cutout img {
+  display: block;
+  width: 100%;
   height: auto;
-  max-height: 117%;
-  mask-image: linear-gradient(to right, black 87%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hdr__nav a { transition: background-size .4s var(--ease-out); }
-  /* One pattern dissolves into the next. Only the first cover draws itself, as the page opens. */
-  .cover-art svg {
-    transition: opacity 1.8s ease-in-out, visibility 1.8s;
-  }
-  .waves path {
+  /* The last pattern fades slowly while the next draws itself in over it. Hidden patterns reset once
+     they have faded. Transitions, so a change part-way carries on from what is on the page. */
+  .cover-art svg { transition: opacity 1.8s ease-in-out, visibility 1.8s; }
+  .cover-art :is(path, ellipse) {
     stroke-dasharray: 1;
-    animation: draw-wave 1.1s var(--ease-out) both;
+    stroke-dashoffset: calc(1 - var(--lead, 0));
+    transition: stroke-dashoffset 0s 1.8s;
   }
+  .cover-art .waves--front path { stroke-dashoffset: -1; }
+  .orbit g {
+    transform: rotate(-24deg) scale(.88);
+    transform-origin: 320px 262px;
+    transition: transform 0s 1.8s;
+  }
+  [data-edition="0"] .waves,
+  [data-edition="1"] .monogram,
+  [data-edition="2"] .orbit,
+  [data-edition="3"] .ribbon,
+  [data-edition="4"] .arcade {
+    transition-duration: .5s;
+    & :is(path, ellipse) {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.93s var(--ease-out);
+    }
+  }
+  [data-edition="0"] .waves--front path { stroke-dashoffset: calc(-1 * var(--lead, 0)); }
+  [data-edition="2"] .orbit g { transform: none; transition: transform 1.93s var(--ease-out); }
+  [data-edition="4"] .arcade path { transition: stroke-dashoffset 2.45s var(--ease-io); }
+  /* The first cover draws once as the page opens, then hands over to the transitions. */
+  .waves path { animation: draw-wave 1.1s var(--ease-out) backwards; }
   .waves--front path {
     animation-delay: .14s;
     animation-name: draw-return;
   }
+  html.js:not(.ready) .cover-art * { animation-play-state: paused; }
   .cover__dateline button:first-child svg { transition: transform 0.4s var(--ease-out); }
   .cover__dateline button:first-child:hover svg { transform: rotate(-12deg); }
 }
@@ -526,17 +555,17 @@ html:has(.hdr.is-docked) .mast {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.intro .cover__portrait img {
+  html.intro .cover-cutout {
     animation: focus-in 2.71s var(--ease-out) both;
     transform-origin: center bottom;
   }
+  html.intro .cover-cutout img { animation: develop 2.71s var(--ease-out) both; }
   html.intro .waves path { animation-duration: 1.93s; }
   html.intro .waves--front path { animation-delay: .25s; }
 }
 
-@keyframes focus-in {
-  from { opacity: 0; transform: scale(1.09); }
-}
+@keyframes focus-in { from { transform: scale(1.09); } }
+@keyframes develop { from { opacity: 0; } }
 
 .cover__intro {
   position: relative;
@@ -575,9 +604,10 @@ html:has(.hdr.is-docked) .mast {
 
 @media (max-width: 650px) {
   .cover__body { grid-template-columns: 1fr; gap: 0; }
-  .cover__portrait { --lead: .48; grid-area: 1 / 1; min-height: clamp(13rem, 67vw, 23rem); }
+  .cover__portrait { grid-area: 1 / 1; min-height: clamp(13rem, 67vw, 23rem); }
   .cover-art { max-height: none; }
-  .cover-art img { max-width: 84%; }
+  .cover-art :is(.waves, .ribbon) { --lead: .48; }
+  .cover-cutout { width: min(84%, 93.6cqh); }
   .cover__intro { border-top: 1px solid var(--hair); padding-top: 1.5rem; }
   .cover__role { font-size: clamp(2.375rem, 11.5vw, 4rem); }
   .cover__stand { max-width: 42ch; }
@@ -586,7 +616,6 @@ html:has(.hdr.is-docked) .mast {
 @media (max-width: 900px) {
   .cover-art .waves path:nth-child(even) { display: none; }
   .cover-art .waves path:nth-child(odd) { stroke-width: 3; }
-  .cover-art .monogram text { stroke: var(--red); stroke-width: 2; }
 }
 
 @media (min-aspect-ratio: 2/1) and (min-width: 1024px) {

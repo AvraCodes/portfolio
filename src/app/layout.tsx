@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f4f3ef" };
 
-// Runs before first paint. Marks JS as present, and plays the cover intro on a first visit or a refresh, leaving Back and anchors alone.
-const boot = `try{var d=document.documentElement;d.classList.add('js');var vw=function(){d.style.setProperty('--vw',d.clientWidth/100+'px')};vw();addEventListener('resize',vw);if(location.pathname==='/'&&!location.hash&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&(!sessionStorage.getItem('ap-intro')||performance.getEntriesByType('navigation')[0]?.type==='reload')){d.classList.add('intro');sessionStorage.setItem('ap-intro','1')}}catch(e){}`;
+// Runs before first paint. Marks JS as present, holds the cover art until the portrait is there to cover it, and plays the cover intro on a first visit or a refresh, leaving Back and anchors alone.
+const boot = `try{var d=document.documentElement;d.classList.add('js');var vw=function(){d.style.setProperty('--vw',d.clientWidth/100+'px')};vw();addEventListener('resize',vw);addEventListener('load',function(e){if(e.target===document||e.target.closest('.cover-cutout'))d.classList.add('ready')},true);if(location.pathname==='/'&&!location.hash&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&(!sessionStorage.getItem('ap-intro')||performance.getEntriesByType('navigation')[0]?.type==='reload')){d.classList.add('intro');sessionStorage.setItem('ap-intro','1')}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
