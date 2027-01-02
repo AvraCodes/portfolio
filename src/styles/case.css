@@ -85,6 +85,7 @@
   .case-next svg { width: 32px; }
 }
 @media (max-height: 480px) { .case-hero { min-height: 0; } }
+.case-figure :is(button, input, a) { scroll-margin-top: 100px; } /* clear of the fixed bar when tabbing back up */
 @media print {
   .case-close, .case::before { display: none; }
   .case-hero { display: block; height: auto; min-height: 0; }

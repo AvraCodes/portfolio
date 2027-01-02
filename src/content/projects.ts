@@ -7,7 +7,7 @@ export const projects = [
   },
   {
     slug: "zoya", name: "Zoya", type: "Mental health agent, prototype", built: "FastAPI, Next.js, Qwen",
-    blurb: "A chat assistant for mental health support, still in development. It gets to know how you write, then works screening questions into the conversation. Built with Nomesh Singh.",
+    blurb: "A chat assistant for mental health support, still in development. It listens first, then works screening questions into the conversation. Built with Nomesh Singh.",
     alt: "Lavender and coral threads twist into one slow wave.",
   },
   {

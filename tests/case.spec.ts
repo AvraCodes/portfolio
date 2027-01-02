@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { projects } from "../src/content/projects";
 
 test("a card opens its case, and Esc returns to that card", async ({ page }) => {
   const errors: string[] = [];
@@ -46,6 +47,16 @@ test("a case reads in full without scripts, and fits every width", async ({ brow
     const wide = await page.locator("html").evaluate((el) => [...el.querySelectorAll(".case h1, .case h2, .case dd, .case dt, .inbox-says")].filter((x) => x.getBoundingClientRect().right > el.clientWidth + 1).map((x) => x.textContent));
     expect(wide, `${width}px`).toEqual([]);
     await context.close();
+  }
+});
+
+test("no case page slides sideways", async ({ page }) => {
+  for (const { slug } of projects) {
+    await page.goto(`/work/${slug}`);
+    for (const width of [320, 390, 844, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${slug} at ${width}px`).toBeLessThanOrEqual(width);
+    }
   }
 });
 
