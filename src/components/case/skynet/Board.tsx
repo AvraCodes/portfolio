@@ -72,7 +72,7 @@ export function Board() {
           {actions.map((action) => <button key={action.name} type="button" onClick={() => act(action)}>{action.name}</button>)}
         </div>
         <div className="skynet-log">
-          <p className="label">Your moves<button type="button" aria-disabled={!last} onClick={again}>Start again</button></p>
+          <p className="label">Your moves<button type="button" aria-disabled={!last} onClick={() => last && again()}>Start again</button></p>
           <ol>
             {moves.slice(0, 4).map((move, i) => (
               <li key={moves.length - i} data-refused={move.refused ? "" : undefined}><span>{move.role}</span>{move.action}<b>{move.refused ? "Refused" : "Done"}</b></li>

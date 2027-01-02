@@ -24,3 +24,19 @@ test("fixing the shop climbs from the recorded 22 to 100 by the project's weight
   await toy.getByRole("button", { name: "Start again" }).click();
   await expect(score).toHaveText("22");
 });
+
+test("in the sideways list, one press fixes a half-hidden card and Tab shows it whole", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/work/adrian", { waitUntil: "networkidle" });
+  const cards = page.locator(".shop-pages section button"), card = page.locator(".shop-pages section").nth(1).getByRole("button").first();
+  await card.evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 300, behavior: "instant" }));
+  const box = (await card.boundingBox())!;
+  expect(box.x + box.width).toBeGreaterThan(390); // it only peeks in
+  await page.mouse.click(380, box.y + 20);
+  await expect(card).toHaveAttribute("aria-pressed", "true");
+
+  await cards.nth(2).focus();
+  await page.keyboard.press("Tab");
+  await expect(card).toBeFocused();
+  await expect.poll(async () => { const { x, width } = (await card.boundingBox())!; return x >= 0 && x + width <= 390; }).toBe(true);
+});

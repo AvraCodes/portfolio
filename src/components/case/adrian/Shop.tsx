@@ -27,7 +27,7 @@ export function Shop() {
           </div>
         </div>
       </div>
-      <div className="shop-pages" onFocus={(event) => event.target.scrollIntoView({ inline: "nearest", block: "nearest" })} role="region" aria-label="Pages of the shop">
+      <div className="shop-pages" onFocus={(event) => event.target.matches(":focus-visible") && event.target.scrollIntoView({ inline: "nearest", block: "nearest" })} role="region" aria-label="Pages of the shop">
         {pages.map((page) => (
           <section key={page} aria-label={page}>
             <h4 className="label">{page}</h4>
