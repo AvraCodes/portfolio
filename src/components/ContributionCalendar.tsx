@@ -140,7 +140,6 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
       </div>
       <div className={styles.caption}>
         <span>{selected === null ? `${dateFormat.format(date(min))} – ${dateFormat.format(date(last))}` : description}</span>
-        <span>Includes automated commits</span>
       </div>
     </section>
   );
