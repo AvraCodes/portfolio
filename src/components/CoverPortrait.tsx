@@ -20,7 +20,20 @@ export function CoverPortrait() {
             <path key={i} transform={`rotate(${(i-8)*10} 320 470)`} d="M320 470L295 156 320 136 345 156Z" />
           ))}
         </svg>
+        <svg className="orbit" viewBox="0 0 640 540" fill="none" stroke="var(--red)" strokeWidth="2">
+          {Array.from({ length: 21 }, (_, i) => (
+            <ellipse key={i} cx="320" cy="262" rx="311" ry={92+i*4} transform={`rotate(${-39+i*2} 320 262)`} />
+          ))}
+        </svg>
+        <svg className="ribbon" viewBox="0 0 640 540" fill="var(--red)">
+          <path d="M0 80Q320 450 640 80V262Q320 536 0 262Z" />
+        </svg>
         <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
+        <svg className="ribbon" viewBox="0 0 640 540" stroke="var(--red)" fill="none">
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={i} strokeWidth={1+i*.3} d={`M0 ${262+i*8}Q320 ${536+i*12} 640 ${262+i*8}`} />
+          ))}
+        </svg>
         <svg className="waves waves--front" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
           {Array.from({ length: 16 }, (_, i) => (
             <path key={i} strokeWidth={1.1 + i / 10}

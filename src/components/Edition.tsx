@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const editions = ["Waves", "Monogram", "Folds"];
+const editions = ["Waves", "Monogram", "Folds", "Orbit", "Ribbon"];
 
 export function Edition({ children, issue, season }: { children: ReactNode; issue: string; season: string }) {
   const artwork = useRef<HTMLDivElement>(null);
@@ -87,6 +87,7 @@ export function WorkIndex({ children }: { children: ReactNode }) {
         </div>
       </div>
       {children}
+      <a className="activity-link" href="#github">GitHub activity ↓</a>
     </div>
   );
 }
