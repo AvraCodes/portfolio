@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import {
   brief,
-  coverLines,
   education,
   experience,
   hero,
@@ -13,6 +12,7 @@ import {
   site,
   tools,
 } from "@/content/site";
+import { CoverStory } from "@/components/CoverStory";
 import { ContentsList } from "@/components/ContentsList";
 import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
@@ -74,16 +74,7 @@ function Cover() {
             </a>
           </div>
         </div>
-        <ul className="coverlines" aria-label="In this issue">
-          {coverLines.map((c, n) => (
-            <li key={c.href} className="intro-fade" style={{ "--d": 2 + n } as React.CSSProperties}>
-              <Link href={c.href} transitionTypes={forward}>
-                <span className="coverlines__lead">{c.lead}</span>
-                <span className="coverlines__rest">{c.rest}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <CoverStory />
       </div>
     </section>
   );

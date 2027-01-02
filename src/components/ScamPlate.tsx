@@ -1,7 +1,7 @@
 // coco has no screenshot, so its plate is one of its own demo messages with the tells marked.
-export function ScamPlate({ className = "", uid }: { className?: string; uid: string }) {
+export function ScamPlate({ uid }: { uid: string }) {
   return (
-    <svg className={`diagram ${className}`} viewBox="0 0 960 600" role="img" aria-labelledby={`${uid}-title ${uid}-desc`}>
+    <svg className="diagram" viewBox="0 0 960 600" role="img" aria-labelledby={`${uid}-title ${uid}-desc`}>
       <title id={`${uid}-title`}>A scam text from coco’s demo inbox</title>
       <desc id={`${uid}-desc`}>
         The message reads: Your parcel is held at our hub because the address is incomplete. Pay Rs 25 redelivery fee
