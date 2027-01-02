@@ -21,7 +21,7 @@ export const site = {
 export const hero = {
   headline: ["Data scientist", "& AI engineer."],
   standfirst:
-    "At SteelEye, I work on a data pipeline serving 90+ enterprise tenants. I study data science at IIT Madras.",
+    "At SteelEye, I trace failures in a data pipeline serving 90+ enterprise tenants. I study data science at IIT Madras.",
   availability: "Open to internships and freelance work",
 };
 
@@ -32,6 +32,7 @@ export type Project = {
   title: string;
   kind: string;
   deck: string;
+  coverLine?: string;
   role: string;
   stack: string[];
   live?: string;
@@ -49,6 +50,7 @@ const P = "/work";
 export const projects: Project[] = [
   {
     slug: "alvyn",
+    coverLine: "An analyst that fixes its own code",
     title: "Alvyn",
     kind: "AI data analyst agent",
     deck: "Ask a question about a dataset and Alvyn writes the Python to answer it. If the script fails, it reads the error and tries again.",
@@ -75,6 +77,7 @@ export const projects: Project[] = [
   },
   {
     slug: "adrian",
+    coverLine: "What happens before you click ‘Accept’?",
     title: "Project Adrian",
     kind: "Privacy compliance scanner",
     deck: "Adrian opens a website in a real browser and finds where it falls short of India’s privacy law, with the evidence and the fix.",
@@ -124,6 +127,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skynet",
+    coverLine: "Who can clear a flight?",
     title: "AIRMAN Skynet",
     kind: "Flight-operations platform",
     deck: "Sortie dispatch, aircraft readiness and maintenance defects in one system, audited end to end across six roles.",

@@ -486,62 +486,66 @@ html:has(.hdr.is-docked) .mast {
 
 .cover__cta .btn { gap: 1rem; }
 
-.story {
+.cover-picks {
   padding-bottom: 2rem;
-  font-size: var(--t-small);
 }
 
-.story h2 {
-  margin-block: 1rem;
-  font: 400 clamp(2.25rem, 3.65vw, 5rem)/1 var(--serif);
-  letter-spacing: -0.035em;
+.cover-picks h2 {
+  font: italic 400 var(--t-deck)/1.2 var(--serif);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.cover-picks a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem var(--g);
+  align-items: center;
+  padding-block: clamp(0.75rem, 1.9vh, 1.5rem);
+  text-decoration: none;
+}
+
+.cover-picks a + a { border-top: 1px solid var(--hair); }
+
+.cover-picks__name {
+  font-size: var(--t-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  color: var(--red);
+}
+
+.cover-picks__line {
+  grid-column: 1;
+  font: 400 clamp(1.35rem, 1.95vw, 2.5rem)/1.08 var(--serif);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-.story em { color: var(--red); white-space: nowrap; }
-.story__message { font-size: var(--t-body); max-width: 31ch; }
-.story mark { background: none; color: inherit; }
-.story:has([aria-pressed="true"]) mark {
-  text-decoration: underline var(--red) 2px;
-  text-underline-offset: 0.2em;
+.cover-picks__arrow {
+  grid-area: 2 / 2;
+  font-size: 1.25rem;
 }
 
-.story__choices {
-  display: flex;
-  gap: 0.625rem;
-  margin: 1.25rem 0;
-}
+.cover-picks a:focus-visible { color: var(--red); }
 
-.story button {
-  font: inherit;
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid var(--ink);
-  color: inherit;
-  min-height: 44px;
-  padding: 0.5rem 1.25rem;
+@media (prefers-reduced-motion: no-preference) {
+  .cover-picks__arrow { transition: transform 0.35s var(--ease-out); }
+  .cover-picks a:is(:hover, :focus-visible) .cover-picks__arrow { transform: translate(2px, -2px); }
 }
-
-.story button:hover,
-.story button[aria-pressed="true"] {
-  color: var(--paper);
-  background: var(--ink);
-}
-
-.story__result:not(:empty) { margin-bottom: 1rem; }
-.story__result strong { color: var(--red); }
-.story a { font-weight: 500; }
 
 @media (max-width: 1023px) {
   .cover { min-height: auto; }
   .cover__body { grid-template-columns: 1fr 1fr; row-gap: 0; }
-
-  .story {
+  .cover-picks {
     grid-column: 1 / -1;
-    padding-block: 1.5rem;
+    padding-block: 1rem;
     border-top: 1px solid;
   }
-  .story__message { max-width: none; }
+  .cover-picks h2 { font-size: 1.25rem; border-bottom-color: var(--hair); }
+  .cover-picks a { grid-template-columns: 8rem 1fr auto; }
+  .cover-picks__line { grid-column: 2; }
+  .cover-picks__arrow { grid-area: 1 / 3; }
 }
 
 @media (max-width: 650px) {
@@ -556,8 +560,10 @@ html:has(.hdr.is-docked) .mast {
     margin-top: 0;
     max-width: none;
   }
-  .story { margin-top: 1.25rem; padding-top: 1rem; }
-  .story h2 { font-size: clamp(2rem, 9vw, 3rem); margin-block: 0.75rem; }
+  .cover-picks { margin-top: 1.5rem; }
+  .cover-picks a { grid-template-columns: 1fr auto; gap: 0.2rem 0.5rem; padding-block: 0.8rem; }
+  .cover-picks__line { grid-column: 1; font-size: 1.2rem; text-wrap: pretty; }
+  .cover-picks__arrow { grid-area: 1 / 2 / 3; }
 }
 
 /* First visit: the masthead rises letter by letter, the rule draws, the rest follows. CSS only, so it starts at first paint. */
