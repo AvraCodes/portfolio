@@ -30,19 +30,6 @@ function Bank() {
           <path d="M192 21v143M182 164l10-143 10 143M0 120v44" strokeWidth="3" />
         </g>
       </g>
-      <g className="corr__lights" fill="#ffdfa0">
-        <path d="M7 154h4v5H7zm11 9h4v5h-4zm40-24h4v6h-4zm11 0h4v6h-4zm-11 13h4v6h-4zm11 15h4v6h-4zm41-8h4v6h-4zm49-12h5v5h-5zm11 0h5v5h-5zm0 11h5v5h-5zm44 8h4v5h-4z" />
-        {[92, 206, 276, 348, 412, 476, 540, 604, 668].map(x => (
-          <g key={x} transform={`translate(${x} 0)`}>
-            <path stroke="#ffdfa0" d="M0 164v-10" />
-            <circle cy="154" r="15" fill="url(#lamp-glow)" />
-            <circle cy="154" r="2.5" />
-            <path stroke="#ffdfa0" opacity=".7" strokeWidth="1.5" d="M-7 198h13m-10 6h7m-4 6h8m-11 8h5" />
-          </g>
-        ))}
-        <circle cx="380" cy="22" r="19" fill="url(#lamp-glow)" />
-        <circle cx="380" cy="22" r="3" />
-      </g>
     </>
   );
 }
@@ -64,12 +51,6 @@ export function HowrahBridge() {
   const [flipped, setFlipped] = useState(false);
   return (
     <svg className="corr__river" data-flip={flipped} onClick={() => setFlipped(!flipped)} viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="lamp-glow">
-          <stop stopColor="#ffce77" stopOpacity=".82" />
-          <stop offset="1" stopColor="#ffb753" stopOpacity="0" />
-        </radialGradient>
-      </defs>
       <circle cx="810" cy="95" r="80" fill="var(--red)" />
       <circle className="corr__shadow" cx="843" cy="70" r="74" fill="var(--ink)" />
       <g data-birds="" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

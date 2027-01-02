@@ -125,9 +125,10 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
       const river = document.querySelector(".corr__river");
       if (river) {
-        gsap.timeline({ scrollTrigger: { trigger: river, start: "top bottom" } })
-          .from(river.querySelector("[data-birds]"), { x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out" }, 0)
-          .from(river.querySelector("[data-reflection]"), { scaleX: .1, transformOrigin: "center", duration: 1.4 }, .3);
+        gsap.from(river.querySelector("[data-birds]"), {
+          x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out",
+          scrollTrigger: { trigger: river, start: "top bottom" },
+        });
         gsap.from(river.querySelector("[data-ferry]"), {
           x: -145, ease: "none",
           scrollTrigger: { trigger: river, start: "top bottom", end: "bottom 90%", scrub: 0.6 },
