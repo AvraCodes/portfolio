@@ -70,6 +70,24 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         });
       });
 
+      // The print assembles once, with no pointer tracking or idle loop.
+      gsap.utils.toArray<HTMLElement>(".project-print").forEach((print) => {
+        const timeline = gsap.timeline({
+          scrollTrigger: { trigger: print, start: "top 87%", once: true },
+          defaults: { duration: 1, ease: "power3.out" },
+        });
+        timeline.from(print, { opacity: 0, y: 16, duration: 0.6 });
+        const part = (selector: string, vars: gsap.TweenVars) => {
+          const targets = print.querySelectorAll(selector);
+          if (targets.length) timeline.from(targets, vars, 0.12);
+        };
+        part("[data-lift]", { y: 75, opacity: 0 });
+        part("[data-line]", { opacity: 0, stagger: 0.016 });
+        part("[data-iris]", { scale: 0.6, transformOrigin: "50% 50%" });
+        part("[data-flight]", { y: 90, opacity: 0 });
+        part("[data-step]", { opacity: 0, stagger: 0.04, duration: 0.5 });
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-plate]").forEach((el) => {
         const img = el.querySelector("img, svg");
         gsap
