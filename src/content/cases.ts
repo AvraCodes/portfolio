@@ -14,7 +14,7 @@ export type Case = {
 
 export const cases: Partial<Record<Slug, Case>> = {
   zoya: {
-    lede: "Zoya is a chat assistant for mental health support. It gets to know how a person writes, then works standard screening questions into the conversation. It is still a prototype.",
+    lede: "Zoya is a chat assistant for mental health support. It listens first, then works standard screening questions into the conversation. It is still a prototype.",
     facts: [
       ["Type", "Chat assistant, prototype"],
       ["Built with", "FastAPI, Next.js, Qwen, ChromaDB"],
@@ -32,13 +32,13 @@ export const cases: Partial<Record<Slug, Case>> = {
       ["Type", "Kaggle competition"],
       ["Built with", "Python, scikit-learn, LightGBM"],
       ["Reads", "Words, letter patterns and votes"],
-      ["Model", "2,500 small decision trees"],
+      ["Model", "2,500 rounds of decision trees"],
       ["Result", "90% precision"],
     ],
     link: { name: "Source code", href: "https://github.com/AvraCodes/MLP-proj" },
-    goal: "The four groups are far from equal in size. Most comments are normal and few are threats. A lazy model can ignore threats and still be right most of the time. So the competition gives every group the same weight in the final score.",
+    goal: "The four groups are far from equal in size. Normal comments are common and threats are rare. A lazy model can ignore threats and still be right most of the time. So the competition gives every group the same weight in the final score.",
     challenge: "The small groups needed help twice. In training, one threat counts as much as sixty normal comments. After training, each score is divided by its group’s own threshold, so a close second can still win. I tuned those thresholds on comments the model hadn’t trained on.",
-    result: "I trained the final model on every labelled comment and used it to sort 102,000 new ones. It reached 90% precision. None of the comments are shown here, because many of them were written to hurt someone.",
+    result: "The model reached 90% precision. Its final version learned from every labelled comment and sorted 102,000 new ones. None of the comments are shown here, because many of them were written to hurt someone.",
   },
   adrian: {
     lede: "Adrian opens a website in a real browser and looks for places where it falls short of India’s privacy law. Each finding shows the evidence and how to fix it.",
@@ -84,12 +84,12 @@ export const cases: Partial<Record<Slug, Case>> = {
       ["Built with", "FastAPI, React, PostgreSQL"],
       ["Roles", "Six, each with its own rights"],
       ["Tests", "19 in the backend, including the refusals"],
-      ["Result", "No flight closes without the chief instructor"],
+      ["Result", "No flight closes without an approved training record"],
     ],
     link: { name: "Source code", href: "https://github.com/AvraCodes/Airman" },
     goal: "A training flight passes through many hands. A dispatcher releases it, an instructor writes it up and the chief instructor signs it off. If one of them skips a step, the next person trusts a status that isn’t true. I wanted the software to say no before that happens.",
     challenge: "Hiding a button in the browser isn’t a rule, because anyone can still call the API. So the server checks every request again: first the role, then the flight, then the aircraft. Fixing a defect doesn’t put the aircraft back in service either. Maintenance has to do that as its own step.",
-    result: "A flight closes only after the chief instructor approves its training record, and only if no defect reported on that flight is still open. Every change of status goes into an audit log with the person who made it. Skynet is a demo with made-up flights. No flight school uses it.",
+    result: "A flight closes only after the chief instructor or an admin approves its training record, and only if no defect reported on that flight is still open. Every change of status goes into an audit log with the person who made it. Skynet is a demo with made-up flights. No flight school uses it.",
   },
   sidestep: {
     lede: "Sidestep is a small menu bar app for the Mac. It makes the two side buttons on my mouse work, and it makes the wheel scroll like a trackpad.",

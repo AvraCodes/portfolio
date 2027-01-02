@@ -13,5 +13,6 @@ export const decide = (scores: number[], tuned: boolean) => best(tuned ? scores.
 /** Sets one score and shrinks or grows the others, so that the four still add up to 100. */
 export function move(scores: number[], index: number, value: number) {
   const rest = 100 - scores[index];
-  return scores.map((score, i) => (i === index ? value : rest ? (score * (100 - value)) / rest : (100 - value) / (scores.length - 1)));
+  const empty = rest < 1e-6; // after many moves the others are rarely at exactly zero
+  return scores.map((score, i) => (i === index ? value : empty ? (100 - value) / (scores.length - 1) : (score * (100 - value)) / rest));
 }

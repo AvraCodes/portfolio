@@ -16,9 +16,11 @@ test("fixing the shop climbs from the recorded 22 to 100 by the project's weight
   await expect(score).toHaveText("42"); // a tip is free
   await fix("A consent box is pre-ticked"); // a second press puts the fault back
   await expect(score).toHaveText("26");
+  await expect(toy.locator(".shop-says")).toContainText("The fault is back: A consent box is pre-ticked");
   await toy.getByRole("button", { name: "Fix all" }).click();
   await expect(score).toHaveText("100");
   await expect(toy.getByRole("button", { name: "Fix all" })).toBeDisabled();
+  await expect(toy.getByRole("button", { name: "Fix all" })).toBeFocused(); // a spent button keeps the keyboard's place
   await toy.getByRole("button", { name: "Start again" }).click();
   await expect(score).toHaveText("22");
 });

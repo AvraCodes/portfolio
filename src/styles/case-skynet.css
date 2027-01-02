@@ -35,7 +35,7 @@
 .skynet-log { grid-area: 1 / 2 / 3; min-height: 152px; }
 .skynet-log > p { display: flex; align-items: center; justify-content: space-between; color: var(--mute); border-bottom: 1px solid var(--line); }
 .skynet-desk .skynet-log > p button { padding-right: 0; color: var(--canvas); }
-.skynet-log button:disabled { visibility: hidden; }
+.skynet-desk .skynet-log button[aria-disabled="true"] { color: var(--mute); cursor: default; }
 .skynet-log ol { margin: 0; padding: 0; list-style: none; font: 400 12px/1.4 var(--mono); }
 .skynet-log li { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line-faint); }
 .skynet-log li span { color: var(--mute); }
@@ -43,7 +43,7 @@
 .skynet-log li[data-refused] b { color: #ff8277; }
 
 /* Skynet: who may do what */
-.skynet-rights { overflow-x: auto; }
+.skynet-rights { position: relative; overflow-x: auto; } /* positioned, so the hidden Yes and No stay inside it */
 .skynet-rights table { width: 100%; border-collapse: collapse; }
 .skynet-rights :is(th, td) { border-bottom: 1px solid var(--line); text-align: left; }
 .skynet-rights thead th { padding: 0 12px 14px 0; font-weight: 400; color: var(--mute); vertical-align: bottom; }

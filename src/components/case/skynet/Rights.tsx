@@ -1,6 +1,6 @@
 import { may, rights, roles } from "@/content/skynet-case";
 
-/** Every action in the API and the roles it lets through. */
+/** The main actions in the API and the roles it lets through. */
 export function Rights() {
   return (
     <div className="skynet-rights" tabIndex={0} role="region" aria-label="Rights by role">

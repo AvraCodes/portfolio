@@ -44,6 +44,7 @@
   .sorted > div { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (max-height: 520px) and (min-width: 600px) { .decide { padding: 16px; } .decide-says { font-size: 64px; } .decide-top { margin-bottom: 10px; } .decide-top > div > p { min-height: 2.8em; font-size: 14px; } .decide-rows label { min-height: 48px; } }
+@media print { .case .decide-top button[aria-checked="true"], .case .decide-top button[aria-checked="true"] i { color: #fff !important; } }
 
 /* The picture is light and the name is long, so the name sits below the picture instead of on it. */
 [data-case="comment-category-prediction"] .case-hero h1 { font-size: min(8.3vw, 17svh, 170px); }

@@ -19,7 +19,7 @@ export const actions: Action[] = [
   { name: "Resolve defect", by: ["Maintenance"], refuse: ({ defect }) => !defect && "The defect is already resolved.", then: { defect: false } },
   {
     name: "Return to service", by: ["Maintenance"], then: { aircraft: "Ready" },
-    refuse: ({ aircraft, defect }) => (aircraft !== "Grounded" ? "The aircraft isn’t grounded." : defect && "The aircraft still has one open defect."),
+    refuse: ({ aircraft, defect }) => (aircraft !== "Grounded" && aircraft !== "Landed" ? "The aircraft isn’t grounded." : defect && "The aircraft still has one open defect."),
   },
   { name: "Submit training", by: ["Instructor"], refuse: needs("Landed"), then: { status: "Training submitted" } },
   { name: "Approve training", by: ["Chief instructor"], refuse: ({ status }) => status !== "Training submitted" && "There is no submitted training record to approve.", then: { status: "Training approved" } },

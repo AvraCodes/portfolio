@@ -12,7 +12,7 @@ const lay = (status: string) => status.toUpperCase().split(" ").map((word) => wo
 
 function Flaps({ status }: { status: string }) {
   const motion = useMotion(), target = lay(status);
-  const [{ now, was, turn }, setShown] = useState({ now: target, was: target, turn: 0 });
+  const [{ now, was }, setShown] = useState({ now: target, was: target, turn: 0 });
   useEffect(() => {
     if (now === target) return;
     const timer = setTimeout(() => setShown((shown) => {
@@ -26,7 +26,7 @@ function Flaps({ status }: { status: string }) {
   }, [motion, now, target]);
   return (
     <div className="skynet-flaps" aria-hidden="true">
-      {[...now].map((letter, i) => <i key={`${i}${was[i]}${letter}`} data-now={letter} data-was={was[i]} data-turned={was[i] !== letter || undefined} data-turn={turn} />)}
+      {[...now].map((letter, i) => <i key={`${i}${was[i]}${letter}`} data-now={letter} data-turned={was[i] !== letter || undefined} />)}
     </div>
   );
 }
@@ -63,7 +63,7 @@ export function Board() {
         <Flaps status={flight.status} />
         {last?.refused && <b key={moves.length} className="skynet-stamp" aria-hidden="true">Refused</b>}
       </div>
-      <p className="skynet-says" aria-live="polite">{says}</p>
+      <p className="skynet-says" aria-live="polite"><span key={moves.length}>{says}</span></p>
       <div className="skynet-desk">
         <div role="group" aria-label="Your role" className="skynet-roles label">
           {roles.map((name) => <button key={name} type="button" aria-pressed={name === role} onClick={() => setRole(name)}>{name}</button>)}
@@ -72,7 +72,7 @@ export function Board() {
           {actions.map((action) => <button key={action.name} type="button" onClick={() => act(action)}>{action.name}</button>)}
         </div>
         <div className="skynet-log">
-          <p className="label">Your moves<button type="button" disabled={!last} onClick={again}>Start again</button></p>
+          <p className="label">Your moves<button type="button" aria-disabled={!last} onClick={again}>Start again</button></p>
           <ol>
             {moves.slice(0, 4).map((move, i) => (
               <li key={moves.length - i} data-refused={move.refused ? "" : undefined}><span>{move.role}</span>{move.action}<b>{move.refused ? "Refused" : "Done"}</b></li>

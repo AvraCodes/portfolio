@@ -7,7 +7,7 @@
 @keyframes shop-score { from { clip-path: inset(0 0 100%); transform: translateY(-0.12em); } to { clip-path: inset(-10%); } }
 .shop-says { min-height: 4.2em; font-size: clamp(17px, 1.45vw, 24px); line-height: 1.4; text-wrap: pretty; }
 .shop-set { display: flex; gap: 8px; margin-top: 16px; }
-.shop-set button:disabled { opacity: 0.4; pointer-events: none; }
+.shop-set button[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
 .shop-pages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: stretch; }
 .shop-pages section { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); print-color-adjust: exact; }
 .shop-pages h4 { margin: 0; padding: 12px 12px 11px; border-bottom: 1px solid rgb(11 9 17 / 0.8); }
@@ -23,6 +23,7 @@
 .shop-pages button[aria-pressed="true"] > b { border: 0; padding: 5px 9px; background: var(--ink); color: var(--paper); rotate: none; }
 [data-motion="on"] .shop-pages button[aria-pressed="true"] > b { animation: shop-fixed 0.35s var(--out); }
 @keyframes shop-fixed { from { transform: scale(1.5) rotate(-6deg); } }
+@media print { .case .shop-pages button[aria-pressed="true"] > b { color: #fff !important; } }
 
 /* Adrian: one finding, step by step */
 .trail { display: grid; grid-template-columns: 1fr 1.35fr 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
@@ -62,4 +63,9 @@
   .shop-pages { margin-left: 0; padding-left: 0; scroll-padding: 0; }
   .shop-pages section { flex-basis: 210px; }
   .shop-pages section > button { min-height: 62px; }
+}
+@media print {
+  .shop-pages { flex-wrap: wrap; }
+  .case .trail li:nth-child(2) .trail-art { background: none; }
+  .case .trail-art :is(p b, mark) { color: #fff !important; }
 }
