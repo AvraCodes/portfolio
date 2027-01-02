@@ -59,9 +59,9 @@ export const projects: Project[] = [
     slug: "zoya",
     title: "Zoya",
     kind: "CBT chat prototype",
-    preview: "Nomesh Singh and I built a chat assistant that weaves PHQ-9 and GAD-7 questions into everyday conversation.",
-    deck: "Zoya is a prototype chat assistant based on cognitive behavioural therapy (CBT). Nomesh Singh and I built it with Qwen3-4B.",
-    role: "Co-developer with Nomesh Singh",
+    preview: "Zoya weaves PHQ-9 and GAD-7 questions into everyday conversation.",
+    deck: "Zoya is a prototype chat assistant based on cognitive behavioural therapy (CBT). It uses Qwen3-4B to guide the conversation.",
+    role: "Co-developer",
     stack: ["Qwen3-4B", "FastAPI", "Next.js"],
     plates: [],
     facts: [
