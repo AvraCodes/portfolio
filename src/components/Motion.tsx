@@ -195,8 +195,8 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         });
       }
 
-      const waves = document.querySelector(".cover__body > .waves");
-      if (waves) {
+      const waves = document.querySelectorAll(".cover__body > :is(.waves, .ribbon)");
+      if (waves.length) {
         gsap.to(waves, {
           scaleY: 1.18, transformOrigin: "right bottom", ease: "none",
           scrollTrigger: { trigger: ".cover__portrait", start: "top 40%", end: "bottom top", scrub: true },
