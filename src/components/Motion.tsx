@@ -57,6 +57,8 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
     const mm = gsap.matchMedia();
 
+    // No `once` on timelines: when a page opens part-way down they would remove themselves while GSAP is
+    // looping over its triggers, which throws. Without it they still play a single time.
     if (!seen) mm.add(MOTION, () => {
       // A flick outruns a slow reveal, so phones start sooner and finish faster.
       const phone = window.matchMedia(PHONE).matches;
@@ -122,7 +124,7 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
       const river = document.querySelector(".corr__river");
       if (river) {
-        gsap.timeline({ scrollTrigger: { trigger: river, start: "top 95%", once: true } })
+        gsap.timeline({ scrollTrigger: { trigger: river, start: "top 95%" } })
           .fromTo(river.querySelectorAll("[data-truss]"), { strokeDasharray: 1, strokeDashoffset: 1 },
             { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
           .from(river.querySelector("[data-birds]"), { x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out" }, 0)
@@ -138,7 +140,7 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         // On phones the feature prints swipe sideways and play their gesture instead (below).
         if (phone && features?.contains(print)) return;
         const timeline = gsap.timeline({
-          scrollTrigger: { trigger: print, start: "top 87%", once: true },
+          scrollTrigger: { trigger: print, start: "top 87%" },
           defaults: { duration: 1, ease: "power3.out" },
         });
         timeline.from(print, { opacity: 0, y: 16, duration: 0.6 });
@@ -157,7 +159,7 @@ export function Motion({ dock = false }: { dock?: boolean }) {
       gsap.utils.toArray<HTMLElement>("[data-plate]").forEach((el) => {
         const img = el.querySelector("img, svg");
         gsap
-          .timeline({ scrollTrigger: { trigger: el, start: "top 88%", once: true } })
+          .timeline({ scrollTrigger: { trigger: el, start: "top 88%" } })
           .fromTo(
             el,
             { clipPath: "inset(100% 0% 0% 0%)" },
@@ -169,6 +171,31 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
     // Effects tied to the scroll position run on every visit.
     mm.add(MOTION, () => {
+      const about = document.getElementById("letter");
+      const story = about?.querySelector(".about__copy");
+      if (about && story) {
+        // One sequence across paragraphs so the next thought waits for the last word.
+        const { words } = SplitText.create(story.querySelectorAll("p"), {
+          type: "words", tag: "span", aria: "none",
+        });
+        gsap.from(words, {
+          opacity: 0.22,
+          ease: "none",
+          duration: 5,
+          stagger: 1,
+          scrollTrigger: {
+            trigger: story,
+            start: "top 85%",
+            // Finish by the About anchor, or on phones as the final line reaches a comfortable reading height.
+            end: () => {
+              const bottom = story.getBoundingClientRect().bottom - about.getBoundingClientRect().top;
+              return `bottom ${Math.min(bottom, window.innerHeight * 0.68)}px`;
+            },
+            scrub: true,
+          },
+        });
+      }
+
       const cover = document.querySelector(".cover__portrait");
       if (cover) {
         // Give the two wave layers different depths as the cover leaves the page.

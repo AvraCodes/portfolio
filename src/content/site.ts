@@ -251,20 +251,20 @@ export const experience = [
   {
     org: "SteelEye",
     role: "Data engineer intern",
-    when: "October 2026 to present",
-    note: "I trace failures and write Python fixes for a financial surveillance pipeline serving over 90 enterprise tenants.",
+    when: "Oct 2026 – present",
+    note: "Fixing pipeline failures for 90+ enterprise tenants.",
   },
   {
     org: "ConglomerateIT",
     role: "Data science & AI intern",
-    when: "On-site, 3 months",
-    note: "I automated parts of the hiring process in Python and identified delays in the workflow.",
+    when: "3 months",
+    note: "Automated hiring tasks in Python.",
   },
   {
     org: "BrewWeb",
     role: "Founder, full-stack developer",
     when: "Ongoing",
-    note: "I design and build websites for small businesses.",
+    note: "Websites for small businesses.",
   },
 ];
 
