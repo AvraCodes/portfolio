@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import {
@@ -46,12 +47,16 @@ function Cover() {
       <Masthead />
       <p className="cover__dateline intro-fade" style={{ "--d": 0 } as React.CSSProperties}>
         <span>Issue {site.issue}</span>
+        <em>The Data Issue</em>
         <span>{site.season}</span>
       </p>
       <div className="cover__body">
+        <div className="cover__portrait" aria-hidden="true">
+          <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
+        </div>
         <div className="cover__intro">
           <p className="cover__role intro-fade" style={{ "--d": 1 } as React.CSSProperties}>
-            {hero.headline}
+            {hero.headline[0]} <em>{hero.headline[1]}</em>
           </p>
           <p className="cover__stand intro-fade" style={{ "--d": 2 } as React.CSSProperties}>
             {hero.standfirst}
@@ -61,11 +66,11 @@ function Cover() {
             {hero.availability}
           </p>
           <div className="cover__cta intro-fade" style={{ "--d": 4 } as React.CSSProperties}>
-            <a className="btn" href={site.resume} target="_blank" rel="noopener">
-              Read the résumé
+            <a className="btn" href="#contents">
+              Selected work <span aria-hidden="true">↓</span>
             </a>
-            <a className="textlink" href={`mailto:${site.email}`}>
-              Email me
+            <a className="textlink" href={site.resume} target="_blank" rel="noopener">
+              Résumé ↗
             </a>
           </div>
         </div>
@@ -190,9 +195,11 @@ export default function Home() {
         <Cover />
 
         <section className="sec" id="contents" data-head="Contents">
-          <SectionHead title="Contents" dek="Six features from this issue, then shorter pieces and credits." />
+          <SectionHead title="Contents" dek="Six projects in AI, data and software engineering." />
           <ContentsList items={projects} />
         </section>
+
+        <Features />
 
         <section className="sec letter" id="letter" data-head="Editor’s letter">
           <SectionHead title="Editor’s letter" dek="About me" />
@@ -223,8 +230,6 @@ export default function Home() {
             </aside>
           </div>
         </section>
-
-        <Features />
 
         <section className="sec" id="brief" data-head="In brief">
           <SectionHead title="In brief" dek="Shorter pieces of work" />

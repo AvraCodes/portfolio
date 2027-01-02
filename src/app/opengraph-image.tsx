@@ -16,7 +16,7 @@ async function bodoni(text: string) {
 }
 
 export default async function OpenGraphImage() {
-  const lines = [`Issue ${site.issue}`, "The Data Issue", "AVRA PAUL", hero.headline, site.season];
+  const lines = [`Issue ${site.issue}`, "The Data Issue", "AVRA PAUL", hero.headline.join(" "), site.season];
   const font = await bodoni(lines.join("")).catch(() => null);
   return new ImageResponse(
     (

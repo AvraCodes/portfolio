@@ -19,9 +19,9 @@ export const site = {
 };
 
 export const hero = {
-  headline: "Data scientist & AI engineer.",
+  headline: ["Data scientist", "& AI engineer."],
   standfirst:
-    "Data engineer intern at SteelEye, studying data science at IIT Madras. I build AI agents, data pipelines and the full-stack products around them.",
+    "I study data science at IIT Madras. As a data engineering intern at SteelEye, I work on a pipeline serving 90+ enterprise tenants.",
   availability: "Open to internships and freelance work",
 };
 
@@ -269,7 +269,7 @@ export const tools = [
 ];
 
 export const letter = [
-  "I came to software through data: the moment a messy spreadsheet becomes a clear answer is still my favourite part of the job. I study data science at IIT Madras alongside a B.Tech in information technology, and I spend the rest of my time shipping.",
-  "That means AI agents that do the analysis themselves, data pipelines that hold up when a step fails, and the full-stack products that put those answers in front of people. I care about the parts most people skip: the server-side rule, the failed job that gets retried, the page that loads fast on a cheap phone.",
-  "I'm looking for internships where I can work on real data problems with engineers who care about the details, and I take on a few freelance builds each year through BrewWeb.",
+  "My favourite part of working with data is still the moment a messy spreadsheet gives up a clear answer.",
+  "I built Alvyn to get to that moment faster. When its Python fails, the agent reads the error and tries again. I’m just as interested in how a system recovers as in what it can do on the first try.",
+  "I study data science at IIT Madras alongside a B.Tech in information technology. I’m open to engineering internships and take on freelance projects through BrewWeb.",
 ];
