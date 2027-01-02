@@ -125,10 +125,6 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
       const river = document.querySelector(".corr__river");
       if (river) {
-        gsap.fromTo(river, { "--ripples": 0 }, {
-          "--ripples": 1, ease: "none",
-          scrollTrigger: { trigger: river, start: "top bottom", end: "bottom 96%", scrub: true },
-        });
         gsap.from(river.querySelector("[data-birds]"), {
           x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out",
           scrollTrigger: { trigger: river, start: "top bottom" },
