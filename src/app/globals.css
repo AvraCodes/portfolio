@@ -447,7 +447,7 @@ html:has(.hdr.is-docked) .mast {
   padding-top: 0.5rem;
 }
 
-.cover__body > :is(.waves, .ribbon) {
+.cover__body > .ribbon {
   position: absolute;
   grid-area: 1 / 1 / 2 / -1;
   left: calc(-1 * var(--m));
@@ -471,11 +471,11 @@ html:has(.hdr.is-docked) .mast {
 }
 .ink-flow path { stroke-dashoffset: calc(var(--remaining) * var(--unread)); }
 @media (max-width: 900px) {
-  .ink-flow { stroke-width: .9; }
-  .ink-flow path:nth-child(even) { display: none; }
+  .ink-flow { stroke-width: 1; }
 }
 
 .cover__portrait {
+  z-index: 4;
   touch-action: pan-y pinch-zoom;
   grid-column: 2;
   grid-row: 1;
@@ -493,8 +493,25 @@ html:has(.hdr.is-docked) .mast {
   max-height: 48vw;
 }
 
+/* Match the original 640 × 540 print to the photo, with the curves bleeding past it. */
+.cover__body > :is(.waves, .monogram) {
+  position: absolute;
+  grid-area: 1 / 2 / 2 / 3;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  max-height: 48vw;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+.cover__body > .waves { overflow: visible; }
+.waves__side { display: none; }
+.monogram { font-family: var(--serif); }
+
 [data-edition="0"] .waves,
-[data-edition="1"] .ribbon {
+[data-edition="1"] .monogram,
+[data-edition="2"] .ribbon {
   visibility: visible;
   opacity: 1;
 }
@@ -513,7 +530,7 @@ html:has(.hdr.is-docked) .mast {
 @media (prefers-reduced-motion: no-preference) {
   .hdr__nav a { transition: background-size .4s var(--ease-out); }
   /* Keep the departing ink on the page while the next plate develops. */
-  .cover__body > :is(.waves, .ribbon) {
+  .cover__body > svg {
     transition: opacity .48s ease, visibility .48s;
   }
   [data-edition="0"] .waves path {
@@ -589,11 +606,14 @@ html:has(.hdr.is-docked) .mast {
 @media (max-width: 650px) {
   .cover__body { grid-template-columns: 1fr; gap: 0; }
   .cover__portrait { grid-area: 1 / 1; min-height: clamp(13rem, 67vw, 23rem); }
-  .cover__body > :is(.waves, .ribbon) {
+  .cover__body > .ribbon {
     width: calc(180% + 3.6 * var(--m));
     left: auto;
     right: calc(-1 * var(--m));
   }
+  .cover__body > :is(.waves, .monogram) { grid-area: 1 / 1 / 2 / 2; max-height: none; }
+  .waves__base { display: none; }
+  .waves__side { display: inline; }
   .cover-art { max-height: none; }
   .cover-art img { max-width: 84%; }
   .cover__intro { border-top: 1px solid var(--hair); padding-top: 1.5rem; }
@@ -603,8 +623,9 @@ html:has(.hdr.is-docked) .mast {
 }
 
 @media (max-width: 900px) {
-  .cover__body > :is(.waves, .ribbon) path:nth-child(even) { display: none; }
-  .cover__body > :is(.waves, .ribbon) path:nth-child(odd) { stroke-width: 3; }
+  .monogram text { stroke: var(--red); stroke-width: 2; }
+  :is(.waves > g, .ribbon > path):nth-child(even) { display: none; }
+  :is(.waves > g, .ribbon > path):nth-child(odd) { stroke-width: 3; }
 }
 
 @media (min-aspect-ratio: 2/1) and (min-width: 1024px) {
