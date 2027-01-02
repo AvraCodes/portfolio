@@ -1,4 +1,5 @@
 import { GitHubActivity } from "@/components/GitHubActivity";
+import { InkFlow } from "@/components/InkFlow";
 import { CoverPortrait } from "@/components/CoverPortrait";
 import { Edition, WorkIndex } from "@/components/Edition";
 import Link from "next/link";
@@ -221,6 +222,7 @@ export default function Home() {
         </section>
       </main>
       <Correspondence />
+      <InkFlow />
       <Motion dock />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
     </PageTransition>
