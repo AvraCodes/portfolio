@@ -17,7 +17,7 @@ import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
 import { Plate } from "@/components/Plate";
-import { QueueDiagram } from "@/components/QueueDiagram";
+import { ScamPlate } from "@/components/ScamPlate";
 
 const forward = ["nav-forward"];
 
@@ -102,7 +102,7 @@ function Features() {
         Features
       </h2>
       {projects.map((p, i) => {
-        const dark = p.slug === "job-queue";
+        const dark = !p.cover;
         return (
           <article
             key={p.slug}
@@ -157,7 +157,7 @@ function Features() {
                   ) : (
                     <figure className="plate plate--diagram">
                       <div className="plate__frame plate__frame--diagram" data-plate="">
-                        <QueueDiagram uid={`qd-${p.slug}`} />
+                        <ScamPlate uid="scam-spread" />
                       </div>
                     </figure>
                   )}
@@ -190,7 +190,7 @@ export default function Home() {
         <Cover />
 
         <section className="sec" id="contents" data-head="Contents">
-          <SectionHead title="Contents" dek="Five features from this issue, then shorter pieces and credits." />
+          <SectionHead title="Contents" dek="Six features from this issue, then shorter pieces and credits." />
           <ContentsList items={projects} />
         </section>
 

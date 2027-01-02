@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/#letter", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
       { source: "/blogs/:path*", destination: "/", permanent: true },
+      // Features that left the issue.
+      { source: "/work/geodisha", destination: "/work/brewweb", permanent: true },
+      { source: "/work/job-queue", destination: "/#contents", permanent: true },
       { source: "/assets/resume/:file*", destination: "/avra-paul-resume.pdf", permanent: true },
     ];
   },

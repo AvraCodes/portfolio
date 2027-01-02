@@ -7,7 +7,7 @@ import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
 import { Plate } from "@/components/Plate";
-import { QueueDiagram } from "@/components/QueueDiagram";
+import { ScamPlate } from "@/components/ScamPlate";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +35,7 @@ export default async function CaseStudy({ params }: Props) {
   if (i < 0) notFound();
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
-  const dark = p.slug === "job-queue";
+  const dark = !p.cover;
 
   return (
     <PageTransition>
@@ -92,7 +92,7 @@ export default async function CaseStudy({ params }: Props) {
             ) : (
               <figure className="plate plate--diagram">
                 <div className="plate__frame plate__frame--diagram">
-                  <QueueDiagram uid="qd-case" />
+                  <ScamPlate uid="scam-case" />
                 </div>
               </figure>
             )}

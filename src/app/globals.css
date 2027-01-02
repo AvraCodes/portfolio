@@ -973,37 +973,42 @@ html.js [data-develop]:not(.is-dev) img {
   color: inherit;
 }
 
-.diagram__type text {
+.diagram text {
   fill: currentColor;
-  font-family: var(--sans);
-  font-size: 15px;
-}
-
-.diagram__type .diagram__big {
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 54px;
+  letter-spacing: -0.015em;
 }
 
-.diagram__job {
-  fill: currentColor;
+.diagram .diagram__note {
+  font-family: var(--sans);
+  font-size: 20px;
+  letter-spacing: 0;
 }
 
-.diagram .diagram__dead {
+@media (max-width: 767px) {
+  .diagram .diagram__note {
+    font-size: 34px;
+  }
+}
+
+.diagram__mark {
+  fill: none;
   stroke: var(--red);
+  stroke-width: 3;
 }
 
-.diagram text.diagram__dead {
+.diagram .diagram__tell {
   fill: var(--red);
-  stroke: none;
 }
 
-[data-dark] .diagram .diagram__dead,
-.case__cover--dark .diagram .diagram__dead {
+[data-dark] .diagram__mark,
+.case__cover--dark .diagram__mark {
   stroke: var(--red-on-ink);
 }
 
-[data-dark] .diagram text.diagram__dead,
-.case__cover--dark .diagram text.diagram__dead {
+[data-dark] .diagram .diagram__tell,
+.case__cover--dark .diagram .diagram__tell {
   fill: var(--red-on-ink);
 }
 
@@ -1013,27 +1018,6 @@ html.js [data-develop]:not(.is-dev) img {
   padding: 5%;
   background: var(--paper);
   color: var(--ink);
-}
-
-/* Jobs drift along their lanes, so the queue looks alive. */
-@media (prefers-reduced-motion: no-preference) {
-  .spread .diagram__job,
-  .case__cover .diagram__job {
-    animation: job 2.4s var(--ease-io) infinite;
-  }
-}
-
-@keyframes job {
-  0%,
-  35% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  80%,
-  100% {
-    transform: translateX(34px);
-    opacity: 0.35;
-  }
 }
 
 /* ==========================================================================

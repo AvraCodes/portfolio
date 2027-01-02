@@ -1,6 +1,6 @@
 # Avra Paul, The Data Issue
 
-The portfolio of Avra Paul, data scientist and AI engineer, laid out as an issue of a fashion magazine: a cover, a contents page, an editor's letter, five feature spreads, shorter pieces, a masthead and a closing page for correspondence.
+The portfolio of Avra Paul, data scientist and AI engineer, laid out as an issue of a fashion magazine: a cover, a contents page, an editor's letter, six feature spreads, shorter pieces, a masthead and a closing page for correspondence.
 
 Live at [portfolioavra.vercel.app](https://portfolioavra.vercel.app).
 

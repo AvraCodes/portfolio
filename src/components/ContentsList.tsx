@@ -5,7 +5,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import type { Project } from "@/content/site";
-import { QueueDiagram } from "./QueueDiagram";
+import { ScamPlate } from "./ScamPlate";
 
 gsap.registerPlugin(useGSAP);
 
@@ -82,7 +82,7 @@ export function ContentsList({ items }: { items: Project[] }) {
               {p.cover ? (
                 <Image src={p.cover.src} alt="" width={p.cover.w} height={p.cover.h} sizes="360px" />
               ) : (
-                <QueueDiagram className="diagram--thumb" uid="qd-thumb" />
+                <ScamPlate className="diagram--thumb" uid="scam-thumb" />
               )}
             </div>
           ))}
