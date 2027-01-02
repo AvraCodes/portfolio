@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 
 // Each toy is its own script, so a case page loads only what it shows.
 // This must be a client file: the same import() in a server component does not split anything.
+export const Ask = dynamic(() => import("./alvyn/Ask").then((m) => m.Ask));
+export const Tries = dynamic(() => import("./alvyn/Tries").then((m) => m.Tries));
 export const Inbox = dynamic(() => import("./coco/Inbox").then((m) => m.Inbox));
 export const Split = dynamic(() => import("./brewweb/Split").then((m) => m.Split));
 export const Resize = dynamic(() => import("./brewweb/Resize").then((m) => m.Resize));

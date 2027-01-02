@@ -23,6 +23,7 @@ import "@/styles/case-sidestep.css";
 import "@/styles/case-adrian.css";
 import "@/styles/case-zoya.css";
 import "@/styles/case-kaggle.css";
+import "@/styles/case-alvyn.css";
 import "@/styles/about.css";
 import "@/styles/contact.css";
 

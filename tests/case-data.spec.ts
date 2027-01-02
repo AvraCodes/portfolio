@@ -32,3 +32,40 @@ test("the thresholds can turn a close second into the winner", async ({ page }) 
   for (const name of ["Threat", "Hate", "Normal", "Offensive"]) await toy.getByRole("slider", { name }).press("Home"); // in this order rounding leaves a tiny rest
   await expect(toy.getByRole("slider", { name: "Normal" })).toHaveValue("33");
 });
+
+test("Alvyn's question, script, chart and answer change together", async ({ page }) => {
+  await page.goto("/work/alvyn");
+  const ask = page.locator(".ask"), answer = ask.locator(".ask-answer");
+  await expect(answer).toHaveText('{"above_50": 19}');
+  await expect(ask.locator("[data-above]")).toHaveCount(19);
+  await expect(async () => {
+    await ask.getByRole("slider").press("End");
+    await expect(answer).toHaveText('{"above_95": 10}', { timeout: 1000 });
+  }).toPass();
+  await expect(ask.locator("[data-above]")).toHaveCount(10);
+  await expect(ask.locator("pre").last()).toContainText('df["risk"] > 95');
+});
+
+// The expected steps were recorded from Alvyn's own code.
+test("Alvyn retries after a crash or a sentence, but not after a timeout", async ({ page }) => {
+  await page.goto("/work/alvyn");
+  const toy = page.locator(".tries"), says = toy.locator(".tries-says");
+  const press = (name: string) => toy.getByRole("button", { name }).press("Enter"); // a click would wait for a button that is off
+  await expect(async () => {
+    await press("Start over");
+    await press("Crashes");
+    await expect(says).toHaveText("Try 2 of 3", { timeout: 1000 });
+  }).toPass();
+  await press("Prints a sentence");
+  await expect(toy.locator("li").nth(1)).toContainText("Script executed but returned invalid JSON. Output: 19 messages score above 50");
+  await press("Prints JSON");
+  await expect(says).toHaveText("Answered on try 3");
+  await press("Crashes"); // the run is over
+  await expect(says).toHaveText("Answered on try 3");
+  await press("Start over");
+  for (let i = 0; i < 3; i++) await press("Crashes");
+  await expect(says).toHaveText("Gave up after 3 tries");
+  await press("Start over");
+  await press("Never stops");
+  await expect(says).toHaveText("Stopped after five minutes");
+});

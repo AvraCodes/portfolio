@@ -10,7 +10,7 @@
 .work-header { padding: 15.33svh var(--margin) 0; height: max(64svh, calc(15.33svh + min(16.13vw,330px) + 205px)); }
 .work-header .eyebrow { margin-bottom: clamp(22px,3vh,40px); }
 .work-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: 1.2vw; align-items: end; }
-.work-header h2, .work-case h1, .work-info h3 {
+.work-header h2, .work-info h3 {
   font: 900 clamp(54px,9.6vw,196px)/.84 var(--sans);
   grid-column: span 9;
   text-transform: uppercase;
@@ -74,9 +74,6 @@
 .work-scene, .work-scene img, .work-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .work-selection { position: absolute; inset: 0; opacity: 0; border: 1px solid var(--canvas); pointer-events: none; }
 .work-selection span { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); }
-.work-case { display: grid; justify-items: start; align-content: center; gap: 32px; padding: 90px var(--margin); min-height: 100svh; }
-.work-case h1 { grid-column: auto; }
-.work-case p { max-width: 42ch; }
 
 @keyframes work-rise { from { transform: translateY(115%) rotate(7deg); } to { transform: none; } }
 @keyframes work-row { from { opacity: 0; transform: translateY(18px); } }
@@ -114,7 +111,7 @@
   .work-header { height: auto; padding-block: 12.56svh 6svh; }
   .work-header .eyebrow { margin-bottom: 16px; }
   .work-header .work-grid { display: block; }
-  .work-header h2, .work-case h1 { font-size: 15.4vw; }
+  .work-header h2 { font-size: 15.4vw; }
   .work-intro { margin-top: 18px; }
   .work-selection { display: none; }
   .work-index { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-top: 26px; }
