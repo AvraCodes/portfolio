@@ -96,12 +96,9 @@ const prints: Record<string, React.ComponentType> = {
   alvyn: Analysis, adrian: Privacy, coco: Message, skynet: Flight, sidestep: Pointer, brewweb: Studio,
 };
 
-export function ProjectPrint({ slug }: { slug: string }) {
+export function ProjectPrint({ slug, miniature = false }: { slug: string; miniature?: boolean }) {
   const Print = prints[slug];
   if (!Print) return null;
-  return (
-    <div className="project-print">
-      <svg viewBox="0 0 640 480" aria-hidden="true"><Print /></svg>
-    </div>
-  );
+  const art = <svg viewBox="0 0 640 480" aria-hidden="true"><Print /></svg>;
+  return miniature ? <span className="contents__art">{art}</span> : <div className="project-print">{art}</div>;
 }
