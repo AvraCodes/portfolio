@@ -45,7 +45,7 @@ export function Reveals() {
         if (!isIntersecting) continue;
         seen.unobserve(target);
         show(target as HTMLElement);
-        start(target as HTMLElement);
+        if (!document.documentElement.hasAttribute("data-skimming")) start(target as HTMLElement); // no waiting for words while flying past
       }
     }, { rootMargin: "0px 0px -6% 0px" });
     for (const el of items) {

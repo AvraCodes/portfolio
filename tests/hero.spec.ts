@@ -79,7 +79,7 @@ test("the nav fits on one line at every width", async ({ page }) => {
       const nav = document.querySelector(".nav")!, { left, right } = nav.getBoundingClientRect();
       return [...nav.querySelectorAll("a, button")].flatMap((el) => {
         const box = el.getBoundingClientRect();
-        return box.width && !el.closest("dialog") && (box.height > 36 || box.left < left - 1 || box.right > right + 1) ? [`${el.textContent} ${Math.round(box.width)} x ${Math.round(box.height)}`] : [];
+        return box.width && !el.closest("dialog") && (box.height > (el.matches(".nav-resume") ? 36 : 30) || box.left < left - 1 || box.right > right + 1) ? [`${el.textContent} ${Math.round(box.width)} x ${Math.round(box.height)}`] : [];
       });
     });
     expect(wrong, `${width}px`).toEqual([]);

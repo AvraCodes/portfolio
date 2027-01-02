@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, useMotion } from "@/lib/motion";
+import { gsap, skims, useGSAP, useMotion } from "@/lib/motion";
 import type { Slug } from "@/content/projects";
-import { scenes } from "./scenes";
 import type { Scene } from "./scenes/player";
 
 const clamp = gsap.utils.clamp(0, 1);
@@ -63,48 +62,52 @@ export function WorkMotion() {
         if (inView && playing) scene?.play(); else scene?.pause();
       });
       if (motion) visibility.observe(frame);
-      function update(top: number, height: number, vh: number) {
+      function update(top: number, height: number, vh: number, fast: boolean) {
         const r = clamp(1 - top / vh);
         const c = clamp((vh - height - top) / vh);
         card.style.setProperty("--r", String(r));
         card.style.setProperty("--c", String(c));
         if (r > .1) card.toggleAttribute("data-open", true);
-        if (r < .02) card.removeAttribute("data-open");
+        // Words that arrive at speed are there at once, and stay settled until the card leaves.
+        if (r > .1 && fast && top > -height) card.setAttribute("data-settled", "");
+        if (r < .02) { card.removeAttribute("data-open"); card.removeAttribute("data-settled"); }
         playing = !document.hidden && top < vh && top + height > 0;
         if (scene) {
           if (inView && playing) scene.play(); else scene.pause();
         } else if (!loading && top < 3.5 * vh && top + height > -vh) {
           loading = true;
-          scenes[slug]().then(({ mount }) => {
+          import("./scenes/studies").then(({ mount }) => {
             if (signal.aborted) return;
-            scene = mount(host);
+            scene = mount(host, slug);
             if (inView && playing) scene.play();
           }).catch(() => { loading = false; }); // The HTML poster remains available offline.
         }
       }
       return { target, card, frame, update,
         measure() { chip.textContent = frame.offsetWidth + " × " + frame.offsetHeight; },
-        destroy() { visibility.disconnect(); leave(); scene?.destroy(); card.removeAttribute("data-open"); card.removeAttribute("style"); },
+        destroy() { visibility.disconnect(); leave(); scene?.destroy(); card.removeAttribute("data-open"); card.removeAttribute("data-settled"); card.removeAttribute("style"); },
       };
     });
     const resize = new ResizeObserver(() => { cards.forEach(c => c.measure()); draw(); });
     let last = -1;
-    function draw() {
+    function draw(fast = false) {
       last = scrollY;
       const vh = innerHeight;
       const y = header.getBoundingClientRect().top;
       const positions = cards.map(({ target, card }) => [target.getBoundingClientRect().top, card.offsetHeight]);
       if (y < .94*vh) header.toggleAttribute("data-open", true);
-      if (y >= vh) header.removeAttribute("data-open");
-      cards.forEach((item, i) => item.update(positions[i][0], positions[i][1], vh));
+      if (y < .94*vh && fast) header.setAttribute("data-settled", "");
+      if (y >= vh) { header.removeAttribute("data-open"); header.removeAttribute("data-settled"); }
+      cards.forEach((item, i) => item.update(positions[i][0], positions[i][1], vh, fast));
     }
-    const tick = () => { if (last !== scrollY) draw(); };
+    const refresh = () => draw();
+    const tick = (_: number, ms: number) => { if (last !== scrollY) draw(skims(scrollY - last, ms)); };
     if (motion) {
       root.classList.add("work-active");
-      draw();
+      draw(root.getBoundingClientRect().top < 0); // the page opened further down
       resize.observe(root);
-      document.addEventListener("visibilitychange", draw, { signal });
-      window.addEventListener("resize", draw, { signal });
+      document.addEventListener("visibilitychange", refresh, { signal });
+      window.addEventListener("resize", refresh, { signal });
       gsap.ticker.add(tick);
     }
     return () => {
@@ -114,6 +117,7 @@ export function WorkMotion() {
       cards.forEach(c => c.destroy());
       root.classList.remove("work-active");
       header.removeAttribute("data-open");
+      header.removeAttribute("data-settled");
     };
   }, { dependencies: [motion], revertOnUpdate: true });
   return <span hidden ref={marker} />;
