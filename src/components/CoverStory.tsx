@@ -14,7 +14,6 @@ export function CoverStory() {
 
   return (
     <aside className="story intro-fade" aria-labelledby="story-title">
-      <p className="story__label">Cover story · coco</p>
       <h2 id="story-title">Would you pay <em>₹25?</em></h2>
       <p className="story__message">
         “Your parcel is on hold. <mark>Pay ₹25</mark> for redelivery <mark>within 12 hours.</mark>”
