@@ -1,7 +1,6 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { reflection } from "./HowrahBridge";
 
 export function InkFlow() {
   const ref = useRef<SVGSVGElement>(null);
@@ -26,7 +25,7 @@ export function InkFlow() {
       // The river uses xMidYMid slice, which crops the two banks on phones.
       const scale = Math.max(w / 1400, bank.height / 260);
       const water = bank.top - top + bank.height / 2 + 64 * scale;
-      const corner = water - 20 * scale;
+      const corner = bank.top - top - 24;
       const run = corner - y;
       const bends = 2 * Math.max(1, Math.round(run / 830));
       const pitch = run / bends;
@@ -35,10 +34,11 @@ export function InkFlow() {
       // Keep the advancing tip in view, with a separate scroll range for the horizontal turn.
       finish = Math.max(1, travel - Math.min(45, viewport * .05));
       initial = Math.max(0, viewport * .56 - y) / run;
-      turnAt = Math.max(1, Math.min(finish - 1, corner - viewport * .86));
+      turnAt = Math.max(1, Math.min(finish - Math.min(180, viewport * .24), corner - viewport * .9));
 
       gradient.setAttribute("y1", String(y));
-      gradient.setAttribute("y2", String(water));
+      gradient.setAttribute("y2", String(water - 34 * scale));
+      gradient.querySelector("stop[data-bank]")!.setAttribute("offset", String(run / (water - 34 * scale - y)));
       paths.forEach((path, i) => {
         const t = i / (paths.length - 1);
         // Start behind the jacket, below the lettering and both rear prints.
@@ -55,25 +55,24 @@ export function InkFlow() {
         for (let j = 1; j <= bends; j++) {
           const f = j / bends;
           const sway = j === bends ? 0 : (j % 2 ? -.09 : .09);
-          const next = x + margin * (sway + (t-.5)*.32*f);
+          const next = j === bends
+            ? w - margin * (.58 - .5*t)
+            : x + margin * (sway + (t-.5)*.32*f);
           d += ` c0 ${pitch*.4} ${next-prev} ${pitch*.6} ${next-prev} ${pitch}`;
           prev = next;
         }
         path.setAttribute("d", d);
         const body = path.getTotalLength();
-        const [rx, , ry] = reflection[i];
-        const endX = w / 2 + (rx - 700) * scale;
-        const endY = water + (ry - 194) * scale;
-        // Continue each strand through its ripple to the left tip in the water.
-        const radius = endY - corner;
-        d += ` Q${prev} ${endY} ${prev-radius} ${endY} H${endX}`;
+        // Let the ink fan out and recede behind the skyline before it hits the deck.
+        const depth = water - corner;
+        const landing = w * (.76 + .2*t);
+        d += ` C${prev} ${corner+depth*(.48+.22*t)} ${landing+depth*.27} ${water-depth*.36} ${landing} ${water}`;
         path.setAttribute("d", d);
         const length = path.getTotalLength();
         path.style.strokeDasharray = String(length);
         path.style.setProperty("--run", String(body - lead));
         path.style.setProperty("--turn", String(length - body));
       });
-      svg.dataset.ready = "";
       draw();
     }
 
@@ -81,7 +80,9 @@ export function InkFlow() {
       const scroll = motion.matches ? Math.max(0, window.scrollY) : finish;
       const clamp = (n: number) => Math.max(0, Math.min(1, n));
       svg.style.setProperty("--unread", String((1 - initial) * clamp(1 - scroll / turnAt)));
-      svg.style.setProperty("--unturned", String(clamp((finish - scroll) / (finish - turnAt))));
+      const turn = clamp((scroll - turnAt) / (finish - turnAt));
+      svg.style.setProperty("--unturned", String(clamp(1 - turn / .72)));
+      river.style.setProperty("--ripples", String(clamp((turn - .48) / .52)));
     }
 
     const resize = new ResizeObserver(fit);
@@ -90,7 +91,7 @@ export function InkFlow() {
     motion.addEventListener("change", draw);
     window.addEventListener("scroll", draw, { passive: true });
     return () => {
-      delete svg.dataset.ready;
+      river.style.removeProperty("--ripples");
       resize.disconnect();
       window.removeEventListener("resize", fit);
       motion.removeEventListener("change", draw);
@@ -104,11 +105,12 @@ export function InkFlow() {
         <linearGradient id="page-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0">
           <stop stopColor="var(--red)" />
           <stop offset=".06" stopColor="var(--red)" stopOpacity=".48" />
-          <stop offset=".94" stopColor="var(--red)" stopOpacity=".48" />
-          <stop offset="1" stopColor="var(--red)" />
+          <stop offset=".9" stopColor="var(--red)" stopOpacity=".48" />
+          <stop data-bank="" offset=".97" stopColor="var(--red)" stopOpacity=".74" />
+          <stop offset="1" stopColor="var(--red)" stopOpacity="0" />
         </linearGradient>
       </defs>
-      {reflection.map(([, , y]) => <path key={y} />)}
+      {Array.from({ length: 7 }, (_, i) => <path key={i} />)}
     </svg>
   );
 }

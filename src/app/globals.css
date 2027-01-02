@@ -470,7 +470,9 @@ html:has(.hdr.is-docked) .mast {
   stroke-width: 1.25;
 }
 .ink-flow path { stroke-dashoffset: calc(var(--run) * var(--unread) + var(--turn) * var(--unturned)); }
-.page:has(.ink-flow[data-ready]) [data-reflection] { display: none; }
+@media (max-width: 767px) {
+  .ink-flow path:nth-of-type(even) { display: none; }
+}
 @media (max-width: 900px) {
   .ink-flow { stroke-width: 1px; }
 }
@@ -1363,6 +1365,7 @@ html.js [data-develop]:not(.is-dev) img {
 
 .corr__kicker h2 { font: inherit; }
 .corr__clock { font-size: var(--t-small); }
+.page:has(.ink-flow) .corr__clock { margin-right: .8rem; }
 .corr__clock time {
   margin-left: .5rem;
   font-variant-numeric: tabular-nums;
@@ -1378,7 +1381,12 @@ html.js [data-develop]:not(.is-dev) img {
 }
 
 /* The clock sets the sky. Tapping the river previews the other sky. */
-.corr__river { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.corr__river [data-reflection] {
+  opacity: var(--ripples, 1);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--ripples, 1));
+}
+.corr__river { position: relative; z-index: 4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .corr:has([data-night="true"]) [data-flip="false"],
 .corr:not(:has([data-night="true"])) [data-flip="true"] {
   --moon-offset: none;
