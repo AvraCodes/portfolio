@@ -404,14 +404,27 @@ html:has(.hdr.is-docked) .mast {
   min-height: min(35vw, 55svh);
 }
 
+.cover__portrait::before {
+  content: "";
+  position: absolute;
+  width: min(92%, 50svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--red);
+}
+
 .cover__portrait img {
   position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: 115%;
-  object-fit: contain;
-  object-position: bottom;
-  mask-image: linear-gradient(to right, black 75%, transparent);
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: auto;
+  height: auto;
+  max-height: 115%;
+  mask-image: linear-gradient(to right, black 88%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -473,58 +486,85 @@ html:has(.hdr.is-docked) .mast {
 
 .cover__cta .btn { gap: 1rem; }
 
-.coverlines {
-  display: grid;
-  text-align: right;
-  gap: clamp(1rem, 3vh, 2.25rem);
+.story {
   padding-bottom: 2rem;
-}
-
-.coverlines a {
-  display: block;
-  text-decoration: none;
-}
-
-.coverlines__lead {
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 1rem + 1.25vw, 2.375rem);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-  transition: color 0.3s var(--ease-out);
-}
-
-.coverlines__rest {
-  display: block;
-  margin-top: 0.3rem;
-  color: var(--graphite);
   font-size: var(--t-small);
 }
 
-.coverlines a:hover .coverlines__lead {
+.story__label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
   color: var(--red);
+  text-transform: uppercase;
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.12em;
 }
 
-.coverlines a:hover {
-  color: inherit;
+.story__label::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid;
 }
+
+.story h2 {
+  margin-block: 1rem;
+  font: 400 clamp(2.25rem, 3.65vw, 5rem)/1 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.story em { color: var(--red); white-space: nowrap; }
+.story__message { font-size: var(--t-body); max-width: 31ch; }
+.story mark { background: none; color: inherit; }
+.story:has([aria-pressed="true"]) mark {
+  text-decoration: underline var(--red) 2px;
+  text-underline-offset: 0.2em;
+}
+
+.story__choices {
+  display: flex;
+  gap: 0.625rem;
+  margin: 1.25rem 0;
+}
+
+.story button {
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: inherit;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+}
+
+.story button:hover,
+.story button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.story__result:not(:empty) { margin-bottom: 1rem; }
+.story__result strong { color: var(--red); }
+.story a { font-weight: 500; }
 
 @media (max-width: 1023px) {
   .cover { min-height: auto; }
   .cover__body { grid-template-columns: 1fr 1fr; row-gap: 0; }
-  .cover__portrait { border-bottom: 1px solid; }
-  .coverlines {
+
+  .story {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr 1fr;
     padding-block: 1.5rem;
-    text-align: left;
+    border-top: 1px solid;
   }
+  .story__message { max-width: none; }
 }
 
 @media (max-width: 650px) {
   .cover__body { grid-template-columns: 55fr 45fr; }
   .cover__intro { display: contents; }
-  .cover__portrait { min-height: 52vw; border: 0; }
+  .cover__portrait { min-height: 45vw; }
   .cover__role { font-size: 7.2vw; }
   .cover__stand, .cover__avail, .cover__cta { grid-column: 1 / -1; }
   .cover__stand {
@@ -533,13 +573,8 @@ html:has(.hdr.is-docked) .mast {
     margin-top: 0;
     max-width: none;
   }
-  .coverlines {
-    margin-top: 1.5rem;
-    border-top: 1px solid;
-    gap: 1.25rem 1rem;
-  }
-  .coverlines__lead { font-size: 1.25rem; }
-  .coverlines__rest { line-height: 1.25; }
+  .story { margin-top: 1.25rem; padding-top: 1rem; }
+  .story h2 { font-size: clamp(2rem, 9vw, 3rem); margin-block: 0.75rem; }
 }
 
 /* First visit: the masthead rises letter by letter, the rule draws, the rest follows. CSS only, so it starts at first paint. */
@@ -641,12 +676,12 @@ html:has(.hdr.is-docked) .mast {
 
 .contents__list a {
   display: grid;
-  grid-template-columns: 4.5rem 1fr auto;
+  grid-template-columns: 4.5rem 1fr auto 2rem;
   align-items: baseline;
   gap: var(--g);
   padding: clamp(0.9rem, 2.2vh, 1.5rem) 0;
   text-decoration: none;
-  transition: opacity 0.45s var(--ease-out), transform 0.7s var(--ease-out), color 0.3s var(--ease-out);
+  transition: color 0.25s var(--ease-out);
 }
 
 .contents__no {
@@ -669,46 +704,18 @@ html:has(.hdr.is-docked) .mast {
   text-align: right;
 }
 
-@media (hover: hover) {
-  .contents__list:hover a {
-    opacity: 0.3;
-  }
-  .contents__list a:hover,
-  .contents__list a:focus-visible {
-    opacity: 1;
-    color: var(--ink);
-    transform: translateX(1.25rem);
-  }
+.contents__arrow {
+  text-align: right;
+  font-size: var(--t-deck);
 }
 
-.contents__frame {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 40;
-  width: clamp(240px, 25vw, 400px);
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  visibility: hidden;
-  pointer-events: none;
-  background: var(--plate);
-}
-
-.contents__shot {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.contents__shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
+.contents__list a:focus-visible,
+.contents__list a:hover { color: var(--red); }
 
 @media (max-width: 767px) {
+  .contents__arrow { grid-area: 1 / 3; }
   .contents__list a {
-    grid-template-columns: 2rem 1fr;
+    grid-template-columns: 2rem 1fr auto;
     row-gap: 0.25rem;
   }
   .contents__kind {
@@ -1065,14 +1072,6 @@ html.js [data-develop]:not(.is-dev) img {
 [data-dark] .diagram .diagram__tell,
 .case__cover--dark .diagram .diagram__tell {
   fill: var(--red-on-ink);
-}
-
-.diagram--thumb {
-  width: 100%;
-  height: 100%;
-  padding: 5%;
-  background: var(--paper);
-  color: var(--ink);
 }
 
 /* ==========================================================================

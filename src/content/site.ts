@@ -21,17 +21,9 @@ export const site = {
 export const hero = {
   headline: ["Data scientist", "& AI engineer."],
   standfirst:
-    "I study data science at IIT Madras. As a data engineering intern at SteelEye, I work on a pipeline serving 90+ enterprise tenants.",
+    "At SteelEye, I work on a data pipeline serving 90+ enterprise tenants. I study data science at IIT Madras.",
   availability: "Open to internships and freelance work",
 };
-
-// Cover lines: what a magazine would sell this issue on. Each links to a feature.
-export const coverLines = [
-  { lead: "The analyst", rest: "that writes its own Python", href: "/work/alvyn" },
-  { lead: "Thirteen checks", rest: "for India’s privacy law", href: "/work/adrian" },
-  { lead: "A doberman", rest: "that reads your scam texts", href: "/work/coco" },
-  { lead: "Inside the studio", rest: "I founded", href: "/work/brewweb" },
-];
 
 export type Plate = { src: string; w: number; h: number; alt: string };
 
