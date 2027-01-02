@@ -12,7 +12,21 @@ export type Case = {
   numbers?: { rows: { label: string; value: string; key?: true }[]; source: string };
 };
 
-export const cases: Partial<Record<Slug, Case>> = {
+export const cases: Record<Slug, Case> = {
+  alvyn: {
+    lede: "Alvyn is a data analyst that writes its own code. You send a question and your files. It writes a Python script, runs it and sends back the answer.",
+    facts: [
+      ["Type", "AI data analyst"],
+      ["Built with", "FastAPI, Gemini, pandas, Next.js"],
+      ["Reads", "CSV, Excel and JSON files"],
+      ["Limits", "Three tries, five minutes each"],
+      ["Result", "Numbers and charts, as JSON"],
+    ],
+    link: { name: "Source code", href: "https://github.com/AvraCodes/Alvyn-V2" },
+    goal: "Ask a language model to count something and it may guess. I wanted the model to write the sum instead of doing it. A script works through every row, in steps that can be checked.",
+    challenge: "Generated code breaks. An import is missing, or the script prints a sentence where the program expects data. Alvyn catches that, tells Gemini what went wrong and asks for a corrected script. It gets three tries. A script that runs for more than five minutes is stopped, and that ends the run.",
+    result: "Alvyn returns plain JSON, so another program can use the answer. It still has a weak spot. Only the first 500 characters of an error go back to Gemini, and in a long Python error the useful line comes last. I have no accuracy figure for Alvyn, so this page doesn’t give one.",
+  },
   zoya: {
     lede: "Zoya is a chat assistant for mental health support. It listens first, then works standard screening questions into the conversation. It is still a prototype.",
     facts: [

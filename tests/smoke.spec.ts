@@ -42,8 +42,7 @@ test("old links land where they should, and files still resolve", async ({ page,
 test("the security policy lets nothing in from other sites", async ({ request }) => {
   for (const path of ["/", "/work/coco"]) {
     const policy = (await request.get(path)).headers()["content-security-policy"];
-    for (const rule of ["default-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-ancestors 'self'"]) expect(policy, path).toContain(rule);
-    expect(policy.match(/https?:\/\/\S+/g), path).toEqual(["https://vercel.com"]);
+    expect(policy, path).toBe("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://vercel.com");
   }
 });
 

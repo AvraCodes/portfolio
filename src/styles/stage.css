@@ -45,4 +45,4 @@
 .lost > p:not(.eyebrow) { max-width: 26em; color: rgb(237 236 241 / 0.74); }
 .lost > div { display: flex; flex-wrap: wrap; gap: 14px; }
 /* The film clock only means something on the page it measures. */
-:is(.work-case, .lost) ~ .hud .hud-foot { display: none; }
+.lost ~ .hud .hud-foot { display: none; }

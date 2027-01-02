@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Case, Figure } from "@/components/case/Case";
 import { Trail } from "@/components/case/adrian/Trail";
 import { Steps } from "@/components/case/coco/Steps";
 import { Sorted } from "@/components/case/kaggle/Sorted";
 import { Rights } from "@/components/case/skynet/Rights";
-import { Board, Bounce, Decide, Inbox, Mouse, Pace, Resize, Shop, Split } from "@/components/case/toys";
+import { Ask, Board, Bounce, Decide, Inbox, Mouse, Pace, Resize, Shop, Split, Tries } from "@/components/case/toys";
 import { Flow } from "@/components/case/zoya/Flow";
 import { cases } from "@/content/cases";
 import { number, projects, type Slug } from "@/content/projects";
@@ -16,7 +15,11 @@ import { site } from "@/content/site";
 const fig = (slug: Slug, n: number) => `${number(projects.findIndex((project) => project.slug === slug) + 1)}.${n}`;
 
 // What sits between the three texts of each case.
-const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
+const figures: Record<Slug, [ReactNode, ReactNode]> = {
+  alvyn: [
+    <Figure key="1" id={fig("alvyn", 1)} title="Ask for a number, get a script" note="An example script, not Gemini’s output"><Ask /></Figure>,
+    <Figure key="2" id={fig("alvyn", 2)} title="Three tries" note="You play the model. The rules are Alvyn’s"><Tries /></Figure>,
+  ],
   zoya: [
     <Figure key="1" id={fig("zoya", 1)} title="Listen first, ask later" note="Change how much you write"><Pace /></Figure>,
     <Figure key="2" id={fig("zoya", 2)} title="Behind one reply" note="What is built and what isn’t"><Flow /></Figure>,
@@ -63,18 +66,7 @@ export async function generateMetadata(props: Props, parent: ResolvingMetadata):
 }
 
 export default async function CasePage(props: Props) {
-  const project = await find(props), { slug, name, type, blurb } = project;
-  const study = cases[slug], [first, second] = figures[slug] ?? [];
-  if (study) return <Case project={project} study={study} first={first} second={second} />;
-  return (
-    <>
-      <div className="stage" aria-hidden="true" />
-      <main id="main" className="work-case">
-        <p className="label">{type}</p>
-        <h1>{name}</h1>
-        <p>{blurb}</p>
-        <Link className="button ghost" href={`/#work-${slug}`}>← Back to work</Link>
-      </main>
-    </>
-  );
+  const project = await find(props);
+  const study = cases[project.slug], [first, second] = figures[project.slug];
+  return <Case project={project} study={study} first={first} second={second} />;
 }
