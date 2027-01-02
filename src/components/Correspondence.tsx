@@ -13,7 +13,7 @@ export function Correspondence() {
         <div className="corr__in">
           <p className="corr__kicker">Correspondence</p>
           <p className="corr__lede">
-            Hiring for an internship, or need something built? Write to me.
+            I’m open to AI and data engineering internships, and freelance work through BrewWeb.
           </p>
           <a className="corr__email" href={`mailto:${site.email}`}>
             {user}
@@ -33,7 +33,7 @@ export function Correspondence() {
           </div>
           <div className="colophon">
             <p>© {new Date().getFullYear()} {site.name}</p>
-            <p>Set in Bodoni Moda and Jost</p>
+            <p><Link href="/#masthead">Experience &amp; education</Link></p>
             <p>
               In India, it is <Clock />
             </p>

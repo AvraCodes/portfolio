@@ -6,6 +6,7 @@ import { projects, site } from "@/content/site";
 import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
+import { ProjectDemo } from "@/components/ProjectDemo";
 import { Plate } from "@/components/Plate";
 import { ScamPlate } from "@/components/ScamPlate";
 
@@ -116,6 +117,8 @@ export default async function CaseStudy({ params }: Props) {
             ))}
           </ul>
         </section>
+
+        <ProjectDemo slug={slug} />
 
         {p.plates.map((pl, n) => (
           <div className="case__plate" key={pl.src}>

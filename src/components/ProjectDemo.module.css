@@ -1,0 +1,63 @@
+.demo {
+  min-width: 0;
+  display: grid;
+  gap: 1.25rem;
+  background: #181817;
+  color: var(--paper);
+  padding: clamp(1.25rem, 3vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.demo small {
+  text-transform: uppercase;
+  color: var(--red-on-ink);
+  letter-spacing: 0.12em;
+  font-size: var(--t-micro);
+}
+
+.demo blockquote {
+  font: italic var(--t-deck)/1.25 var(--serif);
+  margin: 0 0 1rem;
+}
+
+.actions, .row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.actions { flex-wrap: wrap; }
+
+.demo button {
+  cursor: pointer;
+  justify-self: start;
+  padding: 0.65rem 0.9rem;
+  font: 500 var(--t-small)/1.5 var(--sans);
+  color: inherit;
+  border: 1px solid var(--paper-dim);
+  background: transparent;
+}
+
+.demo button:disabled { opacity: 0.5; cursor: default; }
+.demo button:enabled:hover, .demo button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.demo :focus-visible { outline-color: var(--red-on-ink); }
+.row span { height: 0.65rem; background: var(--red-on-ink); }
+.demo input[type="range"] { display: block; width: 100%; accent-color: var(--red-on-ink); }
+
+.menu {
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  padding: 1rem 0.5rem;
+  text-align: center;
+  font-size: var(--t-small);
+}
+
+.menu em { grid-column: 1 / -1; font: italic 1.5rem/1 var(--serif); }
