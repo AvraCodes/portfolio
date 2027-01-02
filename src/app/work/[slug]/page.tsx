@@ -56,8 +56,8 @@ const find = async ({ params }: Props) => {
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata(props: Props, parent: ResolvingMetadata): Promise<Metadata> {
-  const { slug, name, type, blurb } = await find(props);
-  const title = `${name}, ${type} by ${site.name}`, url = `/work/${slug}`;
+  const { slug, name, blurb } = await find(props);
+  const title = `${name} | ${site.name}`, url = `/work/${slug}`;
   const { images } = (await parent).openGraph ?? {}; // the home page's picture, until a case has its own
   return { title, description: blurb, alternates: { canonical: url }, openGraph: { title, description: blurb, url, images, siteName: site.name, type: "website" } };
 }

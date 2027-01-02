@@ -5,7 +5,7 @@ export type Scene = {
 export class Pen {
   /** The part of the scene the frame shows. It reaches past the artwork when the frame is wider or taller. */
   view = { x: 0, y: 0, w: 0, h: 0 };
-  constructor(readonly ctx: CanvasRenderingContext2D, readonly sans: string, readonly mono: string) {}
+  constructor(readonly ctx: CanvasRenderingContext2D, readonly mono: string) {}
   box(x: number, y: number, w: number, h: number, color: string) {
     this.ctx.fillStyle = color;
     this.ctx.fillRect(x,y,w,h);
@@ -14,13 +14,10 @@ export class Pen {
     const c = this.ctx;
     c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle = color; c.fill();
   }
-  text(x: number, y: number, value: string, size: number, color: string, weight = 500,
-       align: CanvasTextAlign = "left", mono = false, tracking = mono ? 0 : -.035) {
+  text(x: number, y: number, value: string, size: number, color: string) {
     const c = this.ctx;
     c.fillStyle = color;
-    c.font = weight + " " + size + "px " + (mono ? this.mono : this.sans);
-    c.textAlign = align;
-    c.letterSpacing = size * tracking + "px";
+    c.font = "500 " + size + "px " + this.mono;
     c.fillText(value,x,y);
   }
 }
@@ -31,8 +28,7 @@ type Paint = (pen: Pen, t: number, mobile: boolean) => void;
 export function player(host: HTMLElement, duration: number, paint: Paint): Scene {
   const canvas = document.createElement("canvas");
   const c = canvas.getContext("2d", { alpha: false })!;
-  const css = getComputedStyle(host);
-  const pen = new Pen(c, css.getPropertyValue("--font-satoshi"), css.getPropertyValue("--font-mono"));
+  const pen = new Pen(c, getComputedStyle(host).getPropertyValue("--font-mono"));
   let seconds = 0, playing = false, ready = false, dead = false, last = 0, raf = 0;
   const draw = () => {
     if (!ready || dead) return;

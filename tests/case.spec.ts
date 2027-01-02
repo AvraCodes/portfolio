@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { cases } from "../src/content/cases";
 import { projects } from "../src/content/projects";
 
 test("a card opens its case, and Esc returns to that card", async ({ page }) => {
@@ -43,11 +44,19 @@ test("a case reads in full without scripts, and fits every width", async ({ brow
     await page.goto("/work/coco");
     for (const text of ["The goal", "The challenge", "The result", "46/46"]) await expect(page.getByText(text, { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /close/i })).toHaveAttribute("href", "/#work-coco");
-    await page.locator("main").evaluate(() => scrollTo(500, 0)).catch(() => {});
     const wide = await page.locator("html").evaluate((el) => [...el.querySelectorAll(".case h1, .case h2, .case dd, .case dt, .inbox-says")].filter((x) => x.getBoundingClientRect().right > el.clientWidth + 1).map((x) => x.textContent));
     expect(wide, `${width}px`).toEqual([]);
     await context.close();
   }
+});
+
+test("every case can be read without scripts", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false }), page = await context.newPage();
+  for (const [slug, { goal, challenge, result }] of Object.entries(cases)) {
+    await page.goto(`/work/${slug}`);
+    for (const text of [goal, challenge, result]) await expect(page.getByText(text), slug).toBeVisible();
+  }
+  await context.close();
 });
 
 test("no case page slides sideways", async ({ page }) => {

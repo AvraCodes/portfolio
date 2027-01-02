@@ -28,10 +28,9 @@ function Numbers({ rows, source }: NonNullable<Study["numbers"]>) {
     <section className="case-numbers" aria-label="Results">
       <dl>
         {rows.map(({ label, value, key }, i) => (
-          <div key={label} className={key && "handles"}>
-            {key && <><i /><i /><i /><i /></>}
+          <div key={label} data-key={key}>
             <dt className="label">{label}<span aria-hidden="true">{number(i + 1)}</span></dt>
-            <dd>{value}</dd>
+            <dd className={key && "handles"}>{value}{key && <><i /><i /><i /><i /></>}</dd>
           </div>
         ))}
       </dl>

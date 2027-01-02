@@ -78,7 +78,7 @@ export const cases: Partial<Record<Slug, Case>> = {
     },
   },
   skynet: {
-    lede: "Skynet takes a training flight from the schedule to the final sign-off. Six roles share one board, and the server refuses any move that breaks the rules.",
+    lede: "Skynet takes a training flight from the schedule to the final sign-off. Six roles share one board, and the server refuses moves that break its rules.",
     facts: [
       ["Type", "Flight operations demo"],
       ["Built with", "FastAPI, React, PostgreSQL"],

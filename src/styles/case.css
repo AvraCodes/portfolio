@@ -50,9 +50,9 @@
 .case-numbers dl > div { position: relative; padding: 24px 20px 20px; border-right: 1px solid var(--line); }
 .case-numbers dl > div:last-child { border-right: 0; }
 .case-numbers dt { display: flex; justify-content: space-between; gap: 10px; }
-.case-numbers dt span { opacity: 0.45; }
+.case-numbers dt span { opacity: 0.75; }
 .case-numbers dd { margin: 14px 0 0; font: 900 min(5.1vw, 92px)/1 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.case-numbers .handles { margin: -1px; border: 1px solid var(--lavender); background: rgb(180 161 251 / 0.06); color: var(--lavender); }
+.case-numbers [data-key] { margin: -1px; border: 1px solid var(--lavender); background: rgb(180 161 251 / 0.06); color: var(--lavender); }
 .case-numbers > p { max-width: 92ch; margin-top: 20px; font: 400 12px/1.6 var(--mono); color: var(--mute); }
 
 .case-next { position: relative; display: grid; align-content: center; gap: 14px; min-height: 44.5svh; margin-top: calc(var(--gap) * 1.3); padding: 60px var(--margin); border-top: 1px solid var(--line); }
@@ -78,7 +78,7 @@
   .case-numbers dl { grid-template-columns: 1fr 1fr; }
   .case-numbers dl > div { padding: 16px 12px; border-bottom: 1px solid var(--line); }
   .case-numbers dl > div:nth-child(2) { border-right: 0; }
-  .case-numbers .handles:nth-child(2) { border-right: 1px solid var(--lavender); }
+  .case-numbers [data-key]:nth-child(2) { border-right: 1px solid var(--lavender); }
   .case-numbers dt span { display: none; }
   .case-numbers dd { font-size: 10.5vw; }
   .case-next b { font-size: 12.5vw; }
