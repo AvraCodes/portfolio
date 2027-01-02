@@ -1,3 +1,4 @@
+import { PlateViewer } from "./PlateViewer";
 import Image from "next/image";
 import type { Plate as PlateT } from "@/content/site";
 
@@ -28,6 +29,7 @@ export function Plate({ plate, sizes, caption, ratio = "16 / 10", reveal = true,
           />
         </div>
       </div>
+      <PlateViewer plate={plate} />
       {caption ? <figcaption className="plate__cap">{caption}</figcaption> : null}
     </figure>
   );

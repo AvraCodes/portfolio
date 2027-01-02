@@ -67,7 +67,7 @@ function Message() {
 
 function Flight() {
   return <>
-    <g stroke={ink} fill="none" strokeWidth="1.4">
+    <g data-dial="" stroke={ink} fill="none" strokeWidth="1.4">
       {[60, 110, 160, 210].map(r => <circle key={r} cx="320" cy="240" r={r} />)}
       {Array.from({ length: 60 }, (_, i) => (
         <path key={i} transform={`rotate(${i*6} 320 240)`} d={i%5 ? "M320 31v7" : "M320 31v17"} />
@@ -92,7 +92,7 @@ function Queue() {
         <path d="M320 222L580 118V135L320 239Z" fill={i === 5 ? red : ink} />
       </g>
     ))}
-    <path d="M177 116L320 59 463 116 320 173Z" stroke={paper} strokeWidth="3" fill="none" />
+    <path data-step="" d="M177 116L320 59 463 116 320 173Z" stroke={paper} strokeWidth="3" fill="none" />
   </>;
 }
 
@@ -117,6 +117,6 @@ const prints: Record<string, React.ComponentType> = {
 export function ProjectPrint({ slug, miniature = false }: { slug: string; miniature?: boolean }) {
   const Print = prints[slug];
   if (!Print) return null;
-  const art = <svg viewBox="0 0 640 480" aria-hidden="true"><Print /></svg>;
+  const art = <svg data-print={slug} viewBox="0 0 640 480" aria-hidden="true"><Print /></svg>;
   return miniature ? <span className="contents__art">{art}</span> : <div className="project-print">{art}</div>;
 }

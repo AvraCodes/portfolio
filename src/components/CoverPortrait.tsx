@@ -17,7 +17,7 @@ export function CoverPortrait() {
         </svg>
         <svg className="folds" viewBox="0 0 640 540" fill="var(--red)">
           {Array.from({ length: 17 }, (_, i) => (
-            <path key={i} transform={`rotate(${(i-8)*10} 320 470)`} d="M320 470L295 156 320 136 345 156Z" />
+            <path key={i} style={{ transform: `rotate(${(i-8)*10}deg)`, transformOrigin: "320px 470px" }} d="M320 470L295 156 320 136 345 156Z" />
           ))}
         </svg>
         <svg className="orbit" viewBox="0 0 640 540" fill="none" stroke="var(--red)" strokeWidth="2">
@@ -27,6 +27,12 @@ export function CoverPortrait() {
         </svg>
         <svg className="ribbon" viewBox="0 0 640 540" fill="var(--red)">
           <path d="M0 80Q320 450 640 80V262Q320 536 0 262Z" />
+        </svg>
+        <svg className="arcade" preserveAspectRatio="none" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
+          {Array.from({ length: 23 }, (_, i) => (
+            <path key={i} strokeWidth={1.5+i*.22} pathLength="1"
+              d={`M${6+i*9} 540V${318+i*4}a${314-i*9} ${303-i*8} 0 0 1 ${628-i*18} 0V540`} />
+          ))}
         </svg>
         <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
         <svg className="ribbon" viewBox="0 0 640 540" stroke="var(--red)" fill="none">
