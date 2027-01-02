@@ -9,7 +9,6 @@ const editions = ["Waves", "Monogram", "Folds", "Orbit", "Ribbon", "Arcade"];
 
 export function Edition({ children, issue, season }: { children: ReactNode; issue: string; season: string }) {
   const artwork = useRef<HTMLDivElement>(null);
-  const progress = useRef<HTMLSpanElement>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const rotationLabel = paused ? "Resume cover rotation" : "Pause cover rotation";
@@ -29,17 +28,10 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
     let visible = false;
     let timer: number | undefined;
 
-    let sweep: Animation | undefined;
     function sync() {
-      sweep?.cancel();
       window.clearInterval(timer);
       if (visible && !document.hidden && !motion.matches) {
-        const duration = 3000;
-        sweep = progress.current?.animate(
-          [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-          { duration, iterations: Infinity },
-        );
-        timer = window.setInterval(advance, duration);
+        timer = window.setInterval(advance, 3000);
       }
     }
 
@@ -51,7 +43,6 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
     return () => {
-      sweep?.cancel();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
@@ -62,7 +53,6 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
   return (
     <div {...swipe} ref={artwork} className="edition" data-edition={index}>
       <div className="cover__dateline intro-fade">
-        <span className="edition__progress" aria-hidden="true" ref={progress} />
         <span className="edition__issue">Issue {issue}</span>
         <em>The Data Issue</em>
         <div className="edition__controls">
