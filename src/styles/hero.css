@@ -101,7 +101,7 @@
 .hero-line {
   left: var(--margin);
   bottom: calc(100lvh - 100svh + var(--frame) + 80px);
-  font: 500 clamp(18px, 1.55vw, 30px) / 1.16 var(--sans);
+  font: 700 clamp(18px, 1.55vw, 30px) / 1.16 var(--sans);
   letter-spacing: -0.018em;
 }
 .hero-dot { position: absolute; background: var(--lavender); scale: 0; }

@@ -179,7 +179,7 @@ html:not([data-motion]) .hud-foot { display: none; }
 .cursor-cross span { position: absolute; left: 14px; top: 10px; white-space: nowrap; letter-spacing: 0.02em; opacity: 0.7; transition: opacity 0.2s; }
 [data-aim] .cursor-cross span { opacity: 0; }
 .cursor-cross[data-tipped] { mix-blend-mode: normal; }
-.cursor-cross[data-tipped] span { padding: 5px 9px; background: var(--canvas); color: var(--ink); text-transform: none; opacity: 1; }
+.cursor-cross[data-tipped] span { padding: 5px 9px; background: var(--canvas); color: var(--ink); text-transform: uppercase; opacity: 1; }
 .cursor-cross[data-tipped] span::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 8px; background: var(--lavender); vertical-align: 2px; }
 .cursor-cross[data-flip] span { left: auto; right: 14px; }
 .cursor-box { border: 1px solid rgb(237 236 241 / 0.9); outline: 1px solid rgb(11 9 17 / 0.35); }

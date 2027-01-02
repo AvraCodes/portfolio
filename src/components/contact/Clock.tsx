@@ -9,6 +9,6 @@ const subscribe = (tick: () => void) => {
 };
 
 export function Clock() {
-  const time = useSyncExternalStore(subscribe, () => format.format(new Date()), () => "--:--");
+  const time = useSyncExternalStore(subscribe, () => format.format(new Date()), () => "");
   return <p>KOL {time}</p>;
 }

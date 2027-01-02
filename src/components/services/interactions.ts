@@ -21,10 +21,10 @@ export function direct(root: HTMLElement) {
   }
 
   for (const row of rows) {
-    const picture = new Image();
+    const pictures = [new Image(), new Image()];
     row.addEventListener("pointerenter", e => {
       if (e.pointerType !== "mouse") return;
-      if (!picture.src) picture.src = row.pathname + "/desktop.webp"; // only a mouse ever shows it
+      if (!pictures[0].src) [row.pathname, row.dataset.also].forEach((path, i) => { pictures[i].src = path + "/desktop.webp"; }); // only a mouse ever shows them
       const box = row.getBoundingClientRect();
       row.dataset.edge = e.clientY < box.top + box.height / 2 ? "top" : "bottom";
       row.dataset.active = "";
@@ -34,13 +34,13 @@ export function direct(root: HTMLElement) {
     }, options);
     row.addEventListener("pointerleave", () => { delete row.dataset.active; }, options);
     row.addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse" || !picture.naturalWidth) return;
+      if (e.pointerType !== "mouse" || !pictures[count % 2].naturalWidth) return;
       distance += Math.hypot(e.clientX-lastX,e.clientY-lastY);
       lastX = e.clientX;
       lastY = e.clientY;
       if (distance < 120) return;
       distance %= 120;
-      const img = pool[count++ % pool.length];
+      const picture = pictures[count % 2], img = pool[count++ % pool.length];
       gsap.killTweensOf(img);
       img.src = picture.src;
       trail.append(img);
