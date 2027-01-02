@@ -125,6 +125,10 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
       const river = document.querySelector(".corr__river");
       if (river) {
+        gsap.fromTo(river, { "--ripples": 0 }, {
+          "--ripples": 1, ease: "none",
+          scrollTrigger: { trigger: river, start: "top bottom", end: "bottom 96%", scrub: true },
+        });
         gsap.from(river.querySelector("[data-birds]"), {
           x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out",
           scrollTrigger: { trigger: river, start: "top bottom" },
@@ -196,12 +200,12 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         });
       }
 
-      const waves = document.querySelectorAll(".cover__body > :is(.waves, .ribbon)");
-      if (waves.length) {
-        gsap.to(waves, {
-          scaleY: 1.18, transformOrigin: "right bottom", ease: "none",
-          scrollTrigger: { trigger: ".cover__portrait", start: "top 40%", end: "bottom top", scrub: true },
-        });
+      const cover = document.querySelector(".cover__body");
+      if (cover) {
+        gsap.timeline({ scrollTrigger: { trigger: cover, start: "top top", end: "bottom top", scrub: true } })
+          .to(cover.querySelector(".waves--back"), { yPercent: -5, ease: "none" }, 0)
+          .to(cover.querySelector(".waves--return"), { yPercent: -2, ease: "none" }, 0)
+          .to(cover.querySelector(".ribbon"), { scaleY: 1.12, transformOrigin: "right bottom", ease: "none" }, 0);
       }
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {

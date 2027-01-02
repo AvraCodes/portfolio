@@ -463,18 +463,18 @@ html:has(.hdr.is-docked) .mast {
 .ink-flow {
   position: absolute;
   inset: 0;
-  z-index: 3;
   width: 100%;
   height: 100%;
+  z-index: 3;
   pointer-events: none;
-  stroke-width: 1.25;
+  overflow: hidden;
+  stroke-width: .95;
 }
-.ink-flow path { stroke-dashoffset: calc(var(--run) * var(--unread) + var(--turn) * var(--unturned)); }
+
+#brief, #letter { margin-top: clamp(4.5rem, 8vw, 8rem); }
 @media (max-width: 767px) {
+  .ink-flow { stroke-width: .8; }
   .ink-flow path:nth-of-type(even) { display: none; }
-}
-@media (max-width: 900px) {
-  .ink-flow { stroke-width: 1px; }
 }
 
 .cover__portrait {
@@ -489,6 +489,7 @@ html:has(.hdr.is-docked) .mast {
 }
 
 .cover-art {
+  container-type: size;
   position: absolute;
   inset: auto 0 0;
   width: 100%;
@@ -519,14 +520,20 @@ html:has(.hdr.is-docked) .mast {
   opacity: 1;
 }
 
-.cover-art img {
+/* Fade the shoulder into paper inside the silhouette, never into the print. */
+.cover-cutout {
   position: absolute;
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-  width: auto;
+  width: min(100%, 93.6cqh);
+  background: var(--paper);
+  mask: url("/avra.webp") center / 100% 100% no-repeat;
+}
+.cover-cutout img {
+  display: block;
+  width: 100%;
   height: auto;
-  max-height: 117%;
   mask-image: linear-gradient(to right, black 87%, transparent);
 }
 
@@ -540,9 +547,15 @@ html:has(.hdr.is-docked) .mast {
     stroke-dasharray: 1;
     animation: draw-wave 1.1s var(--ease-out) both;
   }
+  [data-edition="0"] .waves--return path { animation-name: draw-return; animation-delay: .14s; }
+  [data-edition="1"] .monogram text { animation: typeset .9s var(--ease-out) both; }
+  .monogram text:last-child { --shift: 85px; }
+  [data-edition="2"] .ribbon path { stroke-dasharray: 1; animation: draw-return 1.1s var(--ease-out) both; }
   .cover__dateline button:first-child svg { transition: transform 0.4s var(--ease-out); }
   .cover__dateline button:first-child:hover svg { transform: rotate(-12deg); }
 }
+@keyframes draw-return { from { stroke-dashoffset: -1; } }
+@keyframes typeset { from { translate: var(--shift, -85px); opacity: 0; } }
 @keyframes draw-wave { from { stroke-dashoffset: 1; } }
 
 @keyframes ink-in {
@@ -551,17 +564,18 @@ html:has(.hdr.is-docked) .mast {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.intro .cover__portrait img {
+  html.intro .cover-cutout img { animation: portrait-in 2.71s var(--ease-out) both; }
+  html.intro .cover-cutout {
     animation: focus-in 2.71s var(--ease-out) both;
     transform-origin: center bottom;
   }
   html.intro [data-edition="0"] .waves path { animation-duration: 1.93s; }
-  html.intro .ink-flow { animation: fade-ink 1.4s ease .6s both; }
+  html.intro [data-edition="0"] .waves--return path { animation-delay: .25s; }
 }
 
-@keyframes fade-ink { from { opacity: 0; } }
+@keyframes portrait-in { from { opacity: 0; } }
 @keyframes focus-in {
-  from { opacity: 0; transform: scale(1.09); }
+  from { transform: scale(1.09); }
 }
 
 .cover__intro {
@@ -606,6 +620,10 @@ html:has(.hdr.is-docked) .mast {
   .cover__body { padding-inline: 0; }
 }
 
+@media (min-width: 651px) and (max-width: 1023px) {
+  .cover__intro { padding-bottom: 4rem; padding-right: .75rem; }
+}
+
 @media (max-width: 650px) {
   .cover__body { grid-template-columns: 1fr; gap: 0; }
   .cover__portrait { grid-area: 1 / 1; min-height: clamp(13rem, 67vw, 23rem); }
@@ -618,7 +636,7 @@ html:has(.hdr.is-docked) .mast {
   .waves__base { display: none; }
   .waves__side { display: inline; }
   .cover-art { max-height: none; }
-  .cover-art img { max-width: 84%; }
+  .cover-cutout { max-width: 84%; }
   .cover__intro { border-top: 1px solid var(--hair); padding-top: 1.5rem; }
   .cover__role { font-size: clamp(2.375rem, 11.5vw, 4rem); }
   .cover__stand { max-width: 42ch; }
@@ -627,8 +645,8 @@ html:has(.hdr.is-docked) .mast {
 
 @media (max-width: 900px) {
   .monogram text { stroke: var(--red); stroke-width: 2; }
-  :is(.waves > g, .ribbon > path):nth-child(even) { display: none; }
-  :is(.waves > g, .ribbon > path):nth-child(odd) { stroke-width: 3; }
+  :is(.waves > g, .waves--return > path, .ribbon > path):nth-child(even) { display: none; }
+  :is(.waves > g, .waves--return > path, .ribbon > path):nth-child(odd) { stroke-width: 3; }
 }
 
 @media (min-aspect-ratio: 2/1) and (min-width: 1024px) {
@@ -1139,6 +1157,7 @@ html.measuring .spread {
   .sec { padding-block: 3rem 1.5rem; }
   .features {
     display: flex;
+    mask-image: linear-gradient(to left, transparent var(--m), black calc(var(--m) + 1rem));
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -1364,8 +1383,8 @@ html.js [data-develop]:not(.is-dev) img {
 }
 
 .corr__kicker h2 { font: inherit; }
-.corr__clock { font-size: var(--t-small); }
 .page:has(.ink-flow) .corr__clock { margin-right: .8rem; }
+.corr__clock { font-size: var(--t-small); }
 .corr__clock time {
   margin-left: .5rem;
   font-variant-numeric: tabular-nums;

@@ -2,6 +2,8 @@
 
 import { useLayoutEffect, useRef } from "react";
 
+const strandCount = 15;
+
 export function InkFlow() {
   const ref = useRef<SVGSVGElement>(null);
   useLayoutEffect(() => {
@@ -9,89 +11,105 @@ export function InkFlow() {
     const page = svg.parentElement!;
     const portrait = page.querySelector<HTMLElement>(".cover-art")!;
     const river = page.querySelector<SVGSVGElement>(".corr__river")!;
+    const sections = ["#brief", "#letter"].map(id => page.querySelector<HTMLElement>(id)!);
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const gradient = svg.querySelector("linearGradient")!;
     const paths = Array.from(svg.querySelectorAll("path"));
+    let stops: number[] = [];
+    let lengths: number[][] = [];
 
-    let initial = 0;
-    let turnAt = 0;
-    let finish = 1;
     function fit() {
       const { width: w, top, left } = svg.getBoundingClientRect();
       const frame = portrait.getBoundingClientRect();
       const bank = river.getBoundingClientRect();
       const margin = w - frame.right + left;
-      const y = frame.bottom - top;
-      // The river uses xMidYMid slice, which crops the two banks on phones.
-      const scale = Math.max(w / 1400, bank.height / 260);
-      const water = bank.top - top + bank.height / 2 + 64 * scale;
-      const corner = bank.top - top - 24;
-      const run = corner - y;
-      const bends = 2 * Math.max(1, Math.round(run / 830));
-      const pitch = run / bends;
-      const viewport = window.innerHeight;
-      const travel = document.documentElement.scrollHeight - viewport;
-      // Keep the advancing tip in view, with a separate scroll range for the horizontal turn.
-      finish = Math.max(1, travel - Math.min(45, viewport * .05));
-      initial = Math.max(0, viewport * .56 - y) / run;
-      turnAt = Math.max(1, Math.min(finish - Math.min(180, viewport * .24), corner - viewport * .9));
+      const start = frame.bottom - top - frame.height * .14;
+      const gaps = sections.map(section => {
+        const height = parseFloat(getComputedStyle(section).marginTop);
+        return { y: section.getBoundingClientRect().top - top - height/2, height };
+      });
+      const shore = bank.top - top - 24;
+      const water = bank.top - top + bank.height * .75;
+      gradient.setAttribute("y1", String(start));
+      gradient.setAttribute("y2", String(water - bank.height * .13));
+      gradient.querySelector("stop[data-bank]")!.setAttribute("offset", String((shore-start)/(water-start-bank.height*.13)));
 
-      gradient.setAttribute("y1", String(y));
-      gradient.setAttribute("y2", String(water - 34 * scale));
-      gradient.querySelector("stop[data-bank]")!.setAttribute("offset", String(run / (water - 34 * scale - y)));
-      paths.forEach((path, i) => {
-        const t = i / (paths.length - 1);
-        // Start behind the jacket, below the lettering and both rear prints.
-        const centre = frame.left - left + frame.width / 2;
-        const x = w - margin * (.67 - .42*t);
-        const crest = y - frame.height * (.07 + .14*t);
-        let d = `M${centre} ${y-frame.height*.06}
-          C${centre+frame.width*.26} ${y-frame.height*.06} ${x} ${crest} ${x} ${y}`;
-        path.setAttribute("d", d);
-        const lead = path.getTotalLength();
-
-        // Widen the bundle without swapping the order of the strands.
-        let prev = x;
-        for (let j = 1; j <= bends; j++) {
-          const f = j / bends;
-          const sway = j === bends ? 0 : (j % 2 ? -.09 : .09);
-          const next = j === bends
-            ? w - margin * (.58 - .5*t)
-            : x + margin * (sway + (t-.5)*.32*f);
-          d += ` c0 ${pitch*.4} ${next-prev} ${pitch*.6} ${next-prev} ${pitch}`;
-          prev = next;
+      // Allocate scroll distance to each crossing, independent of its physical width.
+      const view = window.innerHeight;
+      const bottom = document.documentElement.scrollHeight - view;
+      const turn = Math.min(bottom - 150, shore - view * .86);
+      stops = [0, ...gaps.flatMap(({y}) => [y - view*.94, y - view*.46]), turn, bottom - 48];
+      lengths = paths.map((path, i) => {
+        const t = i / (strandCount - 1);
+        const offsets = [0];
+        let side = w;
+        let d = `M${side} ${start}`;
+        function mark() {
+          path.setAttribute("d", d);
+          offsets.push(path.getTotalLength());
         }
-        path.setAttribute("d", d);
-        const body = path.getTotalLength();
-        // Let the ink fan out and recede behind the skyline before it hits the deck.
-        const depth = water - corner;
+        // Gather and release the folds inside the margin, clear of the text.
+        let y = start;
+        let right = true;
+        const edge = (inset: number) => right ? w - inset : inset;
+        function descend(to: number) {
+          const n = 2 * Math.max(1, Math.round((to-y)/760));
+          const step = (to-y)/n;
+          for (let k = 0; k < n; k++) {
+            const b = edge(margin * (.06 + .78*(k%2 ? 1-t : t)));
+            d += ` C${side} ${y+step*.42} ${b} ${y+step*.58} ${b} ${y+step}`;
+            side = b;
+            y += step;
+          }
+          mark();
+        }
+        for (const gap of gaps) {
+          const h = gap.height;
+          const mid = gap.y;
+          descend(mid - h*.62);
+          const x = (f: number) => edge(w*f);
+          const rise = h*(t-.5);
+          const exit = edge(w-margin*(.12+.64*t));
+          d += ` C${side} ${mid-h*.16+rise*.42} ${x(.09)} ${mid+rise*.6} ${x(.19)} ${mid+rise*.23}
+            S${x(.45)} ${mid-rise*1.32-h*.27} ${x(.61)} ${mid+rise*.42}
+            S${exit} ${mid-h*.22+rise*.5} ${exit} ${mid+h*.62}`;
+          side = exit;
+          mark();
+          y = mid+h*.62;
+          right = !right;
+        }
+        descend(shore);
+        const depth = water - shore;
         const landing = w * (.76 + .2*t);
-        d += ` C${prev} ${corner+depth*(.48+.22*t)} ${landing+depth*.27} ${water-depth*.36} ${landing} ${water}`;
-        path.setAttribute("d", d);
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = String(length);
-        path.style.setProperty("--run", String(body - lead));
-        path.style.setProperty("--turn", String(length - body));
+        d += ` C${side} ${shore+depth*(.48+.22*t)} ${landing+depth*.27} ${water-depth*.36} ${landing} ${water}`;
+        mark();
+        path.style.strokeDasharray = String(offsets.at(-1));
+        return offsets;
       });
       draw();
     }
 
     function draw() {
-      const scroll = motion.matches ? Math.max(0, window.scrollY) : finish;
-      const clamp = (n: number) => Math.max(0, Math.min(1, n));
-      svg.style.setProperty("--unread", String((1 - initial) * clamp(1 - scroll / turnAt)));
-      const turn = clamp((scroll - turnAt) / (finish - turnAt));
-      svg.style.setProperty("--unturned", String(clamp(1 - turn / .72)));
-      river.style.setProperty("--ripples", String(clamp((turn - .48) / .52)));
+      const last = stops.length - 1;
+      if (last < 1) return;
+      const scroll = motion.matches ? Math.max(0, window.scrollY) : stops[last];
+      let k = 1;
+      while (k < last && scroll > stops[k]) k++;
+      const fraction = Math.min(1, (scroll-stops[k-1]) / Math.max(1, stops[k]-stops[k-1]));
+      paths.forEach((path, i) => {
+        const row = lengths[i];
+        const stagger = 18 * Math.sin(Math.PI * fraction) * i/(strandCount - 1);
+        const drawn = row[k-1] + fraction * (row[k]-row[k-1]) - stagger;
+        path.style.strokeDashoffset = String(row[last]-drawn);
+      });
     }
 
     const resize = new ResizeObserver(fit);
-    [page, portrait, river].forEach(el => resize.observe(el));
+    [page, portrait, river, ...sections].forEach(el => resize.observe(el));
     window.addEventListener("resize", fit);
     motion.addEventListener("change", draw);
     window.addEventListener("scroll", draw, { passive: true });
     return () => {
-      river.style.removeProperty("--ripples");
       resize.disconnect();
       window.removeEventListener("resize", fit);
       motion.removeEventListener("change", draw);
@@ -104,13 +122,13 @@ export function InkFlow() {
       <defs>
         <linearGradient id="page-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0">
           <stop stopColor="var(--red)" />
-          <stop offset=".06" stopColor="var(--red)" stopOpacity=".48" />
-          <stop offset=".9" stopColor="var(--red)" stopOpacity=".48" />
+          <stop offset=".06" stopColor="var(--red)" stopOpacity=".68" />
+          <stop offset=".9" stopColor="var(--red)" stopOpacity=".68" />
           <stop data-bank="" offset=".97" stopColor="var(--red)" stopOpacity=".74" />
           <stop offset="1" stopColor="var(--red)" stopOpacity="0" />
         </linearGradient>
       </defs>
-      {Array.from({ length: 7 }, (_, i) => <path key={i} />)}
+      {Array.from({ length: strandCount }, (_, i) => <path key={i} />)}
     </svg>
   );
 }
