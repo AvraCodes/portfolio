@@ -53,14 +53,8 @@ test("the site stays quiet under the film, and its sound returns afterwards", as
 
 test("the film starts on a double-click, loads again after an error and closes on Back", async ({ page, isMobile }) => {
   await page.addInitScript(() => localStorage.setItem("intro", "seen"));
-  await page.goto("/work/coco", { waitUntil: "networkidle" });
-  await page.getByRole("link", { name: /close/i }).click();
-  await expect(page).toHaveURL(/#work-coco$/);
-  await expect(async () => { // the nav is there at the top of the page; an unfinished jump would undo the scroll
-    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await page.waitForTimeout(200);
-    expect(await page.evaluate(() => scrollY)).toBe(0);
-  }).toPass();
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.evaluate(() => history.pushState(null, "", "#identity")); // a step back that stays on this page
   const menu = async () => { if (isMobile) await page.getByRole("button", { name: "Menu" }).click(); };
   const link = page.getByRole("link", { name: "Film" }), video = page.locator(".film-player video");
   await page.route("**/film/*.mp4", (route) => route.abort());

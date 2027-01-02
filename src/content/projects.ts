@@ -3,7 +3,7 @@ export const projects = [
   {
     slug: "alvyn", name: "Alvyn", type: "AI data analyst", built: "FastAPI, Gemini, pandas, matplotlib",
     blurb: "Ask a question about a dataset and Alvyn writes Python to answer it. If the script fails, it reads the error and tries again.",
-    alt: "A scan line runs along a stem plot of 64 made-up message risk scores.",
+    alt: "A scan line runs along a stem plot of risk scores for 64 made-up messages.",
   },
   {
     slug: "zoya", name: "Zoya", type: "Mental health agent, prototype", built: "FastAPI, Next.js, Qwen",

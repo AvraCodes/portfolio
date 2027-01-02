@@ -11,7 +11,7 @@ export function Nav() {
   const motion = useMotion();
   return (
     <header className="nav label">
-      <Link className="nav-logo" href="/" aria-label={`${site.name}, home`}>{site.initials}<i /></Link>
+      <Link className="nav-logo" href="/" prefetch={false} aria-label={`${site.initials}, ${site.name}, home`}>{site.initials}<i /></Link>
       <nav aria-label="Main">
         {navLinks.map(({ id, name }) => <a key={id} href={`/#${id}`}>{name}</a>)}
       </nav>

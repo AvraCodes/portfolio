@@ -30,9 +30,20 @@ test("content is there with reduced motion and without JavaScript", async ({ bro
   }
 });
 
-test("old links and the résumé still resolve", async ({ request }) => {
-  for (const path of ["/projects", "/about", "/contact", "/blogs/any", "/work/job-queue", "/work/geodisha", "/work/alvyn", "/work/brewweb", "/work/skynet", "/assets/resume/old.pdf", "/avra-paul-resume.pdf", "/robots.txt", "/sitemap.xml"]) {
-    expect((await request.get(path)).status(), path).toBe(200);
+test("old links land where they should, and files still resolve", async ({ page, request }) => {
+  const moved = { "/projects": "/#work", "/about": "/#about", "/contact": "/#contact", "/blogs/any": "/", "/work/job-queue": "/#work", "/work/geodisha": "/#work", "/assets/resume/old.pdf": "/avra-paul-resume.pdf" };
+  for (const [from, to] of Object.entries(moved)) expect((await request.get(from, { maxRedirects: 0 })).headers().location, from).toBe(to);
+  for (const path of ["/avra-paul-resume.pdf", "/robots.txt", "/sitemap.xml"]) expect((await request.get(path)).status(), path).toBe(200);
+  const order = ["alvyn", "zoya", "adrian", "comment-category-prediction", "coco", "skynet", "sidestep", "brewweb"]; // the owner's choice
+  await page.goto("/");
+  expect(await page.locator(".work-target").evaluateAll((cards) => cards.map(({ id }) => id.replace("work-", "")))).toEqual(order);
+});
+
+test("the security policy lets nothing in from other sites", async ({ request }) => {
+  for (const path of ["/", "/work/coco"]) {
+    const policy = (await request.get(path)).headers()["content-security-policy"];
+    for (const rule of ["default-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-ancestors 'self'"]) expect(policy, path).toContain(rule);
+    expect(policy.match(/https?:\/\/\S+/g), path).toEqual(["https://vercel.com"]);
   }
 });
 

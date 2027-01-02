@@ -208,6 +208,7 @@ export function HeroMotion() {
     };
     const click = () => { if (motion) gsap.to(spin, { extra: "+=6.283185", duration: 1.65, ease: "power2.inOut", overwrite: true }); };
     const steps = motion ? setInterval(() => {
+      if (scrollY > end) return; // out of view
       offer = (offer + 1) % offers.length;
       offers.forEach((item, i) => item.toggleAttribute("data-on", i === offer));
     }, 2200) : undefined;
