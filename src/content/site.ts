@@ -10,6 +10,7 @@ export const site = {
   description:
     "Avra Paul is a data scientist and AI engineer studying data science at IIT Madras. AI agents, data pipelines and the full-stack products around them.",
   email: "avrapaul17@gmail.com",
+  phone: "+91 62901 57592",
   resume: "/avra-paul-resume.pdf",
   github: "https://github.com/AvraCodes",
   linkedin: "https://www.linkedin.com/in/avra-paul-1924631b5/",

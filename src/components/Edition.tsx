@@ -34,7 +34,7 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
       sweep?.cancel();
       window.clearInterval(timer);
       if (visible && !document.hidden && !motion.matches) {
-        const duration = 12000;
+        const duration = 3000;
         sweep = progress.current?.animate(
           [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
           { duration, iterations: Infinity },
