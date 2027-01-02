@@ -68,13 +68,16 @@ function Flight() {
   </>;
 }
 
-function Pointer() {
+function Queue() {
   return <>
-    {Array.from({ length: 13 }, (_, i) => (
-      <path data-step="" key={i} transform={`translate(${52+i*30} ${142-i*7})`}
-        d="M0 0L181 157 94 164 140 259 95 281 49 185 0 246Z"
-        fill={i === 12 ? red : i === 0 ? ink : paper} stroke={i === 12 ? red : ink} strokeWidth="2" />
+    {[0, 1, 2, 3, 4, 5].map((i) => (
+      <g key={i} data-step="" transform={`translate(0 ${(5 - i) * 46})`}>
+        <path d="M60 118L320 14 580 118 320 222Z" fill={i === 5 ? red : paper} stroke={i === 5 ? red : ink} strokeWidth="3" />
+        <path d="M60 118L320 222 580 118V135L320 239 60 135Z" fill={ink} />
+        <path d="M320 222L580 118V135L320 239Z" fill={i === 5 ? red : ink} />
+      </g>
     ))}
+    <path d="M177 116L320 59 463 116 320 173Z" stroke={paper} strokeWidth="3" fill="none" />
   </>;
 }
 
@@ -93,7 +96,7 @@ function Studio() {
 }
 
 const prints: Record<string, React.ComponentType> = {
-  alvyn: Analysis, adrian: Privacy, coco: Message, skynet: Flight, sidestep: Pointer, brewweb: Studio,
+  alvyn: Analysis, adrian: Privacy, coco: Message, skynet: Flight, "job-queue": Queue, brewweb: Studio,
 };
 
 export function ProjectPrint({ slug, miniature = false }: { slug: string; miniature?: boolean }) {

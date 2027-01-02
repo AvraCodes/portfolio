@@ -1,0 +1,32 @@
+.queue {
+  max-width: 52rem;
+  --offset: calc(var(--hdr) + 1.5rem);
+  margin: calc(-1 * var(--offset)) auto 0;
+  padding-top: var(--offset);
+}
+
+.queue h2 {
+  font: 400 clamp(2rem, 4vw, 4rem)/1.1 var(--serif);
+}
+
+.queue table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
+}
+
+.queue th, .queue td {
+  text-align: left;
+  font-weight: 400;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.queue thead th { color: var(--paper-dim); }
+.queue th:nth-child(2) { width: 25%; }
+.queue tr > :last-child { text-align: right; }
+.failed { color: var(--red-on-ink); }
+.queue p { max-width: 56ch; min-height: 3.1em; }
+.queue button { margin-top: 1.25rem; cursor: pointer; border: 0; font-family: inherit; }

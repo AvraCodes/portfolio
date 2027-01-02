@@ -841,6 +841,11 @@ html:not(.js) :is(.work-index__head [role="group"], .cover__dateline button) { v
   text-wrap: balance;
 }
 
+#job-queue .spread__title {
+  font-size: clamp(2.75rem, min(7.5vw, 12vh), 8rem);
+  line-height: 1.15;
+}
+
 .spread__deck {
   max-width: 42ch;
   text-wrap: pretty;

@@ -8,6 +8,7 @@ import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { Plate } from "@/components/Plate";
+import { QueueDemo } from "@/components/QueueDemo";
 import { ScamPlate } from "@/components/ScamPlate";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,6 +38,7 @@ export default async function CaseStudy({ params }: Props) {
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
   const dark = !p.cover;
+  const queue = slug === "job-queue";
 
   return (
     <PageTransition>
@@ -50,7 +52,7 @@ export default async function CaseStudy({ params }: Props) {
               Feature {i + 1} of {projects.length}
             </span>
           </p>
-          <h1 className="case__title" data-reveal="lines">
+          <h1 className="case__title" data-reveal={queue ? "rise" : "lines"}>
             {p.title}
           </h1>
           <p className="case__deck">{p.deck}</p>
@@ -80,16 +82,19 @@ export default async function CaseStudy({ params }: Props) {
                     Source code
                   </a>
                 ) : null}
-                {!p.live && !p.code ? <span>Private repository, walkthrough on request</span> : null}
+                {queue ? <a href="#queue-demo">Try the demo</a> : null}
+                {!queue && !p.live && !p.code ? <span>Private repository, walkthrough on request</span> : null}
               </dd>
             </div>
           </dl>
         </header>
 
-        <div className={`case__cover ${dark ? "case__cover--dark" : ""}`}>
+        <div data-dark={dark ? "" : undefined} className={`case__cover ${dark ? "case__cover--dark" : ""}`}>
           <ViewTransition name={`shot-${p.slug}`} share="morph" default="none">
             {p.cover ? (
               <Plate plate={p.cover} sizes="100vw" ratio="21 / 10" reveal={false} preload />
+            ) : queue ? (
+              <QueueDemo />
             ) : (
               <figure className="plate plate--diagram">
                 <div className="plate__frame plate__frame--diagram">
