@@ -37,6 +37,7 @@ test("Alvyn's question, script, chart and answer change together", async ({ page
   await page.goto("/work/alvyn");
   const ask = page.locator(".ask"), answer = ask.locator(".ask-answer");
   await expect(answer).toHaveText('{"above_50": 19}');
+  await expect(ask.locator("pre").first()).toContainText('[{"risk": 100}, {"risk": 50}, {"risk": 40}]'); // file contents do leave for Gemini
   await expect(ask.locator("[data-above]")).toHaveCount(19);
   await expect(async () => {
     await ask.getByRole("slider").press("End");

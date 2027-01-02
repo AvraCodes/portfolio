@@ -23,7 +23,7 @@ export const cases: Record<Slug, Case> = {
       ["Result", "Numbers and charts, as JSON"],
     ],
     link: { name: "Source code", href: "https://github.com/AvraCodes/Alvyn-V2" },
-    goal: "Ask a language model to count something and it may guess. I wanted the model to write the sum instead of doing it. A script works through every row, and you can open it to see how it got the answer.",
+    goal: "Ask a language model to count something and it may guess. I wanted the model to write the sum instead of doing it. A script works through every row, in steps that can be checked.",
     challenge: "Generated code breaks. An import is missing, or the script prints a sentence where the program expects data. Alvyn catches that, tells Gemini what went wrong and asks for a corrected script. It gets three tries. A script that runs for more than five minutes is stopped, and that ends the run.",
     result: "Alvyn returns plain JSON, so another program can use the answer. It still has a weak spot. Only the first 500 characters of an error go back to Gemini, and in a long Python error the useful line comes last. I have no accuracy figure for Alvyn, so this page doesn’t give one.",
   },

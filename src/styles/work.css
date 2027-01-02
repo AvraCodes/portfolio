@@ -72,6 +72,8 @@
 .work-scene img { object-fit: cover; }
 @container (min-aspect-ratio: 2) { .work-scene img { object-fit: contain; } } /* wider than the still itself */
 .work-scene, .work-scene img, .work-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Alvyn's still has words in it, so a narrow frame crops only its empty sides. */
+@container (max-aspect-ratio: 1.36) { :is([data-case="alvyn"], [data-project="alvyn"]) .work-scene img { inset: 50% auto auto 50%; width: 160cqw; height: auto; translate: -50% -50%; mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); } }
 .work-selection { position: absolute; inset: 0; opacity: 0; border: 1px solid var(--canvas); pointer-events: none; }
 .work-selection span { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); }
 

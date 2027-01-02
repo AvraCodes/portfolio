@@ -17,7 +17,7 @@ const fig = (slug: Slug, n: number) => `${number(projects.findIndex((project) =>
 // What sits between the three texts of each case.
 const figures: Record<Slug, [ReactNode, ReactNode]> = {
   alvyn: [
-    <Figure key="1" id={fig("alvyn", 1)} title="Ask for a number, get a script" note="I wrote this script by hand as an example"><Ask /></Figure>,
+    <Figure key="1" id={fig("alvyn", 1)} title="Ask for a number, get a script" note="An example script, not Gemini’s output"><Ask /></Figure>,
     <Figure key="2" id={fig("alvyn", 2)} title="Three tries" note="You play the model. The rules are Alvyn’s"><Tries /></Figure>,
   ],
   zoya: [
