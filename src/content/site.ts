@@ -19,7 +19,8 @@ export const site = {
 };
 
 export const shareImage = {
-  url: new URL("/avra-paul-cover.png", site.url).href,
+  // Raise v when the picture changes, or apps keep showing the one they saved.
+  url: new URL("/avra-paul-cover.png?v=2", site.url).href,
   width: 1200,
   height: 630,
   type: "image/png",
