@@ -603,8 +603,8 @@ html:has(.hdr.is-docked) .mast {
 }
 
 @media (max-width: 900px) {
-  .cover__body > .waves path:nth-child(even) { display: none; }
-  .cover__body > .waves path:nth-child(odd) { stroke-width: 3; }
+  .cover__body > :is(.waves, .ribbon) path:nth-child(even) { display: none; }
+  .cover__body > :is(.waves, .ribbon) path:nth-child(odd) { stroke-width: 3; }
 }
 
 @media (min-aspect-ratio: 2/1) and (min-width: 1024px) {
