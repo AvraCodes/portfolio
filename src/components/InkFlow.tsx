@@ -96,6 +96,9 @@ export function InkFlow() {
       let k = 1;
       while (k < last && scroll > stops[k]) k++;
       const fraction = Math.min(1, (scroll-stops[k-1]) / Math.max(1, stops[k]-stops[k-1]));
+      // Use the same measured shore after a resize or a project layout change.
+      const ripples = k === last ? Math.max(0, (fraction - .4) / .6) : 0;
+      river.style.setProperty("--ripples", String(ripples));
       paths.forEach((path, i) => {
         const row = lengths[i];
         const stagger = 18 * Math.sin(Math.PI * fraction) * i/(strandCount - 1);
@@ -110,6 +113,7 @@ export function InkFlow() {
     motion.addEventListener("change", draw);
     window.addEventListener("scroll", draw, { passive: true });
     return () => {
+      river.style.removeProperty("--ripples");
       resize.disconnect();
       window.removeEventListener("resize", fit);
       motion.removeEventListener("change", draw);
