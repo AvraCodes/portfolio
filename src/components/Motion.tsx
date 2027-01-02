@@ -85,8 +85,37 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         });
       }
 
+      const cover = document.querySelector(".cover__portrait");
+      if (cover) {
+        // Give the two wave layers different depths as the cover leaves the page.
+        gsap.timeline({ scrollTrigger: { trigger: cover, start: "top 40%", end: "bottom top", scrub: true } })
+          .to(cover.querySelector(".waves:not(.waves--front)"), { yPercent: 16, ease: "none" }, 0)
+          .to(cover.querySelector(".waves--front"), { yPercent: -10, ease: "none" }, 0);
+      }
+
+      const mark = document.querySelector(".about__mark path");
+      if (mark) {
+        gsap.fromTo(mark, { strokeDasharray: 1, strokeDashoffset: 1 }, {
+          strokeDashoffset: 0, duration: 1.65, ease: "power2.inOut",
+          scrollTrigger: { trigger: mark, start: "top 90%", once: true },
+        });
+      }
+
+      const credits = document.querySelector(".credits");
+      if (credits) {
+        gsap.from(credits.children, {
+          opacity: 0, y: 12, duration: .6, stagger: .09,
+          scrollTrigger: { trigger: credits, start: "top 95%", once: true },
+        });
+      }
+
       const river = document.querySelector(".corr__river");
       if (river) {
+        gsap.timeline({ scrollTrigger: { trigger: river, start: "top 95%", once: true } })
+          .fromTo(river.querySelectorAll("[data-truss]"), { strokeDasharray: 1, strokeDashoffset: 1 },
+            { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
+          .from(river.querySelector("[data-birds]"), { x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out" }, 0)
+          .from(river.querySelector("[data-reflection]"), { scaleX: .1, transformOrigin: "center", duration: 1.4 }, .3);
         gsap.from(river.querySelector("[data-ferry]"), {
           x: -145, ease: "none",
           scrollTrigger: { trigger: river, start: "top bottom", end: "bottom 90%", scrub: 0.6 },

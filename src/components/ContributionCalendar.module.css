@@ -93,3 +93,31 @@
 @media (prefers-reduced-motion: no-preference) {
   .week i { transition: background-color .55s; }
 }
+
+.graph[data-weekly="true"] {
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  border-bottom: 1px solid var(--ink);
+}
+.graph[data-weekly="true"][data-recent="true"] { grid-template-columns: repeat(13, 1fr); }
+.bar {
+  display: flex;
+  align-items: end;
+  height: clamp(8rem, 14vw, 16rem);
+  padding-inline: 9%;
+}
+.bar b {
+  width: 100%;
+  background: var(--red);
+  pointer-events: none;
+  transform-origin: bottom;
+}
+.bar[data-selected] b { background: var(--ink); }
+.week .bar[data-selected] { outline: none; background: var(--plate); }
+@media (max-width: 767px) {
+  .graph[data-weekly="true"][data-recent="false"] .week span { display: none; }
+  .tools, .tools div { column-gap: .85rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar b { animation: grow .75s var(--ease-out); transition: height .4s; }
+}
+@keyframes grow { from { transform: scaleY(0); } }

@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./print-motion.css";
 
 const display = Bodoni_Moda({
   subsets: ["latin"],

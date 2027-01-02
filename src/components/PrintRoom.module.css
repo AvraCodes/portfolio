@@ -1,0 +1,38 @@
+.room {
+  --ink: #f4f3ef;
+  --paper: #10100f;
+  --red: #ef2840;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0 clamp(1.25rem, 3vw, 3.5rem) 1.5rem;
+  font-size: var(--t-small);
+}
+.room[data-reverse="true"] { --ink: #000; --paper: #e9e6dd; --red: #c8102e; }
+.toolbar, .caption, .controls { display: flex; justify-content: space-between; align-items: center; }
+.toolbar { min-height: 4rem; font-variant-numeric: tabular-nums; }
+.room button {
+  font: inherit; background: none; color: inherit; padding: 0; border: 0;
+  cursor: pointer; min-height: 44px;
+}
+.toolbar button { text-decoration: underline; text-underline-offset: .25em; }
+.art { touch-action: pan-y pinch-zoom; }
+.art span { display: block; }
+.art svg { height: clamp(13rem, min(47svh, 58vw), 36rem); margin: 0; }
+.caption { border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding-top: 1rem; margin-top: 1.25rem; gap: .75rem; }
+.caption a { font: clamp(1.5rem, 4vw, 4rem)/1.15 var(--serif); text-decoration: none; }
+.caption p { margin-top: .5rem; }
+.controls button { width: clamp(44px, 5vw, 75px); font-size: 1.75rem; }
+.room :is(button, a):hover { color: var(--red); }
+@media (max-width: 480px) {
+  .caption { display: grid; grid-template-columns: 1fr auto; align-items: start; }
+  .caption p { font-size: var(--t-micro); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room { transition: background-color .5s, color .5s; }
+  .art :is(path, circle, g) { transition: fill .45s, stroke .45s; }
+  .art svg { animation: unroll .65s var(--ease-out); }
+  .controls button { transition: translate .3s; }
+  .controls button:first-child:hover { translate: -5px; }
+  .controls button:last-child:hover { translate: 5px; }
+}
+@keyframes unroll { from { clip-path: inset(0 0 100%); } }

@@ -59,7 +59,8 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
 
   const [selection, select] = useState<number | null>(null);
   const [recent, setRecent] = useState(false);
-  useEffect(() => { ScrollTrigger.refresh(); }, [recent]);
+  const [weekly, setWeekly] = useState(false);
+  useEffect(() => { ScrollTrigger.refresh(); }, [recent, weekly]);
   const graph = useRef<HTMLDivElement>(null);
   const firstWeek = recent ? Math.ceil(counts.length / 7) - 13 : 0;
   const min = firstWeek * 7;
@@ -67,13 +68,22 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
   const last = counts.length - 1;
   const index = selection === null ? -1 : (selection - start) / 86400000;
   const selected = index >= min && index <= last ? index : null;
-  const day = selected ?? last;
   const date = (i: number) => new Date(start + i * 86400000);
-  const description = `${dateFormat.format(date(day))}, ${counts[day]} contribution${counts[day] === 1 ? "" : "s"}`;
   const visibleCounts = counts.slice(min);
-  const peak = min + visibleCounts.indexOf(Math.max(...visibleCounts));
-  const total = visibleCounts.reduce((sum, count) => sum + count, 0);
-  const steps: Record<string, number> = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
+  const weeks = Array.from({ length: Math.ceil(visibleCounts.length / 7) }, (_, i) =>
+    visibleCounts.slice(i * 7, i * 7 + 7).reduce((sum, value) => sum + value, 0));
+  const series = weekly ? weeks : visibleCounts;
+  const stride = weekly ? 7 : 1;
+  const position = Math.floor(((selected ?? last) - min) / stride);
+  const day = min + position * stride;
+  const formatDate = (i: number) => dateFormat.format(date(i));
+  const period = weekly ? `${formatDate(day)} – ${formatDate(Math.min(day + 6, last))}` : formatDate(day);
+  const description = `${period}, ${series[position]} contribution${series[position] === 1 ? "" : "s"}`;
+  const maximum = Math.max(...series);
+  const peak = min + series.indexOf(maximum) * stride;
+  const total = weeks.reduce((sum, count) => sum + count, 0);
+  const horizontal = weekly ? 1 : 7;
+  const steps: Record<string, number> = { ArrowLeft: -horizontal, ArrowRight: horizontal, ArrowUp: -1, ArrowDown: 1 };
 
   return (
     <section ref={section} className="sec" id="github" data-head="GitHub" aria-labelledby="github-title">
@@ -86,18 +96,20 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
           {[false, true].map(short => <button key={String(short)} aria-pressed={recent === short}
             onClick={() => { setRecent(short); setSelected(null); }}>{short ? "13 weeks" : "Year"}</button>)}
         </div>
-        <button onClick={() => { graph.current?.focus({ preventScroll: true }); setSelected(peak); }}>Peak day</button>
+        <button aria-pressed={weekly} onClick={() => { setWeekly(!weekly); setSelected(null); }}>Weekly</button>
+        <button onClick={() => { graph.current?.focus({ preventScroll: true }); setSelected(peak); }}>Peak {weekly ? "week" : "day"}</button>
         <small>{status}</small>
       </div>
-      <div ref={graph} className={styles.graph} data-recent={recent} role="slider" tabIndex={0} aria-label="Contributions by date"
-        aria-valuemin={min} aria-valuemax={last} aria-valuenow={day} aria-valuetext={description}
+      <div ref={graph} className={styles.graph} data-recent={recent} data-weekly={weekly} role="slider" tabIndex={0} aria-label={weekly ? "Contributions by week" : "Contributions by date"}
+        aria-valuemin={0} aria-valuemax={series.length - 1} aria-valuenow={position} aria-valuetext={description}
         onFocus={() => setSelected(day)}
         onBlur={() => setSelected(null)}
         onKeyDown={event => {
           const key = event.key;
           if (!Object.hasOwn(steps, key) && key !== "Home" && key !== "End") return;
           event.preventDefault();
-          setSelected(key === "Home" ? min : key === "End" ? last : Math.max(min, Math.min(last, day + steps[key])));
+          const next = key === "Home" ? 0 : key === "End" ? series.length - 1 : position + steps[key];
+          setSelected(min + stride * Math.max(0, Math.min(series.length - 1, next)));
         }}
         onPointerOver={event => {
           const index = (event.target as HTMLElement).dataset.index;
@@ -107,14 +119,18 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
           if (event.pointerType === "mouse" && !event.currentTarget.matches(":focus-visible")) setSelected(null);
         }}
       >
-        {Array.from({ length: Math.ceil(visibleCounts.length / 7) }, (_, column) => {
+        {weeks.map((sum, column) => {
           const week = column + firstWeek;
           const first = week * 7;
           const sunday = date(first);
           return (
             <div className={styles.week} key={week} data-week="" aria-hidden="true">
               <span>{sunday.getUTCDate() <= 7 && week < 51 ? monthFormat.format(sunday) : ""}</span>
-              {counts.slice(first, first + 7).map((_, offset) => (
+              {weekly ? (
+                <div className={styles.bar} data-index={first} data-selected={(selected !== null && day === first) || undefined}>
+                  <b style={{ height: (sum / (maximum || 1)) * 100 + "%" }} />
+                </div>
+              ) : counts.slice(first, first + 7).map((_, offset) => (
                 <i key={offset} data-index={first + offset} data-level={levels[first + offset]}
                   data-selected={selected === first + offset || undefined} />
               ))}

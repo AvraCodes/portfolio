@@ -2,14 +2,22 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PrintRoom, type PrintItem } from "./PrintRoom";
+import { useSwipe } from "./useSwipe";
 
-const editions = ["Waves", "Monogram", "Folds", "Orbit", "Ribbon"];
+const editions = ["Waves", "Monogram", "Folds", "Orbit", "Ribbon", "Arcade"];
 
 export function Edition({ children, issue, season }: { children: ReactNode; issue: string; season: string }) {
   const artwork = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const rotationLabel = paused ? "Resume cover rotation" : "Pause cover rotation";
+
+  const swipe = useSwipe(step => {
+    setPaused(true);
+    setIndex(i => (i + step + editions.length) % editions.length);
+  });
 
   function advance() {
     setIndex(current => (current + 1) % editions.length);
@@ -21,10 +29,17 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
     let visible = false;
     let timer: number | undefined;
 
+    let sweep: Animation | undefined;
     function sync() {
+      sweep?.cancel();
       window.clearInterval(timer);
       if (visible && !document.hidden && !motion.matches) {
-        timer = window.setInterval(advance, 12000);
+        const duration = 12000;
+        sweep = progress.current?.animate(
+          [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+          { duration, iterations: Infinity },
+        );
+        timer = window.setInterval(advance, duration);
       }
     }
 
@@ -36,6 +51,7 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
     return () => {
+      sweep?.cancel();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
@@ -44,8 +60,9 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
   }, [paused]);
 
   return (
-    <div ref={artwork} className="edition" data-edition={index}>
+    <div {...swipe} ref={artwork} className="edition" data-edition={index}>
       <div className="cover__dateline intro-fade">
+        <span className="edition__progress" aria-hidden="true" ref={progress} />
         <span className="edition__issue">Issue {issue}</span>
         <em>The Data Issue</em>
         <div className="edition__controls">
@@ -71,22 +88,21 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
   );
 }
 
-export function WorkIndex({ children }: { children: ReactNode }) {
-  const [gallery, setGallery] = useState(true);
-
-  // Changing the index height also moves every scroll-triggered feature below it.
-  useEffect(() => { ScrollTrigger.refresh(); }, [gallery]);
+export function WorkIndex({ children, items }: { children: ReactNode; items: PrintItem[] }) {
+  const [layout, setLayout] = useState("Gallery");
+  useEffect(() => { ScrollTrigger.refresh(); }, [layout]);
 
   return (
-    <div className="work-index" data-gallery={gallery}>
+    <div className="work-index" data-gallery={layout === "Gallery"}>
       <div className="work-index__head">
         <h2 className="sec__title">Selected work</h2>
         <div role="group" aria-label="Project layout">
-          <button type="button" aria-pressed={gallery} onClick={() => setGallery(true)}>Gallery</button>
-          <button type="button" aria-pressed={!gallery} onClick={() => setGallery(false)}>List</button>
+          {["Gallery", "Prints", "List"].map(name => (
+            <button key={name} type="button" aria-pressed={layout === name} onClick={() => setLayout(name)}>{name}</button>
+          ))}
         </div>
       </div>
-      {children}
+      {layout === "Prints" ? <PrintRoom items={items} /> : children}
       <a className="activity-link" href="#github">GitHub activity ↓</a>
     </div>
   );

@@ -16,7 +16,7 @@ function Bank() {
         <path d="M0 164H700M0 169H700M0 172H700" />
         <path d="M180 172v22m16-22v22m168-22v22m20-22v22" strokeWidth="5" />
         <g transform="translate(188 0)">
-          <path d={truss} strokeWidth="1.4" />
+          <path data-truss="" pathLength="1" d={truss} strokeWidth="1.4" />
           <path d="M192 21v143M182 164l10-143 10 143M0 120v44" strokeWidth="3" />
         </g>
       </g>
@@ -29,6 +29,9 @@ export function HowrahBridge() {
     <svg className="corr__river" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
       <circle cx="810" cy="95" r="80" fill="var(--red)" />
       <circle className="corr__shadow" cx="843" cy="70" r="74" fill="var(--ink)" />
+      <g data-birds="" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M511 40q10-2 17 6 4-10 14-12M557 27q7 0 11 5 3-6 9-7M562 58q6-2 12 3 2-7 9-9" />
+      </g>
       <Bank />
       <g transform="translate(1400 0) scale(-1 1)"><Bank /></g>
       <path stroke="currentColor" opacity=".6" d="M0 194h1400" />
@@ -38,7 +41,7 @@ export function HowrahBridge() {
             d={`M0 ${199 + i * 7}h1400`} opacity={1 - i / 7} />
         ))}
       </g>
-      <path stroke="var(--red)" strokeWidth="3" d="M742 198h119m-108 6h95m-70 7h85m-105 7h76m-43 8h47m-58 10h29m-12 12h19" />
+      <path data-reflection="" stroke="var(--red)" strokeWidth="3" d="M742 198h119m-108 6h95m-70 7h85m-105 7h76m-43 8h47m-58 10h29m-12 12h19" />
       <path data-ferry="" fill="currentColor" d="M510 208q35 5 76-2l-12 9h-56Zm13 0 6-11h25l9 10Z" />
     </svg>
   );

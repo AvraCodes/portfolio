@@ -88,7 +88,10 @@ function Features() {
             <div className="spread__in">
               <div className="spread__meta">
                 <span><em className="spread__number">{String(i + 1).padStart(2, "0")}</em>{p.kind}</span>
-                <a href="#contents">All projects</a>
+                <div className="spread__nav">
+                  <a href="#contents">All projects</a>
+                  <a href={`#${projects[i + 1]?.slug ?? "brief"}`} aria-label={`Next: ${projects[i + 1]?.title ?? "In brief"}`}>↓</a>
+                </div>
               </div>
               <div className="spread__text">
                 <h3 className="spread__title" data-reveal={p.slug === "job-queue" ? "rise" : "lines"}>
@@ -144,7 +147,7 @@ export default function Home() {
         <Cover />
 
         <section className="sec" id="contents" data-head="Selected work">
-          <WorkIndex>
+          <WorkIndex items={projects.map(({ slug, title, kind }) => ({ slug, title, kind }))}>
             <ContentsList items={projects} />
           </WorkIndex>
         </section>
@@ -182,7 +185,12 @@ export default function Home() {
 
         <section className="sec" id="letter" data-head="About">
           <div className="about">
-            <h2 className="sec__title">About me</h2>
+            <div className="about__heading">
+              <h2 className="sec__title">About me</h2>
+              <svg className="about__mark" viewBox="0 0 210 102" aria-hidden="true" fill="none" stroke="var(--red)" strokeWidth="2.6" strokeLinecap="round">
+                <path pathLength="1" d="M5 77C47 88 95 -3 87 9L59 89C64 66 117 46 90 50Q43 54 34 65C23 80 117 44 136 21L100 95C112 65 146 -2 183 12C223 27 121 64 118 57C113 47 182 43 206 53" />
+              </svg>
+            </div>
             <div className="about__copy">
               {letter.map((paragraph) => <p key={paragraph} data-reveal="rise">{paragraph}</p>)}
             </div>

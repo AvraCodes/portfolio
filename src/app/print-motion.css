@@ -1,0 +1,26 @@
+/* A short gesture per illustration, shared by the index and full-size prints. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.contents__list a:is(:hover, :focus-visible), [data-exhibit]) [data-print] {
+    --gesture: 1.25s var(--ease-io) both;
+  }
+  [data-print="zoya"] [data-voice] { animation: reply var(--gesture); }
+  [data-print="alvyn"] [data-line] { animation: plot var(--gesture); }
+  [data-print="alvyn"] [data-line]:nth-child(3n) { animation-delay: .12s; }
+  [data-print="adrian"] [data-iris] { animation: glance var(--gesture); }
+  [data-print="coco"] [data-lift] { animation: open-letter var(--gesture); }
+  [data-print="skynet"] [data-dial] { transform-origin: center; animation: compass var(--gesture); }
+  [data-print="job-queue"] [data-step] { animation: dequeue var(--gesture); }
+  [data-print="job-queue"] [data-step]:nth-child(2) { animation-delay: .07s; }
+  [data-print="job-queue"] [data-step]:nth-child(3) { animation-delay: .14s; }
+  [data-print="job-queue"] [data-step]:nth-child(4) { animation-delay: .21s; }
+  [data-print="job-queue"] [data-step]:nth-child(5) { animation-delay: .28s; }
+  [data-print="job-queue"] [data-step]:nth-child(n+6) { animation-delay: .35s; }
+  [data-print="brewweb"] [data-lift] { animation: sunset var(--gesture); }
+}
+@keyframes reply { 35% { translate: -24px 18px; } 70% { translate: 8px -8px; } }
+@keyframes plot { 0% { stroke-dasharray: 900; stroke-dashoffset: 900; } 100% { stroke-dasharray: 900; stroke-dashoffset: 0; } }
+@keyframes glance { 32% { translate: -42px; } 69% { translate: 42px; } }
+@keyframes open-letter { 45% { translate: 0 -64px; } }
+@keyframes compass { 55% { rotate: 105deg; } }
+@keyframes dequeue { 45% { translate: 44px -8px; } }
+@keyframes sunset { 40% { translate: 0 140px; } }
