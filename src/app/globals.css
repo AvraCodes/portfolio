@@ -477,6 +477,7 @@ html:has(.hdr.is-docked) .mast {
 }
 
 .cover-art :is(.waves, .ribbon) { overflow: visible; }
+.cover-art .monogram { font-family: var(--serif); }
 
 [data-edition="0"] .waves,
 [data-edition="1"] .monogram,
@@ -484,7 +485,7 @@ html:has(.hdr.is-docked) .mast {
 [data-edition="3"] .ribbon,
 [data-edition="4"] .arcade {
   visibility: visible;
-  opacity: .55; /* quiet ink, so the portrait and headline lead */
+  opacity: 1;
 }
 
 /* Paper in the shape of the portrait keeps the print behind it while the photo develops. */
@@ -515,7 +516,10 @@ html:has(.hdr.is-docked) .mast {
     stroke-dashoffset: calc(1 - var(--lead, 0));
     transition: stroke-dashoffset 0s 2.2s;
   }
-  .cover-art .waves--front path { stroke-dashoffset: calc(var(--tail, 0) - 1); }
+  .cover-art .from-right path { stroke-dashoffset: calc(var(--tail, 0) - 1); }
+  /* A and P are set from either side of the portrait. */
+  .monogram text { translate: -85px; opacity: 0; transition: translate 0s 2.2s, opacity 0s 2.2s; }
+  .monogram text:last-child { translate: 85px; }
   .orbit g {
     transform: rotate(-24deg) scale(.88);
     transform-origin: 320px 262px;
@@ -533,14 +537,13 @@ html:has(.hdr.is-docked) .mast {
       transition: stroke-dashoffset 2.8s var(--pen);
     }
   }
-  [data-edition="0"] .waves--front path { stroke-dashoffset: calc(-1 * var(--lead, 0)); }
-  /* The letters are drawn first, then shaded. */
-  [data-edition="1"] .monogram .outline path { transition-duration: 1.6s; }
-  [data-edition="1"] .monogram [clip-path] path { transition-duration: 1.8s; transition-delay: 1s; }
+  [data-edition="0"] .waves.from-right path,
+  [data-edition="3"] .ribbon.from-right path { stroke-dashoffset: calc(-1 * var(--lead, 0)); }
+  [data-edition="1"] .monogram text { translate: 0; opacity: 1; transition: translate .9s var(--ease-out), opacity .9s var(--ease-out); }
   [data-edition="2"] .orbit g { transform: none; transition: transform 2.8s var(--pen); }
   /* The first cover draws once as the page opens, then hands over to the transitions. */
   .waves path { animation: draw-wave 1.3s var(--pen) backwards; }
-  .waves--front path {
+  .waves.from-right path {
     animation-delay: .14s;
     animation-name: draw-return;
   }
@@ -565,7 +568,7 @@ html:has(.hdr.is-docked) .mast {
   }
   html.intro .cover-cutout img { animation: develop 2.71s var(--ease-out) both; }
   html.intro .waves path { animation-duration: 2.5s; }
-  html.intro .waves--front path { animation-delay: .25s; }
+  html.intro .waves.from-right path { animation-delay: .25s; }
 }
 
 @keyframes focus-in { from { transform: scale(1.09); } }
@@ -593,12 +596,6 @@ html:has(.hdr.is-docked) .mast {
   max-width: 37ch;
   text-wrap: pretty;
   margin-top: clamp(1rem, 2.5vh, 1.5rem);
-}
-
-.cover__avail {
-  margin-top: 0.75rem;
-  color: var(--graphite);
-  font-size: var(--t-small);
 }
 
 @media (max-width: 1023px), (orientation: portrait) {

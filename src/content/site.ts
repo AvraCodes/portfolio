@@ -30,7 +30,6 @@ export const hero = {
   headline: ["Data scientist", "& AI engineer"],
   standfirst:
     "I’m a data engineering intern at SteelEye and a data science student at IIT Madras.",
-  availability: "Available for internships and freelance work",
 };
 
 export type Plate = { src: string; w: number; h: number; alt: string };
