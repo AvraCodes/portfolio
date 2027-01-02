@@ -58,14 +58,6 @@ function Cover() {
             <p className="cover__avail intro-fade" style={{ "--d": 3 } as React.CSSProperties}>
               {hero.availability}
             </p>
-            <div className="cover__cta intro-fade" style={{ "--d": 4 } as React.CSSProperties}>
-              <a className="btn" href="#contents">
-                View projects
-              </a>
-              <a className="textlink" href={site.resume} target="_blank" rel="noopener">
-                Résumé
-              </a>
-            </div>
           </div>
         </div>
       </Edition>
