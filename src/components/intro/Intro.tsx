@@ -5,9 +5,7 @@ import { site } from "@/content/site";
 import { Figure, Line, Type } from "@/components/hero/Type";
 import { gsap } from "@/lib/motion";
 import { timecode } from "@/lib/timecode";
-
-const CUTS = { identity: 1.85, role: 3.6, exit: 5.6 };
-const chapters = ["01 / 08 — Hello", "02 / 08 — Identity", "03 / 08 — Role"];
+import { chapters, opening } from "./opening";
 
 const Guides = () => <><i className="guide h" /><i className="guide h" /><i className="guide v" /><i className="guide v" /></>;
 const name = <Line id="name" words={site.name.toUpperCase().split(" ")} />;
@@ -26,8 +24,7 @@ export function Intro() {
     scrollTo(0, 0); // the page may have moved before this script could catch the wheel
     const $ = gsap.utils.selector(intro);
     const [film] = $(".intro-film"), [box] = $(".intro-box"), [size] = $(".intro-box span");
-    const [clock] = $(".hud-foot > span"), [bar] = $(".hud-bar > span"), [chapter] = $(".intro-chapter");
-    const scenes = $(".intro-scene");
+    const [clock] = $(".hud-foot > span"), [bar] = $(".hud-bar > span");
 
     const seen = () => { try { localStorage.setItem("intro", "seen"); } catch { /* plays again next time */ } };
     const done = () => { seen(); delete html.dataset.intro; };
@@ -48,40 +45,14 @@ export function Intro() {
       .to(size, { autoAlpha: 0, duration: 0.2 }, 0.8)
       .to(box, { autoAlpha: 0, duration: 0.3, ease: "none" }, 1.25);
 
-    const show = (index: number) => () => {
-      scenes.forEach((scene, i) => { scene.style.visibility = i === index ? "inherit" : "hidden"; });
-      chapter.textContent = chapters[index];
-    };
-    const play = gsap.timeline({
-      paused: true,
-      onUpdate() {
-        const t = this.time();
-        clock.textContent = timecode(t);
-        bar.style.transform = `scaleX(${t / 18})`;
-        if (t > 2) seen();
-      },
-      onComplete: () => { exit.play(); },
+    const play = opening(intro);
+    play.eventCallback("onUpdate", () => {
+      const t = play.time();
+      clock.textContent = timecode(t);
+      bar.style.transform = `scaleX(${t / 18})`;
+      if (t > 2) seen();
     });
-    const hey = $(".intro-hey .letter");
-    play
-      .call(show(0), [], 0)
-      .from($(".intro-hello .guide.h"), { scaleX: 0, duration: 0.6, ease: "expo.out", stagger: 0.08 }, 0)
-      .from($(".intro-hello .guide.v"), { scaleY: 0, duration: 0.6, ease: "expo.out", stagger: 0.08 }, 0.05)
-      .from(hey, { yPercent: 105, duration: 0.5, ease: "expo.out", stagger: 0.09 }, 0.1)
-      .set(hey, { color: "var(--ink)", stagger: 0.16 }, 0.62)
-      .from($(".intro-hey i"), { scale: 0, duration: 0.3, ease: "back.out(3)" }, 1.15)
-      .call(show(1), [], CUTS.identity)
-      .from($(".intro-identity"), { clipPath: "inset(0% 0% 100% 0%)", duration: .55, ease: "power3.out" }, CUTS.identity)
-      .from($(".intro-identity .push"), { scale: 1.07, duration: 1.75, ease: "expo.out" }, CUTS.identity)
-      .call(show(2), [], CUTS.role)
-      .from($(".intro-role .push"), { scale: 1.3, duration: 1.2, ease: "expo.out" }, CUTS.role)
-      .from($(".intro-role .guide.h"), { scaleX: 0, duration: 0.5, ease: "expo.out", stagger: 0.06 }, CUTS.role + 0.1)
-      .from($(".intro-role .guide.v"), { scaleY: 0, duration: 0.5, ease: "expo.out", stagger: 0.06 }, CUTS.role + 0.1)
-      .set({}, {}, CUTS.exit);
-    // Both copies of a headline must move as one, or the inversion tears into colours.
-    for (const copy of $(".intro-role .hero-type")) {
-      play.from(copy.querySelectorAll(".letter"), { yPercent: 112, duration: 0.7, ease: "expo.out", stagger: 0.035 }, CUTS.role + 0.05);
-    }
+    play.eventCallback("onComplete", () => { exit.play(); });
 
     let live = true;
     const skip = () => {

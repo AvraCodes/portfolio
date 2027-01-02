@@ -6,7 +6,7 @@ import type { createSynth, Shot } from "./synth";
 // Off until the visitor turns it on. The choice lasts between visits, but browsers only allow sound after a click or a key.
 const KEY = "sound";
 const listeners = new Set<() => void>();
-let on: boolean | undefined, context: AudioContext | undefined, sleep = 0;
+let on: boolean | undefined, held = false, context: AudioContext | undefined, sleep = 0;
 let synth: ReturnType<typeof createSynth> | undefined, loading: Promise<ReturnType<typeof createSynth>> | undefined;
 
 function soundOn() {
@@ -20,7 +20,7 @@ function soundOn() {
 export async function wake() {
   clearTimeout(sleep);
   const ctx = (context ??= new AudioContext());
-  ctx.resume();
+  ctx[held ? "suspend" : "resume"]();
   loading ??= import("./synth").then(({ createSynth }) => (synth = createSynth(ctx)));
   try {
     const ready = await loading;
@@ -51,7 +51,10 @@ export const currentSynth = () => (on ? synth : undefined);
 export const play = (shot: Shot, x = innerWidth / 2) => currentSynth()?.play(shot, (x / innerWidth) * 2 - 1);
 
 /** Stops the sound in a hidden tab. */
-export const pause = (hidden: boolean) => { if (on) context?.[hidden ? "suspend" : "resume"](); };
+export const pause = (hidden: boolean) => { if (on) context?.[hidden || held ? "suspend" : "resume"](); };
+
+/** Keeps the site quiet while the film plays its own sound. */
+export const hold = (value: boolean) => { held = value; pause(document.hidden); };
 
 // The Back button can bring back a page from before the choice changed.
 const restored = ({ persisted }: PageTransitionEvent) => {

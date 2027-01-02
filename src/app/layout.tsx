@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Cursor } from "@/components/chrome/Cursor";
+import { Film } from "@/components/film/Film";
 import { Hud } from "@/components/chrome/Hud";
 import { Nav } from "@/components/chrome/Nav";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Hud />
         <Cursor />
+        <Film />
       </body>
     </html>
   );
