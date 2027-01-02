@@ -199,8 +199,8 @@ export function Motion({ dock = false }: { dock?: boolean }) {
       if (cover) {
         // Give the two wave layers different depths as the cover leaves the page.
         gsap.timeline({ scrollTrigger: { trigger: cover, start: "top 40%", end: "bottom top", scrub: true } })
-          .to(cover.querySelector(".waves:not(.waves--front)"), { yPercent: 16, ease: "none" }, 0)
-          .to(cover.querySelector(".waves--front"), { yPercent: -10, ease: "none" }, 0);
+          .to(cover.querySelector(".waves:not(.from-right)"), { yPercent: 16, ease: "none" }, 0)
+          .to(cover.querySelector(".waves.from-right"), { yPercent: -10, ease: "none" }, 0);
       }
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {

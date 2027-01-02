@@ -618,6 +618,12 @@ html:has(.hdr.is-docked) .mast {
   .cover-art .waves path:nth-child(odd) { stroke-width: 2.2; }
 }
 
+/* Beside the portrait on small laptops, slightly tighter text stays clear of Waves and Ribbon. */
+@media (min-width: 801px) and (max-width: 1280px) {
+  .cover__role { font-size: 5.5vw; }
+  .cover__stand { max-width: 30ch; }
+}
+
 @media (min-aspect-ratio: 2/1) and (min-width: 1024px) {
   .mast { font-size: min(30svh, calc((var(--vw, 1vw) * 100 - 2 * var(--m)) / var(--fit))); align-self: center; }
   .cover__intro { padding-block: 0.5rem 1rem; }
