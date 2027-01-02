@@ -14,7 +14,9 @@ export function InkFlow() {
     const sections = ["#brief", "#letter"].map(id => page.querySelector<HTMLElement>(id)!);
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const gradient = svg.querySelector("linearGradient")!;
-    const paths = Array.from(svg.querySelectorAll("path"));
+    const strands = Array.from(svg.querySelectorAll("path"));
+    let paths = strands;
+    let geometry = "";
     let stops: number[] = [];
     let lengths: number[][] = [];
 
@@ -35,12 +37,24 @@ export function InkFlow() {
       gradient.querySelector("stop[data-bank]")!.setAttribute("offset", String((shore-start)/(water-start-bank.height*.13)));
 
       // Allocate scroll distance to each crossing, independent of its physical width.
+      const phone = w < 768;
       const view = window.innerHeight;
       const bottom = document.documentElement.scrollHeight - view;
       const turn = Math.min(bottom - 150, shore - view * .86);
-      stops = [0, ...gaps.flatMap(({y}) => [y - view*.94, y - view*.46]), turn, bottom - 48];
+      const enter = phone ? .88 : .94;
+      const exit = phone ? .36 : .46;
+      stops = [0, ...gaps.flatMap(({y}) => [y - view*enter, y - view*exit]), turn, bottom - 48];
+
+      // Mobile toolbar changes affect the scroll range but rarely change the artwork.
+      const key = [w, margin, start, shore, water, ...gaps.flatMap(g => [g.y, g.height])].map(Math.round).join(",");
+      if (geometry === key) {
+        draw();
+        return;
+      }
+      geometry = key;
+      paths = phone ? strands.filter((_, i) => i % 2 === 0) : strands;
       lengths = paths.map((path, i) => {
-        const t = i / (strandCount - 1);
+        const t = i / (paths.length - 1);
         const offsets = [0];
         let side = w;
         let d = `M${side} ${start}`;
@@ -95,13 +109,17 @@ export function InkFlow() {
       const scroll = motion.matches ? Math.max(0, window.scrollY) : stops[last];
       let k = 1;
       while (k < last && scroll > stops[k]) k++;
-      const fraction = Math.min(1, (scroll-stops[k-1]) / Math.max(1, stops[k]-stops[k-1]));
+      const progress = Math.min(1, (scroll-stops[k-1]) / Math.max(1, stops[k]-stops[k-1]));
+      // Ease into the two broad horizontal sweeps without delaying a fast flick.
+      const fraction = paths.length < strandCount && (k === 2 || k === 4)
+        ? progress * progress * (3 - 2 * progress)
+        : progress;
       // Use the same measured shore after a resize or a project layout change.
       const ripples = k === last ? Math.max(0, (fraction - .4) / .6) : 0;
       river.style.setProperty("--ripples", String(ripples));
       paths.forEach((path, i) => {
         const row = lengths[i];
-        const stagger = 18 * Math.sin(Math.PI * fraction) * i/(strandCount - 1);
+        const stagger = Math.min(36, (row[k]-row[k-1])*.18) * Math.sin(Math.PI * fraction) * i/(paths.length - 1);
         const drawn = row[k-1] + fraction * (row[k]-row[k-1]) - stagger;
         path.style.strokeDashoffset = String(row[last]-drawn);
       });
