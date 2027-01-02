@@ -303,10 +303,6 @@ a:hover {
   }
 }
 
-@media (min-width: 768px) and (max-width: 960px) {
-  .hdr { grid-template-columns: auto 1fr auto; column-gap: 1.25rem; }
-}
-
 @media (max-width: 767px) {
   .hdr {
     grid-template-columns: auto 1fr;
@@ -323,9 +319,6 @@ a:hover {
 @media (max-width: 425px) {
   .wordmark span { display: none; }
   .wordmark { font-size: 1.4rem; }
-}
-@media (max-width: 374px) {
-  .hdr__nav > a:last-child { display: none; }
 }
 
 /* ==========================================================================
