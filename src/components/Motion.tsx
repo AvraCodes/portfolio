@@ -195,12 +195,12 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         });
       }
 
-      const cover = document.querySelector(".cover__portrait");
-      if (cover) {
-        // Give the two wave layers different depths as the cover leaves the page.
-        gsap.timeline({ scrollTrigger: { trigger: cover, start: "top 40%", end: "bottom top", scrub: true } })
-          .to(cover.querySelector(".waves:not(.waves--front)"), { yPercent: 16, ease: "none" }, 0)
-          .to(cover.querySelector(".waves--front"), { yPercent: -10, ease: "none" }, 0);
+      const waves = document.querySelector(".cover__body > .waves");
+      if (waves) {
+        gsap.to(waves, {
+          scaleY: 1.18, transformOrigin: "right bottom", ease: "none",
+          scrollTrigger: { trigger: ".cover__portrait", start: "top 40%", end: "bottom top", scrub: true },
+        });
       }
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
