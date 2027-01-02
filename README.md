@@ -23,6 +23,5 @@ npm run dev
 | `src/components` | one folder per section |
 | `src/content` | links, lists and longer copy; short headlines sit in their component |
 | `src/styles` | design tokens and one stylesheet per section |
-| `docs` | the redesign plan |
 
 <!-- last-updated: 2026-12-31T14:48:54Z -->

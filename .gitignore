@@ -42,9 +42,7 @@ next-env.d.ts
 /src/fonts/
 
 # local research and hand-off notes
-/docs/research/
-/docs/handoffs/
-/docs/RESUME.md
+/docs/
 
 # playwright
 /test-results/
