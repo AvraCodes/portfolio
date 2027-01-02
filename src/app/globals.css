@@ -384,6 +384,12 @@ html:has(.hdr.is-docked) .mast {
 }
 
 .edition__season { justify-self: end; }
+.edition__controls { display: flex; }
+.edition__rotation { width: 44px; justify-content: center; margin-right: -0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover__dateline .edition__rotation { display: none; }
+}
 
 .cover__dateline button,
 .work-index__head button {
@@ -475,8 +481,8 @@ html:has(.hdr.is-docked) .mast {
 @media (prefers-reduced-motion: no-preference) {
   .cover-art svg { animation: ink-in 0.85s var(--ease-out) both; }
   html.intro .edition[data-edition="0"] .waves { animation-duration: 1.45s; }
-  .cover__dateline button svg { transition: transform 0.4s var(--ease-out); }
-  .cover__dateline button:hover svg { transform: rotate(-12deg); }
+  .cover__dateline button:first-child svg { transition: transform 0.4s var(--ease-out); }
+  .cover__dateline button:first-child:hover svg { transform: rotate(-12deg); }
 }
 
 @keyframes ink-in {
