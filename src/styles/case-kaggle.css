@@ -1,0 +1,57 @@
+/* Comment Category Prediction: squares, dots, diamonds and triangles on a light ground */
+.decide, .sorted { --violet: #7654df; background: var(--figure); color: var(--ink); print-color-adjust: exact; }
+.decide { padding: clamp(16px, 2.6vw, 44px); }
+.decide-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(18px, 2vw, 34px); }
+.decide-says { font: 900 min(11vw, 23svh, 190px)/0.8 var(--sans); letter-spacing: -0.055em; text-transform: uppercase; }
+.decide-top > div { flex: 0 1 20em; }
+.decide-top > div > p { min-height: 4.2em; font-size: clamp(16px, 1.25vw, 21px); line-height: 1.4; text-wrap: pretty; }
+.decide-top button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid rgb(11 9 17 / 0.4); }
+.decide-top button i { position: relative; width: 30px; height: 16px; border: 1px solid currentColor; }
+.decide-top button i::before { content: ""; position: absolute; inset: 3px auto 3px 3px; width: 8px; background: currentColor; transition: transform 0.4s var(--out); }
+.decide-top button[aria-checked="true"] { background: var(--ink); color: var(--figure); }
+.decide-top button[aria-checked="true"] i::before { transform: translateX(12px); }
+.decide :is(button, input):focus-visible { outline-color: var(--ink); }
+.decide-rows { border-top: 1px solid rgb(11 9 17 / 0.8); }
+.decide-rows label { display: grid; grid-template-columns: 7.5em 1fr 15em; align-items: center; gap: 20px; min-height: clamp(54px, 9svh, 84px); border-bottom: 1px solid rgb(11 9 17 / 0.2); }
+.decide-rows span { font: 700 clamp(17px, 1.6vw, 28px)/1 var(--sans); letter-spacing: -0.02em; }
+.decide-rows output { text-align: right; letter-spacing: 0; white-space: nowrap; }
+.decide-rows output b { display: inline-block; min-width: 2.6ch; }
+.decide-rows [data-wins] :is(span, output b) { color: #5533c4; }
+.decide-rows input { --tone: rgb(11 9 17 / 0.78); width: 100%; height: 46px; margin: 0; appearance: none; cursor: ew-resize; touch-action: pan-y; background: linear-gradient(90deg, var(--tone) var(--at), rgb(11 9 17 / 0.1) 0) 50% / 100% 22px no-repeat; }
+.decide-rows [data-wins] input { --tone: var(--violet); }
+.decide-rows input::-webkit-slider-thumb { appearance: none; width: 14px; height: 38px; border: 0; border-radius: 0; background: var(--ink); }
+.decide-rows input::-moz-range-thumb { width: 14px; height: 38px; border: 0; border-radius: 0; background: var(--ink); }
+
+.sorted { margin: 0; padding: clamp(16px, 2.6vw, 44px); }
+.sorted > div { display: grid; grid-template-columns: 9em 1fr; align-items: center; gap: 20px; padding: clamp(10px, 1.1vw, 18px) 0; }
+.sorted > div + div { border-top: 1px solid rgb(11 9 17 / 0.2); }
+.sorted dt { font: 700 clamp(17px, 1.6vw, 28px)/1 var(--sans); letter-spacing: -0.02em; }
+.sorted dd { display: flex; align-items: center; gap: 16px; margin: 0; }
+.sorted dd i { --s: clamp(10px, 1.35vw, 24px); --number: max(104px, 12vw); flex: none; width: calc((100% - var(--number)) * var(--share)); height: calc(var(--s) * 4); }
+.sorted b { font: 900 clamp(22px, 2.9vw, 52px)/1 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.sorted [data-group="Normal"] i { background: conic-gradient(var(--ink) 25%, transparent 0) 0 0 / var(--s) var(--s); }
+.sorted [data-group="Hate"] i { background: radial-gradient(circle closest-side, var(--violet) 72%, transparent 78%) 0 0 / var(--s) var(--s); }
+.sorted [data-group="Offensive"] i { background: repeating-conic-gradient(from 45deg, #3a2f9c 0 25%, transparent 0 50%) 0 0 / var(--s) var(--s); }
+.sorted [data-group="Threat"] i { background: repeating-linear-gradient(-45deg, #b3263f 0 4px, transparent 4px 8px); }
+
+@media (max-width: 760px) {
+  .decide, .sorted { margin-inline: calc(var(--margin) * -1); padding: 20px var(--margin); }
+  .decide-top { display: grid; gap: 16px; }
+  .decide-says { font-size: 17vw; }
+  .decide-top > div > p { min-height: 2.8em; margin-bottom: 10px; }
+  .decide-rows label { grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0 6px; }
+  .decide-rows input { grid-area: 2 / 1 / auto / -1; }
+  .sorted > div { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-height: 520px) and (min-width: 600px) { .decide { padding: 16px; } .decide-says { font-size: 64px; } .decide-top { margin-bottom: 10px; } .decide-top > div > p { min-height: 2.8em; font-size: 14px; } .decide-rows label { min-height: 48px; } }
+
+/* The picture is light and the name is long, so the name sits below the picture instead of on it. */
+[data-case="comment-category-prediction"] .case-hero h1 { font-size: min(8.3vw, 17svh, 170px); }
+[data-case="comment-category-prediction"] .case-media { bottom: calc(clamp(56px, 14.5svh, 150px) + min(14vw, 28.6svh, 286px) + 14px); mask-image: linear-gradient(#000 78%, transparent); }
+[data-case="comment-category-prediction"] .case-caption { bottom: auto; top: calc(var(--frame) + 84px); }
+[data-case="comment-category-prediction"] .case-close { box-shadow: 0 0 0 1px var(--ink); }
+@media (max-width: 760px) {
+  [data-case="comment-category-prediction"] .case-hero h1 { font-size: 14.6vw; }
+  [data-case="comment-category-prediction"] .case-media { bottom: auto; mask-image: linear-gradient(transparent, #000 12%, #000 75%, transparent); }
+  [data-case="comment-category-prediction"] .case-caption { top: 84px; }
+}

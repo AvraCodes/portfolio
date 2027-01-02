@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { Case, Figure } from "@/components/case/Case";
 import { Trail } from "@/components/case/adrian/Trail";
 import { Steps } from "@/components/case/coco/Steps";
+import { Sorted } from "@/components/case/kaggle/Sorted";
 import { Rights } from "@/components/case/skynet/Rights";
-import { Board, Bounce, Inbox, Mouse, Resize, Shop, Split } from "@/components/case/toys";
+import { Board, Bounce, Decide, Inbox, Mouse, Pace, Resize, Shop, Split } from "@/components/case/toys";
+import { Flow } from "@/components/case/zoya/Flow";
 import { cases } from "@/content/cases";
 import { number, projects, type Slug } from "@/content/projects";
 import { site } from "@/content/site";
@@ -15,6 +17,14 @@ const fig = (slug: Slug, n: number) => `${number(projects.findIndex((project) =>
 
 // What sits between the three texts of each case.
 const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
+  zoya: [
+    <Figure key="1" id={fig("zoya", 1)} title="Listen first, ask later" note="Change how much you write"><Pace /></Figure>,
+    <Figure key="2" id={fig("zoya", 2)} title="Behind one reply" note="What is built and what isn’t"><Flow /></Figure>,
+  ],
+  "comment-category-prediction": [
+    <Figure key="1" id={fig("comment-category-prediction", 1)} title="Four scores, one answer" note="Real thresholds, invented scores"><Decide /></Figure>,
+    <Figure key="2" id={fig("comment-category-prediction", 2)} title="102,000 comments, sorted" note="Counted from the submission file"><Sorted /></Figure>,
+  ],
   adrian: [
     <Figure key="1" id={fig("adrian", 1)} title="Fix the bad shop" note="A test shop with planted faults"><Shop /></Figure>,
     <Figure key="2" id={fig("adrian", 2)} title="From a ticked box to a finding" note="Check C04 on the sign-up page"><Trail /></Figure>,

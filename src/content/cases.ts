@@ -3,7 +3,8 @@ import type { Slug } from "./projects";
 export type Case = {
   lede: string;
   facts: [label: string, value: string][];
-  link: { name: string; href: string };
+  /** Left out when the code is private. */
+  link?: { name: string; href: string };
   goal: string;
   challenge: string;
   result: string;
@@ -12,6 +13,33 @@ export type Case = {
 };
 
 export const cases: Partial<Record<Slug, Case>> = {
+  zoya: {
+    lede: "Zoya is a chat assistant for mental health support. It gets to know how a person writes, then works standard screening questions into the conversation. It is still a prototype.",
+    facts: [
+      ["Type", "Chat assistant, prototype"],
+      ["Built with", "FastAPI, Next.js, Qwen, ChromaDB"],
+      ["Team", "Nomesh Singh and me"],
+      ["My part", "Conversation flow, backend and model"],
+      ["Status", "In development, not for real use yet"],
+    ],
+    goal: "Two standard forms, PHQ-9 and GAD-7, ask sixteen questions about mood and worry. On paper they come one after another. We wanted a chat that asks the same things one at a time, without feeling like a form.",
+    challenge: "Asking too early feels like an exam, so Zoya waits. It listens for 500 words or thirty minutes, whichever comes first. After that, every third message brings one question. The language model is Qwen3-4B, and we host it ourselves instead of calling an outside service.",
+    result: "The conversation flow, the model and the chat page are built. Two parts aren’t ready. The safety check is a placeholder, and the library of research papers isn’t connected to the chat. Nobody should rely on Zoya until both are done and tested. It doesn’t diagnose anyone.",
+  },
+  "comment-category-prediction": {
+    lede: "This model reads an online comment and puts it in one of four groups: normal, hate, offensive or threat. I built it for a Kaggle competition.",
+    facts: [
+      ["Type", "Kaggle competition"],
+      ["Built with", "Python, scikit-learn, LightGBM"],
+      ["Reads", "Words, letter patterns and votes"],
+      ["Model", "2,500 small decision trees"],
+      ["Result", "90% precision"],
+    ],
+    link: { name: "Source code", href: "https://github.com/AvraCodes/MLP-proj" },
+    goal: "The four groups are far from equal in size. Most comments are normal and few are threats. A lazy model can ignore threats and still be right most of the time. So the competition gives every group the same weight in the final score.",
+    challenge: "The small groups needed help twice. In training, one threat counts as much as sixty normal comments. After training, each score is divided by its group’s own threshold, so a close second can still win. I tuned those thresholds on comments the model hadn’t trained on.",
+    result: "I trained the final model on every labelled comment and used it to sort 102,000 new ones. It reached 90% precision. None of the comments are shown here, because many of them were written to hurt someone.",
+  },
   adrian: {
     lede: "Adrian opens a website in a real browser and looks for places where it falls short of India’s privacy law. Each finding shows the evidence and how to fix it.",
     facts: [

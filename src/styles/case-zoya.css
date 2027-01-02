@@ -1,0 +1,48 @@
+/* Zoya: one thread per message */
+.pace, .flow { --coral: #ffab8f; --rose: #ff7a9c; }
+.pace-top { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 30px; }
+.pace-says { max-width: 9em; font: 900 min(6.4vw, 112px)/0.88 var(--sans); letter-spacing: -0.045em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.pace-top p + p { max-width: 21em; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.4; text-wrap: pretty; }
+.pace-chart { display: flex; align-items: center; height: min(38svh, 28vw); padding-inline: 2%; border: 1px solid var(--line); background: radial-gradient(90% 120% at 60% 50%, #3b2440, #190f22); }
+.pace-chart i { flex: 1; height: 22%; background: linear-gradient(var(--tone), var(--tone)) 50% / 2px 100% no-repeat; print-color-adjust: exact; }
+[data-motion="on"] .pace-chart i { transition: height 0.5s var(--out); }
+.pace [data-kind="listen"] { --tone: rgb(180 161 251 / 0.75); }
+.pace [data-kind="talk"] { --tone: rgb(237 236 241 / 0.42); }
+.pace [data-kind="mood"] { --tone: var(--coral); }
+.pace [data-kind="worry"] { --tone: var(--rose); }
+.pace-chart [data-kind="listen"] { height: 12%; }
+.pace-chart :is([data-kind="mood"], [data-kind="worry"]) { height: 78%; background-size: 3px 100%; }
+.pace-key { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; color: var(--mute); }
+.pace-key [data-kind]::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 10px; vertical-align: middle; background: var(--tone); print-color-adjust: exact; }
+.pace-key span:last-child { margin-left: auto; color: var(--canvas); }
+.pace-set { display: flex; align-items: center; gap: 24px; margin-top: 14px; }
+.pace-set input { flex: 1; min-width: 0; height: 46px; margin: 0; appearance: none; background: linear-gradient(var(--line), var(--line)) 50% / 100% 1px no-repeat; cursor: ew-resize; touch-action: pan-y; }
+.pace-set input::-webkit-slider-thumb { appearance: none; width: 18px; height: 40px; border: 0; border-radius: 0; background: var(--coral); }
+.pace-set input::-moz-range-thumb { width: 18px; height: 40px; border: 0; border-radius: 0; background: var(--coral); }
+.pace-set output { min-width: 3ch; text-align: right; color: var(--coral); }
+
+/* Zoya: behind one reply */
+.flow { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.flow li { display: grid; grid-template-columns: 7.5vw 1fr 1.25fr 13em; align-items: center; gap: 16px; padding: clamp(14px, 1.35vw, 24px) 0; border-bottom: 1px solid var(--line); }
+.flow li > span { color: var(--coral); }
+.flow b { font: 900 clamp(22px, 2.9vw, 52px)/1 var(--sans); letter-spacing: -0.035em; text-transform: uppercase; }
+.flow p { font-size: clamp(15px, 1.15vw, 19px); line-height: 1.4; color: rgb(237 236 241 / 0.8); text-wrap: pretty; }
+.flow em { justify-self: end; padding: 6px 10px; border: 1px dashed rgb(237 236 241 / 0.45); font-style: normal; }
+.flow [data-built] em { border: 1px solid var(--coral); background: var(--coral); color: var(--ink); print-color-adjust: exact; }
+.flow li:not([data-built]) b { color: transparent; -webkit-text-stroke: 1px rgb(237 236 241 / 0.7); }
+
+@media (max-width: 760px) {
+  .pace-top { display: grid; gap: 14px; margin-bottom: 20px; }
+  .pace-says { max-width: none; font-size: 11.4vw; }
+  .pace-chart { height: 200px; }
+  .pace-chart i { background-size: 1px 100%; }
+  .pace-chart :is([data-kind="mood"], [data-kind="worry"]) { background-size: 2px 100%; }
+  .pace-key { gap: 6px 18px; }
+  .pace-key span:last-child { margin-left: 0; }
+  .pace-set { flex-wrap: wrap; gap: 0 12px; }
+  .pace-set input { order: 3; flex-basis: 100%; }
+  .pace-set output { margin-left: auto; }
+  .flow li { grid-template-columns: 2.4em 1fr auto; gap: 8px 10px; }
+  .flow p { grid-area: 2 / 2 / auto / -1; }
+}
+@media (max-height: 520px) and (min-width: 600px) { .pace-says { font-size: 40px; } .pace-top { margin-bottom: 14px; } .pace-top p + p { font-size: 15px; } .pace-chart { height: 130px; } }

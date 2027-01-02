@@ -11,3 +11,5 @@ export const Board = dynamic(() => import("./skynet/Board").then((m) => m.Board)
 export const Mouse = dynamic(() => import("./sidestep/Mouse").then((m) => m.Mouse));
 export const Bounce = dynamic(() => import("./sidestep/Bounce").then((m) => m.Bounce));
 export const Shop = dynamic(() => import("./adrian/Shop").then((m) => m.Shop));
+export const Pace = dynamic(() => import("./zoya/Pace").then((m) => m.Pace));
+export const Decide = dynamic(() => import("./kaggle/Decide").then((m) => m.Decide));

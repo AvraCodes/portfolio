@@ -20,6 +20,8 @@ import "@/styles/case-brewweb.css";
 import "@/styles/case-skynet.css";
 import "@/styles/case-sidestep.css";
 import "@/styles/case-adrian.css";
+import "@/styles/case-zoya.css";
+import "@/styles/case-kaggle.css";
 import "@/styles/about.css";
 import "@/styles/contact.css";
 
