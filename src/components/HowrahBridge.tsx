@@ -16,7 +16,7 @@ function Bank() {
         <path d="M0 164H700M0 169H700M0 172H700" />
         <path d="M180 172v22m16-22v22m168-22v22m20-22v22" strokeWidth="5" />
         <g transform="translate(188 0)">
-          <path data-truss="" pathLength="1" d={truss} strokeWidth="1.4" />
+          <path d={truss} strokeWidth="1.4" />
           <path d="M192 21v143M182 164l10-143 10 143M0 120v44" strokeWidth="3" />
         </g>
       </g>
