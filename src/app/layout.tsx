@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Jost } from "next/font/google";
-import { site } from "@/content/site";
+import { shareImage, site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "lenis/dist/lenis.css";
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | ${site.role}`, template: `%s | ${site.name}` },
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN", url: "/" },
-  twitter: { card: "summary_large_image" },
+  openGraph: { images: [shareImage], type: "website", siteName: site.name, locale: "en_IN", url: "/" },
+  twitter: { card: "summary_large_image", images: [shareImage] },
 };
 
 export const viewport: Viewport = { themeColor: "#f4f3ef" };

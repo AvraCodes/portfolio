@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { projects, site } from "@/content/site";
+import { projects, shareImage, site } from "@/content/site";
 import { Correspondence } from "@/components/Correspondence";
 import { Motion } from "@/components/Motion";
 import { PageTransition } from "@/components/PageTransition";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.title,
     description: p.deck,
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${p.title} | ${site.name}`, description: p.deck, url: `/work/${p.slug}` },
+    openGraph: { images: [shareImage], title: `${p.title} | ${site.name}`, description: p.deck, url: `/work/${p.slug}` },
   };
 }
 
