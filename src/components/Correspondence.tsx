@@ -1,3 +1,5 @@
+import { HowrahBridge } from "./HowrahBridge";
+import { KolkataTime } from "./KolkataTime";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { CopyEmail } from "./CopyEmail";
@@ -6,7 +8,10 @@ export function Correspondence() {
   const [user, domain] = site.email.split("@");
   return (
     <footer className="corr" id="contact" data-head="Contact" data-dark="">
-      <h2 className="corr__kicker">Contact</h2>
+      <div className="corr__kicker">
+        <h2>Contact</h2>
+        <KolkataTime />
+      </div>
       <a className="corr__email" href={`mailto:${site.email}`}>
         {user}
         <wbr />@{domain}
@@ -23,6 +28,7 @@ export function Correspondence() {
           LinkedIn
         </a>
       </div>
+      <HowrahBridge />
       <div className="colophon">
         <p>© {new Date().getFullYear()} {site.name}</p>
         <p>
