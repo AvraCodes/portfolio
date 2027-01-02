@@ -9,6 +9,15 @@ import type { RunningHead } from "./Header";
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 const MOTION = "(prefers-reduced-motion: no-preference)";
+const PHONE = "(max-width: 767px)";
+
+// Browser Back returns to a page that was already read: show it as it was left, without replaying entrances.
+let shownPath = "";
+let returning = false;
+let slide = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("popstate", () => { returning = location.pathname !== shownPath; });
+}
 
 // One component per page wires every scroll effect from data attributes in the server-rendered markup:
 //   data-head="Name" [data-dark]   running head + header colour while the section is under the header
@@ -21,6 +30,11 @@ export function Motion({ dock = false }: { dock?: boolean }) {
   useGSAP(() => {
     const hdr = document.querySelector<HTMLElement>(".hdr");
     const hdrH = () => hdr?.offsetHeight ?? 56;
+    const seen = returning;
+    returning = false;
+    shownPath = location.pathname;
+    const features = document.querySelector<HTMLElement>(".features");
+    if (seen && features) features.scrollTo({ left: slide, behavior: "instant" });
 
     // Running head: whichever section sits under the header names the page.
     gsap.utils.toArray<HTMLElement>("[data-head]").forEach((el) => {
@@ -43,7 +57,12 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
     const mm = gsap.matchMedia();
 
-    mm.add(MOTION, () => {
+    if (!seen) mm.add(MOTION, () => {
+      // A flick outruns a slow reveal, so phones start sooner and finish faster.
+      const phone = window.matchMedia(PHONE).matches;
+      const pace = phone ? 0.6 : 1;
+      const from = (start: number) => `top ${phone ? 98 : start}%`;
+
       gsap.utils.toArray<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
         SplitText.create(el, {
           type: "lines",
@@ -52,10 +71,10 @@ export function Motion({ dock = false }: { dock?: boolean }) {
           onSplit: (self) =>
             gsap.from(self.lines, {
               yPercent: 110,
-              duration: 1,
+              duration: pace,
               ease: "expo.out",
-              stagger: 0.08,
-              scrollTrigger: { trigger: el, start: "top 88%", once: true },
+              stagger: 0.08 * pace,
+              scrollTrigger: { trigger: el, start: from(88), once: true },
             }),
         });
       });
@@ -64,16 +83,16 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         gsap.from(el, {
           y: 24,
           autoAlpha: 0,
-          duration: 0.9,
+          duration: 0.9 * pace,
           ease: "expo.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          scrollTrigger: { trigger: el, start: from(90), once: true },
         });
       });
 
       gsap.utils.toArray<HTMLElement>(".sec__title, .case__label").forEach((el) => {
         gsap.from(el, {
-          clipPath: "inset(0 100% 0 0)", duration: 0.85, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+          clipPath: "inset(0 100% 0 0)", duration: 0.85 * pace, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: from(92), once: true },
         });
       });
 
@@ -83,14 +102,6 @@ export function Motion({ dock = false }: { dock?: boolean }) {
           y: 9, opacity: 0, stagger: 0.009, duration: 0.45,
           scrollTrigger: { trigger: calendar, start: "top 80%", once: true },
         });
-      }
-
-      const cover = document.querySelector(".cover__portrait");
-      if (cover) {
-        // Give the two wave layers different depths as the cover leaves the page.
-        gsap.timeline({ scrollTrigger: { trigger: cover, start: "top 40%", end: "bottom top", scrub: true } })
-          .to(cover.querySelector(".waves:not(.waves--front)"), { yPercent: 16, ease: "none" }, 0)
-          .to(cover.querySelector(".waves--front"), { yPercent: -10, ease: "none" }, 0);
       }
 
       const mark = document.querySelector(".about__mark path");
@@ -124,6 +135,8 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
       // The print assembles once, with no pointer tracking or idle loop.
       gsap.utils.toArray<HTMLElement>(".project-print").forEach((print) => {
+        // On phones the feature prints swipe sideways and play their gesture instead (below).
+        if (phone && features?.contains(print)) return;
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: print, start: "top 87%", once: true },
           defaults: { duration: 1, ease: "power3.out" },
@@ -152,6 +165,17 @@ export function Motion({ dock = false }: { dock?: boolean }) {
           )
           .from(img, { scale: 1.2, duration: 1.5, ease: "expo.out" }, 0.1);
       });
+    });
+
+    // Effects tied to the scroll position run on every visit.
+    mm.add(MOTION, () => {
+      const cover = document.querySelector(".cover__portrait");
+      if (cover) {
+        // Give the two wave layers different depths as the cover leaves the page.
+        gsap.timeline({ scrollTrigger: { trigger: cover, start: "top 40%", end: "bottom top", scrub: true } })
+          .to(cover.querySelector(".waves:not(.waves--front)"), { yPercent: 16, ease: "none" }, 0)
+          .to(cover.querySelector(".waves--front"), { yPercent: -10, ease: "none" }, 0);
+      }
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         gsap.fromTo(
@@ -164,6 +188,15 @@ export function Motion({ dock = false }: { dock?: boolean }) {
           },
         );
       });
+    });
+
+    // Touch has no hover, so each print plays its gesture (print-motion.css) as it scrolls or swipes into view.
+    mm.add(`${MOTION} and ${PHONE}`, () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.target.toggleAttribute("data-exhibit", e.isIntersecting));
+      }, { threshold: 0.6 });
+      document.querySelectorAll(".spread, .contents__list li").forEach((el) => observer.observe(el));
+      return () => observer.disconnect();
     });
 
     // Feature spreads stack: the outgoing spread recedes and dims as the next one slides over it.
@@ -224,6 +257,7 @@ export function Motion({ dock = false }: { dock?: boolean }) {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => {
+      slide = features?.scrollLeft ?? slide;
       ScrollTrigger.removeEventListener("refreshInit", unstick);
       ScrollTrigger.removeEventListener("refresh", restick);
       restick();

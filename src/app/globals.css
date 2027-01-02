@@ -1063,6 +1063,29 @@ html.measuring .spread {
   }
 }
 
+/* Phones: one swipeable row instead of seven screens, with the next feature peeking in. */
+@media (max-width: 767px) {
+  .sec { padding-block: 3rem 1.5rem; }
+  .features {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .features::-webkit-scrollbar { display: none; }
+  .spread {
+    flex: 0 0 90%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .spread:last-child { flex-basis: 100%; }
+  .spread__in { align-content: start; row-gap: 1rem; padding-bottom: 1.5rem; }
+  .spread__text { gap: 1rem; }
+  .spread .project-print svg { max-height: 29svh; }
+  .spread:not(:last-child) .spread__nav a:last-child { rotate: -90deg; }
+}
+
 /* ==========================================================================
    Plates (screenshots art-directed as photography) and the diagram
    ========================================================================== */
@@ -1672,6 +1695,24 @@ html.js [data-develop]:not(.is-dev) img {
   from {
     opacity: 0;
     transform: translateY(-32px);
+  }
+}
+
+/* Stacked layouts: the case artwork sits below the fold, so a morph would drag it across the text.
+   Keep the artwork in its page, and let the old page leave before the new one arrives. */
+@media (max-width: 1023px) {
+  .spread__plate > *,
+  .case__cover > * {
+    view-transition-name: none !important;
+  }
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation: 0.16s ease-in both vt-out;
+  }
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    animation-duration: 0.45s;
+    animation-delay: 0.16s;
   }
 }
 
