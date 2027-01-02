@@ -21,12 +21,14 @@ test("the film loads only when opened, plays the right cut and gives the page ba
   expect(await video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
   await expect(isMobile ? page.getByRole("button", { name: "Menu" }) : link).toBeFocused();
 
-  // At the end it closes by itself.
+  // At the end it closes by itself, and leaves full screen if the visitor chose that.
   if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
   await link.click();
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0.1);
+  await video.evaluate((el: HTMLVideoElement) => el.requestFullscreen());
   await video.evaluate((el: HTMLVideoElement) => { el.currentTime = el.duration - 0.2; });
   await expect(player).toBeHidden();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
 });
 
 test("the site stays quiet under the film, and its sound returns afterwards", async ({ page, isMobile }) => {

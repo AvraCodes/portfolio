@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, redesign]
   push:
-    branches: [redesign] # what was merged, not only what was proposed
+    branches: [main, redesign] # what was merged, not only what was proposed
 
 permissions:
   contents: read
