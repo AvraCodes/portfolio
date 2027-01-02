@@ -55,9 +55,6 @@ function Cover() {
             <p className="cover__stand intro-fade" style={{ "--d": 2 } as React.CSSProperties}>
               {hero.standfirst}
             </p>
-            <p className="cover__avail intro-fade" style={{ "--d": 3 } as React.CSSProperties}>
-              {hero.availability}
-            </p>
           </div>
         </div>
       </Edition>
