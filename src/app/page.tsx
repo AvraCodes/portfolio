@@ -47,8 +47,8 @@ function Cover() {
         <div className="cover__body">
           <CoverPortrait />
           <div className="cover__intro">
-            <p className="cover__role intro-fade" style={{ "--d": 1 } as React.CSSProperties}>
-              {hero.headline[0]} <em>{hero.headline[1]}</em>
+            <p className="cover__role">
+              <span>{hero.headline[0]}</span> <em>{hero.headline[1]}</em>
             </p>
             <p className="cover__stand intro-fade" style={{ "--d": 2 } as React.CSSProperties}>
               {hero.standfirst}
