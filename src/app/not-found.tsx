@@ -10,6 +10,7 @@ export default function NotFound() {
         404
       </p>
       <h1 className="nf__title">This page isn’t in the issue.</h1>
+      <p>It may have gone outside to touch some grass.</p>
       <p className="nf__links">
         <Link className="btn" href="/">
           Back to the cover

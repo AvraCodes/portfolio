@@ -60,6 +60,7 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
   const [selection, select] = useState<number | null>(null);
   const [recent, setRecent] = useState(false);
   const [weekly, setWeekly] = useState(false);
+  const [grass, setGrass] = useState(false);
   useEffect(() => { ScrollTrigger.refresh(); }, [recent, weekly]);
   const graph = useRef<HTMLDivElement>(null);
   const firstWeek = recent ? Math.ceil(counts.length / 7) - 13 : 0;
@@ -81,6 +82,9 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
   const description = `${period}, ${series[position]} contribution${series[position] === 1 ? "" : "s"}`;
   const maximum = Math.max(...series);
   const peak = min + series.indexOf(maximum) * stride;
+  const remark = selected === null ? ""
+    : series[position] === 0 ? "I was outside. Allegedly."
+    : series[position] === maximum ? "Please check on me." : "";
   const total = weeks.reduce((sum, count) => sum + count, 0);
   const horizontal = weekly ? 1 : 7;
   const steps: Record<string, number> = { ArrowLeft: -horizontal, ArrowRight: horizontal, ArrowUp: -1, ArrowDown: 1 };
@@ -91,6 +95,10 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
         <h2 id="github-title"><em>{total.toLocaleString("en-US")}</em> GitHub contributions</h2>
         <a href={profile} target="_blank" rel="noopener">@{username}</a>
       </header>
+      <p className={styles.confession} aria-live="polite">
+        {grass ? "Much better. Nobody committed anything. " : "I’m not proud of this number. I need to "}
+        <button type="button" className="linkbtn" onClick={() => setGrass(!grass)}>{grass ? "Back to work" : "touch some grass"}</button>.
+      </p>
       <div className={styles.tools}>
         <div role="group" aria-label="Contribution range">
           {[false, true].map(short => <button key={String(short)} aria-pressed={recent === short}
@@ -100,7 +108,7 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
         <button onClick={() => { graph.current?.focus({ preventScroll: true }); setSelected(peak); }}>Peak {weekly ? "week" : "day"}</button>
         <small>{status}</small>
       </div>
-      <div ref={graph} className={styles.graph} data-recent={recent} data-weekly={weekly} role="slider" tabIndex={0} aria-label={weekly ? "Contributions by week" : "Contributions by date"}
+      <div ref={graph} className={styles.graph} data-recent={recent} data-weekly={weekly} data-grass={grass} role="slider" tabIndex={0} aria-label={weekly ? "Contributions by week" : "Contributions by date"}
         aria-valuemin={0} aria-valuemax={series.length - 1} aria-valuenow={position} aria-valuetext={description}
         onFocus={() => setSelected(day)}
         onBlur={() => setSelected(null)}
@@ -124,7 +132,7 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
           const first = week * 7;
           const sunday = date(first);
           return (
-            <div className={styles.week} key={week} data-week="" aria-hidden="true">
+            <div className={styles.week} key={week} data-week="" aria-hidden="true" style={{ "--i": column } as React.CSSProperties}>
               <span>{sunday.getUTCDate() <= 7 && week < 51 ? monthFormat.format(sunday) : ""}</span>
               {weekly ? (
                 <div className={styles.bar} data-index={first} data-selected={(selected !== null && day === first) || undefined}>
@@ -140,6 +148,7 @@ export function ContributionCalendar({ profile, username, ...initial }: Props) {
       </div>
       <div className={styles.caption}>
         <span>{selected === null ? `${dateFormat.format(date(min))} – ${dateFormat.format(date(last))}` : description}</span>
+        <em>{remark}</em>
       </div>
     </section>
   );

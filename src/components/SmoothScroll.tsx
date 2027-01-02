@@ -13,6 +13,8 @@ let lenis: Lenis | undefined;
 // Touch keeps native scrolling, and reduced motion keeps the browser's own scroll.
 export function SmoothScroll() {
   useEffect(() => {
+    console.log("%cThe Data Issue", "font: italic 28px Didot, serif; color: #c8102e", "\nReading the source? You need to touch some grass too.");
+
     const scrollToHash = (hash: string) => {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (!el) return false;

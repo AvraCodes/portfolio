@@ -109,7 +109,8 @@ export function Motion({ dock = false }: { dock?: boolean }) {
       const mark = document.querySelector(".about__mark path");
       if (mark) {
         gsap.fromTo(mark, { strokeDasharray: 1, strokeDashoffset: 1 }, {
-          strokeDashoffset: 0, duration: 1.65, ease: "power2.inOut",
+          // GSAP rounds px values, and a 0 to 1 dash has no whole steps to draw through.
+          strokeDashoffset: 0, autoRound: false, duration: 1.65, ease: "power2.inOut",
           scrollTrigger: { trigger: mark, start: "top 90%", once: true },
         });
       }
@@ -124,9 +125,7 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
       const river = document.querySelector(".corr__river");
       if (river) {
-        gsap.timeline({ scrollTrigger: { trigger: river, start: "top 95%" } })
-          .fromTo(river.querySelectorAll("[data-truss]"), { strokeDasharray: 1, strokeDashoffset: 1 },
-            { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
+        gsap.timeline({ scrollTrigger: { trigger: river, start: "top bottom" } })
           .from(river.querySelector("[data-birds]"), { x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out" }, 0)
           .from(river.querySelector("[data-reflection]"), { scaleX: .1, transformOrigin: "center", duration: 1.4 }, .3);
         gsap.from(river.querySelector("[data-ferry]"), {

@@ -26,6 +26,11 @@
 .heading a, .caption { font-size: var(--t-small); }
 .caption { color: var(--graphite); }
 
+.confession { margin-top: 1rem; }
+.confession button { font-size: inherit; padding-block: .6rem; margin-block: -.6rem; color: var(--red); }
+.caption { align-items: start; }
+.caption em { font-family: var(--serif); color: var(--red); min-height: 1.55em; }
+
 .graph {
   display: grid;
   grid-template-columns: repeat(53, minmax(0, 1fr));
@@ -49,13 +54,21 @@
   display: block;
   aspect-ratio: 1;
   padding: 7%;
-  background: var(--plate) content-box;
+  position: relative;
+}
+/* Drawn inside the day, so the whole square keeps its outline and pointer area in any shape. */
+.week i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: var(--day, var(--plate)) content-box;
 }
 
-.week [data-level="1"] { background-color: #e7c6c4; }
-.week [data-level="2"] { background-color: #da7578; }
-.week [data-level="3"] { background-color: var(--red); }
-.week [data-level="4"] { background-color: #60091d; }
+.week [data-level="1"] { --day: #e7c6c4; }
+.week [data-level="2"] { --day: #da7578; }
+.week [data-level="3"] { --day: var(--red); }
+.week [data-level="4"] { --day: #60091d; }
 .week [data-selected] { outline: 1px solid var(--ink); outline-offset: -1px; }
 
 @media (max-width: 767px) {
@@ -91,7 +104,7 @@
   .tools small { min-height: 1.5rem; width: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .week i { transition: background-color .55s; }
+  .week i::before { transition: background-color .55s; }
 }
 
 .graph[data-weekly="true"] {
@@ -121,3 +134,17 @@
   .bar b { animation: grow .75s var(--ease-out); transition: height .4s; }
 }
 @keyframes grow { from { transform: scaleY(0); } }
+
+/* "Touch some grass": every day grows from a square into a blade, left to right. */
+.week i::before, .bar b { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.graph[data-grass="true"] .bar b { clip-path: polygon(50% 0, 50% 0, 92% 100%, 8% 100%); }
+.graph[data-grass="true"] .week i::before { clip-path: polygon(50% 0, 50% 0, 92% 100%, 8% 100%); }
+.graph[data-grass="true"] [data-level="1"] { --day: #c3cfae; }
+.graph[data-grass="true"] [data-level="2"] { --day: #8fa86b; }
+.graph[data-grass="true"] [data-level="3"] { --day: #56773a; }
+.graph[data-grass="true"] [data-level="4"] { --day: #2b451d; }
+.graph[data-grass="true"] .bar:not([data-selected]) b { background: #56773a; }
+@media (prefers-reduced-motion: no-preference) {
+  .week i::before { transition: background-color .55s, clip-path .55s var(--ease-out); transition-delay: calc(var(--i) * 14ms); }
+  .bar b { transition: height .4s, clip-path .55s var(--ease-out) calc(var(--i) * 14ms); }
+}
