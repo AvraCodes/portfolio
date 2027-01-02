@@ -49,6 +49,20 @@ export const cases: Partial<Record<Slug, Case>> = {
     challenge: "Hiding a button in the browser isn’t a rule, because anyone can still call the API. So the server checks every request again: first the role, then the flight, then the aircraft. Fixing a defect doesn’t put the aircraft back in service either. Maintenance has to do that as its own step.",
     result: "A flight closes only after the chief instructor approves its training record, and only if no defect reported on that flight is still open. Every change of status goes into an audit log with the person who made it. Skynet is a demo with made-up flights. No flight school uses it.",
   },
+  sidestep: {
+    lede: "Sidestep is a small menu bar app for the Mac. It makes the two side buttons on my mouse work, and it makes the wheel scroll like a trackpad.",
+    facts: [
+      ["Type", "macOS app"],
+      ["Built with", "Swift, IOHIDManager"],
+      ["Made for", "The Kreo Chimera and its 2.4 GHz dongle"],
+      ["Privacy", "No network access and no analytics"],
+      ["Result", "Side buttons go Back and Forward"],
+    ],
+    link: { name: "Source code", href: "https://github.com/AvraCodes/Sidestep" },
+    goal: "I plugged in a new mouse and the side buttons did nothing. Not in Finder, not in Safari, not in Chrome. A remapping app couldn’t find them either. I wanted Back and Forward to work, and I wanted to know where the clicks were going.",
+    challenge: "The mouse tells macOS it has three buttons, then sends five button bits. macOS believes the first part and throws the last two bits away before any app sees them. Sidestep reads the raw reports itself. Then came the next problem: the switches bounce, so one click can arrive three or four times.",
+    result: "Both side buttons now work across apps. In one minute of normal use on my Mac, version 1.4.0 used 0.55 seconds of processor time and 9 MB of memory. It supports one mouse so far. Another mouse with the same fault needs its own profile.",
+  },
   brewweb: {
     lede: "BrewWeb is the web studio I founded. We design and build sites for clients. Here are three of them: a cafe, a dance academy and a growth consultancy.",
     facts: [

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Case, Figure } from "@/components/case/Case";
 import { Steps } from "@/components/case/coco/Steps";
 import { Rights } from "@/components/case/skynet/Rights";
-import { Board, Inbox, Resize, Split } from "@/components/case/toys";
+import { Board, Bounce, Inbox, Mouse, Resize, Split } from "@/components/case/toys";
 import { cases } from "@/content/cases";
 import { number, projects, type Slug } from "@/content/projects";
 import { site } from "@/content/site";
@@ -21,6 +21,10 @@ const figures: Partial<Record<Slug, [ReactNode, ReactNode]>> = {
   skynet: [
     <Figure key="1" id={fig("skynet", 1)} title="Try to fly it" note="The rules are real, the flight is not"><Board /></Figure>,
     <Figure key="2" id={fig("skynet", 2)} title="Who may do what" note="The server checks this on every request"><Rights /></Figure>,
+  ],
+  sidestep: [
+    <Figure key="1" id={fig("sidestep", 1)} title="The two missing bits" note="Press a mouse button"><Mouse /></Figure>,
+    <Figure key="2" id={fig("sidestep", 2)} title="One click, one Back" note="A made-up trace of a worn switch"><Bounce /></Figure>,
   ],
   brewweb: [
     <Figure key="1" id={fig("brewweb", 1)} title="Two clients, one frame" note="Drag the divider"><Split /></Figure>,
