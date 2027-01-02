@@ -533,9 +533,11 @@ html:has(.hdr.is-docked) .mast {
 
 @media (prefers-reduced-motion: no-preference) {
   html.intro .cover__portrait img {
-    animation: focus-in 1.55s var(--ease-out) both;
+    animation: focus-in 2.71s var(--ease-out) both;
     transform-origin: center bottom;
   }
+  html.intro [data-edition="0"] .waves path { animation-duration: 1.93s; }
+  html.intro [data-edition="0"] .waves--front path { animation-delay: .25s; }
 }
 
 @keyframes focus-in {
@@ -612,19 +614,19 @@ html:has(.hdr.is-docked) .mast {
 /* First visit: the masthead rises letter by letter, the rule draws, the rest follows. CSS only, so it starts at first paint. */
 @media (prefers-reduced-motion: no-preference) {
   html.intro .cover__role > * {
-    animation: headline-in .95s var(--ease-out) .48s both;
+    animation: headline-in 1.66s var(--ease-out) .84s both;
   }
-  html.intro .cover__role em { animation-delay: .65s; }
+  html.intro .cover__role em { animation-delay: 1.14s; }
   html.intro .mast__l {
-    animation: rise 1.15s var(--ease-out) both;
-    animation-delay: calc(var(--i) * 55ms + 120ms);
+    animation: rise 2.01s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 96ms + 210ms);
   }
   html.intro .cover__dateline {
-    animation: rule 1.2s var(--ease-io) 0.35s both;
+    animation: rule 2.1s var(--ease-io) 0.61s both;
   }
   html.intro .intro-fade:not(.cover__dateline) {
-    animation: fade-up 1s var(--ease-out) both;
-    animation-delay: calc(var(--d, 0) * 90ms + 750ms);
+    animation: fade-up 1.75s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0) * 158ms + 1313ms);
   }
 }
 
