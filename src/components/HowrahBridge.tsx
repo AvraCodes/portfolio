@@ -1,3 +1,7 @@
+"use client";
+
+import { useState, type MouseEvent } from "react";
+
 // One cantilever and half the suspended span, mirrored about the river centre.
 const heights = [120, 111, 99, 84, 67, 46, 22, 44, 62, 77, 89, 98, 104, 108, 110, 110, 110];
 const lowerChord = (i: number) => 133 - Math.max(0, 5 - Math.abs(i - 6)) * 4;
@@ -24,9 +28,23 @@ function Bank() {
   );
 }
 
+// Off one bank, back in from the other, and home.
+function sail(event: MouseEvent<SVGGElement>) {
+  event.stopPropagation();
+  const boat = event.currentTarget;
+  if (boat.getAnimations().length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  boat.animate([
+    { transform: "translateX(0)", easing: "ease-in" },
+    { transform: "translateX(900px)", offset: 0.55 },
+    { transform: "translateX(-620px)", offset: 0.55, easing: "ease-out" },
+    { transform: "translateX(0)" },
+  ], 7000);
+}
+
 export function HowrahBridge() {
+  const [flipped, setFlipped] = useState(false);
   return (
-    <svg className="corr__river" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <svg className="corr__river" data-flip={flipped} onClick={() => setFlipped(!flipped)} viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
       <circle cx="810" cy="95" r="80" fill="var(--red)" />
       <circle className="corr__shadow" cx="843" cy="70" r="74" fill="var(--ink)" />
       <g data-birds="" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -42,7 +60,12 @@ export function HowrahBridge() {
         ))}
       </g>
       <path data-reflection="" stroke="var(--red)" strokeWidth="3" d="M742 198h119m-108 6h95m-70 7h85m-105 7h76m-43 8h47m-58 10h29m-12 12h19" />
-      <path data-ferry="" fill="currentColor" d="M510 208q35 5 76-2l-12 9h-56Zm13 0 6-11h25l9 10Z" />
+      <g onClick={sail}>
+        <g data-ferry="">
+          <path fill="transparent" d="M480 180h136v56H480Z" />
+          <path fill="currentColor" d="M510 208q35 5 76-2l-12 9h-56Zm13 0 6-11h25l9 10Z" />
+        </g>
+      </g>
     </svg>
   );
 }

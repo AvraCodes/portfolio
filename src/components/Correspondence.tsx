@@ -32,6 +32,7 @@ export function Correspondence() {
       <HowrahBridge />
       <div className="colophon">
         <p>© {new Date().getFullYear()} {site.name}</p>
+        <p className="colophon__hint">Tap the sky, or the ferry.</p>
         <p>
           <Link href="/#cover" className="colophon__top">
             Back to top
