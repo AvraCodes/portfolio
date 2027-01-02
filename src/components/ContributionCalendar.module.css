@@ -1,0 +1,74 @@
+.heading, .caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+
+.heading {
+  border-top: 1px solid var(--ink);
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+.heading h2 {
+  font: 400 clamp(1.75rem, 3.2vw, 4rem)/1.15 var(--serif);
+  letter-spacing: -0.025em;
+}
+
+.heading em {
+  margin-right: 0.1em;
+  color: var(--red);
+  font-size: 1.65em;
+  font-variant-numeric: lining-nums;
+}
+
+.heading a, .caption { font-size: var(--t-small); }
+.caption { color: var(--graphite); }
+
+.graph {
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  margin-block: clamp(1.75rem, 3vw, 3.5rem) 1.25rem;
+  cursor: crosshair;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+}
+
+.week span {
+  color: var(--graphite);
+  font-size: var(--t-micro);
+  height: 2rem;
+  white-space: nowrap;
+}
+
+.week i {
+  display: block;
+  aspect-ratio: 1;
+  padding: 7%;
+  background: var(--plate) content-box;
+}
+
+.week [data-level="1"] { background-color: #e7c6c4; }
+.week [data-level="2"] { background-color: #da7578; }
+.week [data-level="3"] { background-color: var(--red); }
+.week [data-level="4"] { background-color: #60091d; }
+.week [data-selected] { outline: 1px solid var(--ink); outline-offset: -1px; }
+
+@media (max-width: 767px) {
+  .graph {
+    grid-template-columns: repeat(27, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+  .heading h2 { font-size: clamp(1.4rem, 6.5vw, 2rem); }
+  .heading em { display: block; font-size: 2.1em; }
+  .week span { height: 1.65rem; }
+  /* Leave space for month names at the fold and the right edge. */
+  .week:is(:nth-child(26), :nth-child(27), :nth-child(51)) span {
+    align-self: end;
+  }
+  .caption { flex-direction: column; gap: 0.25rem; }
+}

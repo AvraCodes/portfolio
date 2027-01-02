@@ -1,3 +1,4 @@
+import { GitHubActivity } from "@/components/GitHubActivity";
 import { CoverPortrait } from "@/components/CoverPortrait";
 import { Edition, WorkIndex } from "@/components/Edition";
 import Link from "next/link";
@@ -176,6 +177,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <GitHubActivity />
 
         <section className="sec" id="letter" data-head="About">
           <div className="about">
