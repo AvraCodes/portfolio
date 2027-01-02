@@ -1,14 +1,17 @@
 import Image from "next/image";
 
 // Keep the photograph between the two layers of the cover print.
+// Waves and Ribbon run past the 640-wide plate to both screen edges. To the left they taper to a
+// strand, Waves under the cover text and Ribbon over it. Each join keeps the direction of the original curve.
 export function CoverPortrait() {
   return (
     <div className="cover__portrait" aria-hidden="true">
       <div className="cover-art">
         <svg className="waves" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
           {Array.from({ length: 32 }, (_, i) => (
-            <path key={i} strokeWidth={1 + i / 14}
-              d={`M0 ${394 - i * 7} C148 ${426 - i * 13} 201 ${-110 + i * 10} 371 ${166 + i * 6} S558 ${260 - i * 9} 640 ${54 + i * 8}`} />
+            <path key={i} pathLength="1" strokeWidth={1 + i / 14}
+              d={`M-1400 ${518 - i * .3} H-760 C-600 ${518 - i * .3} -480 ${500 - i} -330 ${500 - i}
+                C-150 ${500 - i} ${i - 90} ${(374.5 - i * 3.13 - i * i * .0405).toFixed(1)} 0 ${394 - i * 7} C148 ${426 - i * 13} 201 ${-110 + i * 10} 371 ${166 + i * 6} S558 ${260 - i * 9} 640 ${54 + i * 8} C674 ${-31 + i * 15} 760 ${120 + i * 5} 1100 ${150 + i * 5}`} />
           ))}
         </svg>
         <svg className="monogram" viewBox="0 0 640 540" fill="var(--red)">
@@ -26,7 +29,7 @@ export function CoverPortrait() {
           ))}
         </svg>
         <svg className="ribbon" viewBox="0 0 640 540" fill="var(--red)">
-          <path d="M0 80Q320 450 640 80V262Q320 536 0 262Z" />
+          <path d="M-1400 0H-760C-600 0 -500 2 -330 2C-130 2 -65 5 0 80Q320 450 640 80C705 5 740 8 820 8H1100V60H900C800 60 750 168 640 262Q320 536 0 262C-110 168 -90 12 -330 12C-500 12 -600 4 -760 4H-1400Z" />
         </svg>
         <svg className="arcade" preserveAspectRatio="none" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
           {Array.from({ length: 23 }, (_, i) => (
@@ -37,13 +40,15 @@ export function CoverPortrait() {
         <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
         <svg className="ribbon" viewBox="0 0 640 540" stroke="var(--red)" fill="none">
           {Array.from({ length: 12 }, (_, i) => (
-            <path key={i} strokeWidth={1+i*.3} d={`M0 ${262+i*8}Q320 ${536+i*12} 640 ${262+i*8}`} />
+            <path key={i} strokeWidth={1+i*.3} d={`M-1400 ${5+i*.3}H-760C-600 ${5+i*.3} -500 ${14+i*.7} -330 ${14+i*.7}
+              C-90 ${14+i*.7} -110 ${168+i*6.6} 0 ${262+i*8}Q320 ${536+i*12} 640 ${262+i*8}C750 ${168+i*6.6} 800 ${66+i*6} 900 ${66+i*6}H1100`} />
           ))}
         </svg>
         <svg className="waves waves--front" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
           {Array.from({ length: 16 }, (_, i) => (
-            <path key={i} strokeWidth={1.1 + i / 10}
-              d={`M-2 ${496 - i * 6} C194 ${305 + i * 3} 403 ${709 - i * 10} 642 ${342 + i * 10}`} />
+            <path key={i} pathLength="1" strokeWidth={1.1 + i / 10}
+              d={`M-1400 ${527 - i * .3} H-760 C-600 ${527 - i * .3} -480 ${530 - i * 1.5} -330 ${530 - i * 1.5}
+                C-170 ${530 - i * 1.5} ${-42 - i * 2} ${(535 - i * 5.9 - i * i * .092).toFixed(1)} -2 ${496 - i * 6} C194 ${305 + i * 3} 403 ${709 - i * 10} 642 ${342 + i * 10} C678 ${287 + i * 13} 830 ${300 + i * 8} 1100 ${330 + i * 6}`} />
           ))}
         </svg>
       </div>
