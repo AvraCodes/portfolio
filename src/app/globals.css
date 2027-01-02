@@ -831,9 +831,13 @@ html:has(.hdr.is-docked) .mast {
   background: var(--paper);
 }
 
-.spread[data-dark] {
-  background: var(--ink);
-  color: var(--paper);
+.project-print {
+  overflow: hidden;
+}
+
+.project-print svg {
+  width: 100%;
+  max-height: 62svh;
 }
 
 .spread__in {
@@ -951,7 +955,11 @@ html:has(.hdr.is-docked) .mast {
   .spread__in {
     height: 100%;
     min-height: 0;
+    row-gap: 2vh;
   }
+  .spread__title { font-size: min(var(--t-feature), 13vh); }
+  .spread__deck { font-size: min(var(--t-deck), 3.4vh); }
+  .spread__text { gap: min(2.2vh, 1.75rem); }
 }
 
 /* Set for the instant of a measurement, so stuck spreads report where they sit in the page. */
@@ -970,8 +978,12 @@ html.measuring .spread {
     grid-column: 1 / -1;
     grid-row: auto;
   }
-  .spread__plate {
-    order: 0;
+  .spread__plate,
+  .spread--flip .spread__plate {
+    grid-row: 2;
+  }
+  .project-print svg {
+    max-height: min(44svh, 28rem);
   }
 }
 
