@@ -18,6 +18,7 @@ export function Correspondence() {
       </a>
       <div className="corr__actions">
         <CopyEmail email={site.email} />
+        <a href={`tel:${site.phone.replaceAll(" ", "")}`}>{site.phone}</a>
         <a href={site.resume} target="_blank" rel="noopener">
           Résumé (PDF)
         </a>

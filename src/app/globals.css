@@ -315,6 +315,10 @@ a:hover {
   .hdr__nav { gap: 0.75rem; font-size: 0.875rem; }
   .wordmark { font-size: 1.05rem; }
 }
+@media (max-width: 425px) {
+  .wordmark span { display: none; }
+  .wordmark { font-size: 1.4rem; }
+}
 @media (max-width: 374px) {
   .hdr__nav > a:last-child { display: none; }
 }
@@ -1318,6 +1322,7 @@ html.js [data-develop]:not(.is-dev) img {
     gap: 1rem;
     justify-items: start;
   }
+  .corr__actions a[href$=".pdf"] { grid-column: 1 / -1; order: 1; }
   .colophon { gap: 0.75rem 1.25rem; }
 }
 

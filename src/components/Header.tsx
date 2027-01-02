@@ -23,7 +23,7 @@ export function Header() {
   return (
     <header className="hdr" data-home={home} data-dark={head.dark}>
       <Link href="/" className="wordmark" aria-label={`${site.name}, back to the cover`}>
-        AVRA PAUL
+        A<span>VRA </span>P<span>AUL</span>
       </Link>
       <p className="hdr__head" aria-hidden="true">
         <span key={head.name}>{head.name}</span>
@@ -33,7 +33,8 @@ export function Header() {
         <Link href={to("#letter")} className="hdr__about">
           About
         </Link>
-        <Link href={to("#contact")}>Contact</Link>
+        <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         <a href={site.resume} target="_blank" rel="noopener">
           Résumé
         </a>
