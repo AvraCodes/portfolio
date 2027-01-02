@@ -125,10 +125,9 @@ export function Motion({ dock = false }: { dock?: boolean }) {
 
       const river = document.querySelector(".corr__river");
       if (river) {
-        gsap.from(river.querySelector("[data-birds]"), {
-          x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out",
-          scrollTrigger: { trigger: river, start: "top bottom" },
-        });
+        gsap.timeline({ scrollTrigger: { trigger: river, start: "top bottom" } })
+          .from(river.querySelector("[data-birds]"), { x: -75, y: 24, opacity: 0, duration: 2, ease: "power2.out" }, 0)
+          .from(river.querySelector("[data-reflection]"), { scaleX: .1, transformOrigin: "center", duration: 1.4 }, .3);
         gsap.from(river.querySelector("[data-ferry]"), {
           x: -145, ease: "none",
           scrollTrigger: { trigger: river, start: "top bottom", end: "bottom 90%", scrub: 0.6 },
@@ -196,12 +195,12 @@ export function Motion({ dock = false }: { dock?: boolean }) {
         });
       }
 
-      const cover = document.querySelector(".cover__body");
+      const cover = document.querySelector(".cover__portrait");
       if (cover) {
-        gsap.timeline({ scrollTrigger: { trigger: cover, start: "top top", end: "bottom top", scrub: true } })
-          .to(cover.querySelector(".waves--back"), { yPercent: -5, ease: "none" }, 0)
-          .to(cover.querySelector(".waves--return"), { yPercent: -2, ease: "none" }, 0)
-          .to(cover.querySelector(".ribbon"), { scaleY: 1.12, transformOrigin: "right bottom", ease: "none" }, 0);
+        // Give the two wave layers different depths as the cover leaves the page.
+        gsap.timeline({ scrollTrigger: { trigger: cover, start: "top 40%", end: "bottom top", scrub: true } })
+          .to(cover.querySelector(".waves:not(.waves--front)"), { yPercent: 16, ease: "none" }, 0)
+          .to(cover.querySelector(".waves--front"), { yPercent: -10, ease: "none" }, 0);
       }
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
