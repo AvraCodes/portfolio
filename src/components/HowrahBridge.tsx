@@ -1,0 +1,45 @@
+// One cantilever and half the suspended span, mirrored about the river centre.
+const heights = [120, 111, 99, 84, 67, 46, 22, 44, 62, 77, 89, 98, 104, 108, 110, 110, 110];
+const lowerChord = (i: number) => 133 - Math.max(0, 5 - Math.abs(i - 6)) * 4;
+const truss = heights.slice(1).map((top, i) => {
+  const x = i * 32;
+  const start = heights[i];
+  const bottom = lowerChord(i + 1);
+  return `M${x} ${start}L${x + 32} ${top}V${bottom}L${x} ${start}M${x + 32} ${top}L${x} ${lowerChord(i)}L${x + 32} ${bottom}V164`;
+}).join("");
+
+function Bank() {
+  return (
+    <>
+      <path opacity=".36" fill="currentColor" d="M0 194v-46h30v12h21v-28h9v-8h12v8h8v39h24v-17h17v-31h6v31h10v13h27v-27h18v26h22v-6h19v13h41v9h55v12Z" />
+      <g stroke="currentColor" fill="none">
+        <path d="M0 164H700M0 169H700M0 172H700" />
+        <path d="M180 172v22m16-22v22m168-22v22m20-22v22" strokeWidth="5" />
+        <g transform="translate(188 0)">
+          <path d={truss} strokeWidth="1.4" />
+          <path d="M192 21v143M182 164l10-143 10 143M0 120v44" strokeWidth="3" />
+        </g>
+      </g>
+    </>
+  );
+}
+
+export function HowrahBridge() {
+  return (
+    <svg className="corr__river" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <circle cx="810" cy="95" r="80" fill="var(--red)" />
+      <circle className="corr__shadow" cx="843" cy="70" r="74" fill="var(--ink)" />
+      <Bank />
+      <g transform="translate(1400 0) scale(-1 1)"><Bank /></g>
+      <path stroke="currentColor" opacity=".6" d="M0 194h1400" />
+      <g stroke="currentColor" opacity=".32">
+        {[0, 1, 2, 3, 4, 5, 6].map(i => (
+          <path key={i} strokeDasharray="74 21 118 48 20 8 39 96" strokeDashoffset={i * 127}
+            d={`M0 ${199 + i * 7}h1400`} opacity={1 - i / 7} />
+        ))}
+      </g>
+      <path stroke="var(--red)" strokeWidth="3" d="M742 198h119m-108 6h95m-70 7h85m-105 7h76m-43 8h47m-58 10h29m-12 12h19" />
+      <path fill="currentColor" d="M510 208q35 5 76-2l-12 9h-56Zm13 0 6-11h25l9 10Z" />
+    </svg>
+  );
+}

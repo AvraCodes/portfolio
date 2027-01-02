@@ -1138,11 +1138,33 @@ html.js [data-develop]:not(.is-dev) img {
 }
 
 .corr__kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   margin-bottom: 1.5rem;
   font-size: var(--t-body);
   font-weight: 400;
   color: var(--paper-dim);
 }
+
+.corr__kicker h2 { font: inherit; }
+.corr__clock { font-size: var(--t-small); }
+.corr__clock time {
+  margin-left: .5rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+}
+
+.corr__river {
+  max-width: none;
+  display: block;
+  margin: clamp(2rem, 6vh, 5rem) calc(-1 * var(--m)) 0;
+  width: calc(100% + 2 * var(--m));
+  height: auto;
+}
+
+.corr__shadow { visibility: hidden; }
+.corr:has([data-night="true"]) .corr__shadow { visibility: visible; }
 
 .corr__email {
   display: block;
@@ -1176,7 +1198,7 @@ html.js [data-develop]:not(.is-dev) img {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  margin-top: clamp(1.5rem, 7vh, 5rem);
+  margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
   color: var(--paper-dim);
@@ -1184,6 +1206,7 @@ html.js [data-develop]:not(.is-dev) img {
 }
 
 @media (max-width: 767px) {
+  .corr__river { height: 32vw; }
   .corr__email {
     font-size: clamp(1.375rem, 8vw, 3rem);
     line-height: 1.2;
