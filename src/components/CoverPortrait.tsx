@@ -51,6 +51,28 @@ export function CoverPortrait() {
               S790 ${630-i*12} 1005 ${54+i*11}`} />
         ))}
       </svg>
+      <svg className="halo" aria-hidden="true" viewBox="0 0 640 540" fill="none" stroke="url(#upper-ink)">
+        {Array.from({ length: 23 }, (_, i) => {
+          const arc = `C${580+i*6} ${146-i*5} ${540+i*11} ${530-i*9} 928 ${530-i*9}`;
+          return (
+            <g key={i} strokeWidth={1.4 + i / 24}>
+              <path className="waves__side"
+                d={`M-178 ${530-i} C${100-i*11} ${530-i} ${60-i*6} ${146-i*5} 320 ${146-i*5} ${arc}`} />
+              <path className="waves__base"
+                d={`M-1250 ${530-i} H-110 Q${78-i*4} ${530-i} ${112-i*5} ${450-i*4}
+                  C${180-i*6} ${290-i*10} ${138-i*5} ${146-i*5} 320 ${146-i*5} ${arc}`} />
+            </g>
+          );
+        })}
+      </svg>
+      <svg className="plume" aria-hidden="true" viewBox="0 0 640 540" fill="none" stroke="url(#upper-ink)">
+        {Array.from({ length: 27 }, (_, i) => (
+          <path key={i} pathLength="1" strokeWidth={1.15 + i / 22}
+            d={`M-1250 ${528-i*.65} C-60 ${490+i} -44 ${542-i} 0 ${454-i*7}
+              C94 ${266-i*15} 286 ${198+i*13} 396 323
+              C560 ${509-i*14} 550 ${156+i*9} 926 ${26+i*18}`} />
+        ))}
+      </svg>
       <div className="cover__portrait" aria-hidden="true">
         <div className="cover-art">
           <div className="cover-cutout">
