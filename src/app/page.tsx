@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { CoverPortrait } from "@/components/CoverPortrait";
+import { Edition, WorkIndex } from "@/components/Edition";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import {
@@ -41,35 +42,30 @@ function Cover() {
   return (
     <section className="cover" id="cover" data-head="The Data Issue">
       <Masthead />
-      <p className="cover__dateline intro-fade" style={{ "--d": 0 } as React.CSSProperties}>
-        <span>Issue {site.issue}</span>
-        <em>The Data Issue</em>
-        <span>{site.season}</span>
-      </p>
-      <div className="cover__body">
-        <div className="cover__portrait" aria-hidden="true">
-          <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
-        </div>
-        <div className="cover__intro">
-          <p className="cover__role intro-fade" style={{ "--d": 1 } as React.CSSProperties}>
-            {hero.headline[0]} <em>{hero.headline[1]}</em>
-          </p>
-          <p className="cover__stand intro-fade" style={{ "--d": 2 } as React.CSSProperties}>
-            {hero.standfirst}
-          </p>
-          <p className="cover__avail intro-fade" style={{ "--d": 3 } as React.CSSProperties}>
-            {hero.availability}
-          </p>
-          <div className="cover__cta intro-fade" style={{ "--d": 4 } as React.CSSProperties}>
-            <a className="btn" href="#contents">
-              View projects
-            </a>
-            <a className="textlink" href={site.resume} target="_blank" rel="noopener">
-              Résumé
-            </a>
+      <Edition issue={site.issue} season={site.season}>
+        <div className="cover__body">
+          <CoverPortrait />
+          <div className="cover__intro">
+            <p className="cover__role intro-fade" style={{ "--d": 1 } as React.CSSProperties}>
+              {hero.headline[0]} <em>{hero.headline[1]}</em>
+            </p>
+            <p className="cover__stand intro-fade" style={{ "--d": 2 } as React.CSSProperties}>
+              {hero.standfirst}
+            </p>
+            <p className="cover__avail intro-fade" style={{ "--d": 3 } as React.CSSProperties}>
+              {hero.availability}
+            </p>
+            <div className="cover__cta intro-fade" style={{ "--d": 4 } as React.CSSProperties}>
+              <a className="btn" href="#contents">
+                View projects
+              </a>
+              <a className="textlink" href={site.resume} target="_blank" rel="noopener">
+                Résumé
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </Edition>
     </section>
   );
 }
@@ -147,8 +143,9 @@ export default function Home() {
         <Cover />
 
         <section className="sec" id="contents" data-head="Selected work">
-          <h2 className="sec__title">Selected work</h2>
-          <ContentsList items={projects} />
+          <WorkIndex>
+            <ContentsList items={projects} />
+          </WorkIndex>
         </section>
 
         <Features />

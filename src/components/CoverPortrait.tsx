@@ -1,0 +1,33 @@
+import Image from "next/image";
+
+// Keep the photograph between the two layers of the cover print.
+export function CoverPortrait() {
+  return (
+    <div className="cover__portrait" aria-hidden="true">
+      <div className="cover-art">
+        <svg className="waves" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
+          {Array.from({ length: 32 }, (_, i) => (
+            <path key={i} strokeWidth={1 + i / 14}
+              d={`M0 ${394 - i * 7} C148 ${426 - i * 13} 201 ${-110 + i * 10} 371 ${166 + i * 6} S558 ${260 - i * 9} 640 ${54 + i * 8}`} />
+          ))}
+        </svg>
+        <svg className="monogram" viewBox="0 0 640 540" fill="var(--red)">
+          <text x="4" y="443" fontSize="480" textLength="255" lengthAdjust="spacingAndGlyphs">A</text>
+          <text x="404" y="443" fontSize="480" textLength="230" lengthAdjust="spacingAndGlyphs">P</text>
+        </svg>
+        <svg className="folds" viewBox="0 0 640 540" fill="var(--red)">
+          {Array.from({ length: 17 }, (_, i) => (
+            <path key={i} transform={`rotate(${(i-8)*10} 320 470)`} d="M320 470L295 156 320 136 345 156Z" />
+          ))}
+        </svg>
+        <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
+        <svg className="waves waves--front" viewBox="0 0 640 540" fill="none" stroke="var(--red)">
+          {Array.from({ length: 16 }, (_, i) => (
+            <path key={i} strokeWidth={1.1 + i / 10}
+              d={`M-2 ${496 - i * 6} C194 ${305 + i * 3} 403 ${709 - i * 10} 642 ${342 + i * 10}`} />
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}

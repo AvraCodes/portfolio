@@ -367,14 +367,47 @@ html:has(.hdr.is-docked) .mast {
   visibility: hidden;
 }
 
-.cover__dateline {
+.edition {
+  flex: 1;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+}
+
+.cover__dateline {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   margin-top: clamp(0.75rem, 2vh, 1.25rem);
-  padding-top: 0.65rem;
   border-top: 1px solid;
   font-size: var(--t-micro);
   font-weight: 500;
+}
+
+.edition__season { justify-self: end; }
+
+.cover__dateline button,
+.work-index__head button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.cover__dateline button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cover__dateline button:hover,
+.work-index__head button:hover { color: var(--red); }
+
+@media (max-width: 767px) {
+  .cover__dateline { grid-template-columns: 1fr auto; }
+  .edition__season, .edition__issue { display: none; }
 }
 
 @media (min-width: 768px) {
@@ -389,11 +422,11 @@ html:has(.hdr.is-docked) .mast {
 .cover__body {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding-inline: 5vw;
+  padding-left: 5vw;
+  grid-template-columns: 44fr 56fr;
   align-items: center;
   gap: var(--g);
-  padding-top: 1.25rem;
+  padding-top: 0.5rem;
 }
 
 .cover__portrait {
@@ -405,7 +438,30 @@ html:has(.hdr.is-docked) .mast {
   min-height: min(32vw, 54svh);
 }
 
-.cover__portrait img {
+.cover-art {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 100%;
+  max-height: 48vw;
+}
+
+.cover-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+}
+
+.cover-art .monogram { font-family: var(--serif); }
+
+[data-edition="0"] .waves,
+[data-edition="1"] .monogram,
+[data-edition="2"] .folds { display: block; }
+
+.cover-art img {
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -413,7 +469,19 @@ html:has(.hdr.is-docked) .mast {
   width: auto;
   height: auto;
   max-height: 117%;
-  mask-image: linear-gradient(to right, black 88%, transparent);
+  mask-image: linear-gradient(to right, black 87%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-art svg { animation: ink-in 0.85s var(--ease-out) both; }
+  html.intro .edition[data-edition="0"] .waves { animation-duration: 1.45s; }
+  .cover__dateline button svg { transition: transform 0.4s var(--ease-out); }
+  .cover__dateline button:hover svg { transform: rotate(-12deg); }
+}
+
+@keyframes ink-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -473,6 +541,8 @@ html:has(.hdr.is-docked) .mast {
   .cover__body { grid-template-columns: 55fr 45fr; row-gap: 0; }
   .cover__intro { display: contents; }
   .cover__portrait { min-height: 46vw; }
+  .cover-art { width: 100%; }
+  .cover-art img { max-width: 95%; }
   .cover__role { font-size: 7.2vw; }
   .cover__stand, .cover__avail, .cover__cta { grid-column: 1 / -1; }
   .cover__stand {
@@ -482,6 +552,20 @@ html:has(.hdr.is-docked) .mast {
     max-width: none;
   }
   .cover__cta { margin-block: 1.5rem 2.5rem; }
+}
+
+@media (max-width: 900px) {
+  .cover-art .waves path:nth-child(even) { display: none; }
+  .cover-art .waves path:nth-child(odd) { stroke-width: 3; }
+  .cover-art .monogram text { stroke: var(--red); stroke-width: 2; }
+}
+
+@media (min-aspect-ratio: 2/1) and (min-width: 1024px) {
+  .mast { font-size: min(30svh, calc((var(--vw, 1vw) * 100 - 2 * var(--m)) / var(--fit))); align-self: center; }
+  .cover__intro { padding-block: 0.5rem 1rem; }
+  .cover__role { font-size: clamp(2.25rem, 8svh, 5rem); }
+  .cover__stand, .cover__cta { margin-top: 1rem; }
+  .cover__portrait { min-height: 40svh; }
 }
 
 /* First visit: the masthead rises letter by letter, the rule draws, the rest follows. CSS only, so it starts at first paint. */
@@ -540,6 +624,32 @@ html:has(.hdr.is-docked) .mast {
 
 /* Contents */
 
+.work-index__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+
+.work-index__head h2 { margin: 0; }
+html:not(.js) :is(.work-index__head [role="group"], .cover__dateline button) { visibility: hidden; }
+.work-index__head [role="group"] {
+  display: flex;
+  gap: 1rem;
+  color: var(--graphite);
+  font-size: var(--t-small);
+}
+
+.work-index__head button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.contents__art { display: none; }
+
+
 .contents__list {
   border-top: 1px solid;
 }
@@ -590,6 +700,57 @@ html:has(.hdr.is-docked) .mast {
     grid-column: 2;
     text-align: left;
   }
+}
+
+[data-gallery="true"] .contents__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(2 * var(--g));
+}
+
+[data-gallery="true"] .contents__list a {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  padding-block: clamp(1.25rem, 3vh, 2.5rem);
+}
+
+[data-gallery="true"] .contents__art { display: block; }
+.contents__art svg {
+  width: 100%;
+  height: clamp(8rem, min(14vw, 21svh), 17rem);
+  margin-bottom: 0.75rem;
+}
+
+[data-gallery="true"] .contents__no { display: none; }
+
+@media (max-width: 900px) {
+  .contents__art [data-line]:nth-child(even),
+  .contents__art [data-iris] path:nth-child(even) { display: none; }
+  .contents__art [data-line] { stroke-width: 4; }
+}
+
+[data-gallery="true"] .contents__title {
+  font-size: clamp(1.5rem, 2.5vw, 3.25rem);
+  line-height: 1.12;
+}
+
+[data-gallery="true"] .contents__kind {
+  grid-column: 1;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contents__art svg { transition: transform 0.6s var(--ease-out); }
+  .contents__list a:is(:hover, :focus-visible) svg { transform: translateY(-4px) scale(1.04); }
+}
+
+@media (max-width: 767px) {
+  .work-index__head h2 { font-size: clamp(1.625rem, 7.5vw, 2.5rem); }
+  .work-index__head [role="group"] { gap: 0.75rem; }
+  [data-gallery="true"] .contents__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  [data-gallery="true"] .contents__title { font-size: clamp(1.125rem, 5vw, 1.75rem); }
+  [data-gallery="true"] .contents__kind { font-size: 0.875rem; line-height: 1.35; }
+  .contents__art svg { height: 26vw; }
 }
 
 /* About */
