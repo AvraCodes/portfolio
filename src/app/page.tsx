@@ -90,7 +90,7 @@ function Features() {
                 <a href="#contents">All projects</a>
               </div>
               <div className="spread__text">
-                <h3 className="spread__title" data-reveal="lines">
+                <h3 className="spread__title" data-reveal={p.slug === "job-queue" ? "rise" : "lines"}>
                   {p.title}
                 </h3>
                 <p className="spread__deck" data-reveal="rise">{p.preview}</p>

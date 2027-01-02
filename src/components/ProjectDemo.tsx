@@ -57,18 +57,6 @@ function Dispatch() {
   </>;
 }
 
-function Mouse() {
-  const [page, setPage] = useState(1);
-  return <>
-    <p>Press a side button to move through a sample browser history.</p>
-    <div className={styles.actions}>
-      <button disabled={!page} onClick={() => setPage(page - 1)}>← Back</button>
-      <button disabled={page === 2} onClick={() => setPage(page + 1)}>Forward →</button>
-    </div>
-    <p aria-live="polite">{["Home", "Projects", "Contact"][page]} (page {page + 1} of 3)</p>
-  </>;
-}
-
 function Studio() {
   const [width, setWidth] = useState(90);
   return <>
@@ -83,7 +71,7 @@ function Studio() {
 }
 
 const examples: Record<string, React.ComponentType> = {
-  alvyn: Analysis, adrian: Consent, coco: Inbox, skynet: Dispatch, sidestep: Mouse, brewweb: Studio,
+  alvyn: Analysis, adrian: Consent, coco: Inbox, skynet: Dispatch, brewweb: Studio,
 };
 
 export function ProjectDemo({ slug }: { slug: string }) {

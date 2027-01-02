@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
       { source: "/blogs/:path*", destination: "/", permanent: true },
       // Features that left the issue.
       { source: "/work/geodisha", destination: "/work/brewweb", permanent: true },
-      { source: "/work/job-queue", destination: "/#contents", permanent: true },
+      { source: "/work/sidestep", destination: "/work/job-queue", permanent: true },
       { source: "/assets/resume/:file*", destination: "/avra-paul-resume.pdf", permanent: true },
     ];
   },
