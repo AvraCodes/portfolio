@@ -12,7 +12,7 @@ function Analysis() {
         <button key={label} aria-pressed={step === i} onClick={() => setStep(i)}>{label}</button>)}
     </div>
     <div aria-live="polite">
-      {step === 0 && "January · 32 orders, February · 68 orders, March · 44 orders"}
+      {step === 0 && "Orders by month: January 32, February 68, March 44."}
       {step === 1 && <code>df.groupby("month")["orders"].sum().plot.bar()</code>}
       {step === 2 && <>
         {[32, 68, 44].map((count, i) => <div className={styles.row} key={count}>
@@ -27,9 +27,9 @@ function Analysis() {
 function Consent() {
   const [fixed, setFixed] = useState(false);
   return <>
-    <p>Test shop · Newsletter signup</p>
+    <p>Newsletter signup</p>
     <label><input type="checkbox" checked={!fixed} disabled /> Send me offers</label>
-    <p aria-live="polite">{fixed ? "The visitor chooses whether to opt in." : "Finding 01 / The shop checked the box before the visitor made a choice."}</p>
+    <p aria-live="polite">{fixed ? "The visitor chooses whether to opt in." : "The shop checked the box before the visitor made a choice."}</p>
     <button onClick={() => setFixed(!fixed)}>{fixed ? "Restore original" : "Apply suggested fix"}</button>
   </>;
 }
@@ -43,7 +43,7 @@ function Inbox() {
     </div>
     <div aria-live="polite">
       <blockquote>{urgent ? "Pay ₹25 within 12 hours to release your parcel." : "Your parcel was delivered at 2 pm."}</blockquote>
-      {urgent ? "Warning / A payment request comes with a tight deadline." : "No payment request or deadline in this example."}
+      {urgent ? "The message pressures you to pay before a deadline." : "No payment request or deadline in this example."}
     </div>
   </>;
 }
@@ -51,8 +51,8 @@ function Inbox() {
 function Dispatch() {
   const [defect, setDefect] = useState(true);
   return <>
-    <p>Flight 07 · Scheduled</p>
-    <p aria-live="polite">{defect ? "Dispatch blocked / One open maintenance defect." : "Defect resolved / The aircraft can proceed to the next check."}</p>
+    <p>Flight 07 is scheduled</p>
+    <p aria-live="polite">{defect ? "An open maintenance defect blocks dispatch." : "The defect is resolved. The aircraft can proceed to the next check."}</p>
     <button onClick={() => setDefect(!defect)}>{defect ? "Resolve defect" : "Report defect"}</button>
   </>;
 }
@@ -65,14 +65,14 @@ function Mouse() {
       <button disabled={!page} onClick={() => setPage(page - 1)}>← Back</button>
       <button disabled={page === 2} onClick={() => setPage(page + 1)}>Forward →</button>
     </div>
-    <p aria-live="polite">Page {page + 1} / 3 · {["Home", "Projects", "Contact"][page]}</p>
+    <p aria-live="polite">{["Home", "Projects", "Contact"][page]} (page {page + 1} of 3)</p>
   </>;
 }
 
 function Studio() {
   const [width, setWidth] = useState(90);
   return <>
-    <label>Resize the sample café menu · {width}%
+    <label>Menu width ({width}%)
       <input type="range" min="40" max="100" value={width} onChange={e => setWidth(Number(e.target.value))} />
     </label>
     <div className={styles.menu} style={{ width: width + "%" }}>
@@ -93,7 +93,7 @@ export function ProjectDemo({ slug }: { slug: string }) {
     <section className="case__sec" data-head="Interactive example">
       <h2 className="case__label">Interactive example</h2>
       <div className={`case__copy demo ${styles.demo}`}>
-        <small>Simulation · Sample data</small>
+        <small>Sample data</small>
         <Example />
       </div>
     </section>

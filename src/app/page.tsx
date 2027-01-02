@@ -7,10 +7,8 @@ import {
   experience,
   hero,
   letter,
-  numbers,
   projects,
   site,
-  tools,
 } from "@/content/site";
 import { ContentsList } from "@/components/ContentsList";
 import { Correspondence } from "@/components/Correspondence";
@@ -60,41 +58,19 @@ function Cover() {
             {hero.standfirst}
           </p>
           <p className="cover__avail intro-fade" style={{ "--d": 3 } as React.CSSProperties}>
-            <span className="dot" aria-hidden="true" />
             {hero.availability}
           </p>
           <div className="cover__cta intro-fade" style={{ "--d": 4 } as React.CSSProperties}>
             <a className="btn" href="#contents">
-              All projects <span aria-hidden="true">↓</span>
+              View projects
             </a>
             <a className="textlink" href={site.resume} target="_blank" rel="noopener">
-              Résumé ↗
+              Résumé
             </a>
           </div>
         </div>
-        <nav className="cover-picks intro-fade" aria-label="Featured case studies">
-          <h2>Inside this issue</h2>
-          {projects.filter((project) => project.coverLine).map((project) => (
-            <Link key={project.slug} href={`/work/${project.slug}`} transitionTypes={forward}>
-              <span className="cover-picks__name">{project.title}</span>
-              <span className="cover-picks__line">{project.coverLine}</span>
-              <span className="cover-picks__arrow" aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </nav>
       </div>
     </section>
-  );
-}
-
-function SectionHead({ title, dek, id }: { title: string; dek: string; id?: string }) {
-  return (
-    <header className="sec__head">
-      <h2 className="sec__title" id={id} data-reveal="lines">
-        {title}
-      </h2>
-      <p className="sec__dek">{dek}</p>
-    </header>
   );
 }
 
@@ -114,23 +90,21 @@ function Features() {
           >
             <div className="spread__in">
               <div className="spread__meta">
-                <span><em>{String(i + 1).padStart(2, "0")}</em> / {String(projects.length).padStart(2, "0")}</span>
                 <span>{p.kind}</span>
-                <a href="#contents">Contents <span aria-hidden="true">↑</span></a>
+                <a href="#contents">All projects</a>
               </div>
               <div className="spread__text">
                 <h3 className="spread__title" data-reveal="lines">
                   {p.title}
                 </h3>
                 <p className="spread__deck" data-reveal="rise">{p.preview}</p>
-                <p className="spread__tools" data-reveal="rise">{p.stack.slice(0, 3).join("  ·  ")}</p>
                 <p className="spread__links">
                   <Link className="btn" href={`/work/${p.slug}`} transitionTypes={forward}>
-                    Read the case study <span aria-hidden="true">→</span>
+                    Read the case study
                   </Link>
                   {p.live ? (
                     <a className="textlink" href={p.live} target="_blank" rel="noopener">
-                      Live site <span aria-hidden="true">↗</span>
+                      Live site
                     </a>
                   ) : null}
                 </p>
@@ -172,45 +146,15 @@ export default function Home() {
       <main id="main">
         <Cover />
 
-        <section className="sec" id="contents" data-head="Contents">
-          <SectionHead title="Contents" dek="Six projects in AI, data and software engineering." />
+        <section className="sec" id="contents" data-head="Selected work">
+          <h2 className="sec__title">Selected work</h2>
           <ContentsList items={projects} />
         </section>
 
         <Features />
 
-        <section className="sec letter" id="letter" data-head="Editor’s letter">
-          <SectionHead title="Editor’s letter" dek="About me" />
-          <div className="letter__grid">
-            <div className="letter__body">
-              <p className="letter__lead" data-reveal="rise">
-                {letter[0]}
-              </p>
-              <div className="letter__rest" data-reveal="rise">
-                {letter.slice(1).map((t) => (
-                  <p key={t.slice(0, 24)}>{t}</p>
-                ))}
-                <p className="letter__sign">{site.first}</p>
-              </div>
-            </div>
-            <aside className="numbers" aria-labelledby="numbers-title">
-              <h3 className="numbers__title" id="numbers-title">
-                In numbers
-              </h3>
-              <dl>
-                {numbers.map((n) => (
-                  <div key={n.figure} data-reveal="rise">
-                    <dt>{n.figure}</dt>
-                    <dd>{n.line}</dd>
-                  </div>
-                ))}
-              </dl>
-            </aside>
-          </div>
-        </section>
-
         <section className="sec" id="brief" data-head="In brief">
-          <SectionHead title="In brief" dek="Shorter pieces of work" />
+          <h2 className="sec__title">In brief</h2>
           <ul className="brief">
             {brief.map((b) => (
               <li key={b.title} data-reveal="rise">
@@ -236,9 +180,14 @@ export default function Home() {
           </ul>
         </section>
 
-        <section className="sec staff" id="masthead" data-head="Masthead">
-          <SectionHead title="Masthead" dek="Experience, education and tools" />
-          <div className="staff__grid">
+        <section className="sec" id="letter" data-head="About">
+          <div className="about">
+            <h2 className="sec__title">About me</h2>
+            <div className="about__copy">
+              {letter.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+          <div className="staff__grid" id="masthead">
             <div className="staff__col">
               <h3 className="staff__h">Experience</h3>
               {experience.map((e) => (
@@ -257,21 +206,10 @@ export default function Home() {
                   <p className="staff__org">{e.school}</p>
                   <p className="staff__role">{e.degree}</p>
                   <p className="staff__when">
-                    {e.detail}, graduating {e.year}
+                    Class of {e.year}
                   </p>
                 </div>
               ))}
-            </div>
-            <div className="staff__col">
-              <h3 className="staff__h">Tools</h3>
-              <div className="tools">
-                {tools.map((t) => (
-                  <p key={t.layer} data-reveal="rise">
-                    <span className="tools__layer">{t.layer}</span>
-                    {t.items.charAt(0).toUpperCase() + t.items.slice(1)}.
-                  </p>
-                ))}
-              </div>
             </div>
           </div>
         </section>

@@ -13,16 +13,15 @@ export const site = {
   resume: "/avra-paul-resume.pdf",
   github: "https://github.com/AvraCodes",
   linkedin: "https://www.linkedin.com/in/avra-paul-1924631b5/",
-  timezone: "Asia/Kolkata",
   issue: "No. 01",
   season: "Winter 2026",
 };
 
 export const hero = {
-  headline: ["Data scientist", "& AI engineer."],
+  headline: ["Data scientist", "& AI engineer"],
   standfirst:
-    "At SteelEye, I trace failures in a data pipeline serving 90+ enterprise tenants. I study data science at IIT Madras.",
-  availability: "Open to internships and freelance work",
+    "I’m a data engineering intern at SteelEye and a data science student at IIT Madras.",
+  availability: "Available for internships and freelance work",
 };
 
 export type Plate = { src: string; w: number; h: number; alt: string };
@@ -32,7 +31,6 @@ export type Project = {
   title: string;
   kind: string;
   deck: string;
-  coverLine?: string;
   preview: string;
   role: string;
   stack: string[];
@@ -51,8 +49,7 @@ const P = "/work";
 export const projects: Project[] = [
   {
     slug: "alvyn",
-    preview: "Ask a question about a spreadsheet. Alvyn writes Python to answer it, reads its own errors and gets up to three tries to produce a chart.",
-    coverLine: "An analyst that fixes its own code",
+    preview: "Alvyn turns questions about spreadsheets into charts. It writes and runs Python, then retries if the script fails.",
     title: "Alvyn",
     kind: "AI data analyst agent",
     deck: "Ask a question about a dataset and Alvyn writes the Python to answer it. If the script fails, it reads the error and tries again.",
@@ -79,8 +76,7 @@ export const projects: Project[] = [
   },
   {
     slug: "adrian",
-    preview: "Some sites start tracking you before you click “Accept”. Adrian runs 13 privacy checks in a browser and shows where each problem starts.",
-    coverLine: "What happens before you click ‘Accept’?",
+    preview: "Adrian runs 13 privacy checks on a website and flags issues such as tracking before consent.",
     title: "Project Adrian",
     kind: "Privacy compliance scanner",
     deck: "Adrian opens a website in a real browser and finds where it falls short of India’s privacy law, with the evidence and the fix.",
@@ -131,8 +127,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skynet",
-    preview: "An aircraft with an open defect can’t fly. Skynet enforces that rule on the server and tracks each flight from scheduling to sign-off.",
-    coverLine: "Who can clear a flight?",
+    preview: "Skynet tracks training flights from scheduling to sign-off and blocks dispatch when an aircraft has an unresolved defect.",
     title: "AIRMAN Skynet",
     kind: "Flight-operations platform",
     deck: "Sortie dispatch, aircraft readiness and maintenance defects in one system, audited end to end across six roles.",
@@ -159,7 +154,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sidestep",
-    preview: "My mouse sent five button signals. macOS read three. I wrote a Swift app to turn the missing two into Back and Forward.",
+    preview: "I built Sidestep to make the two side buttons on my mouse work as Back and Forward on macOS.",
     title: "Sidestep",
     kind: "macOS utility",
     deck: "My mouse sends five button bits and macOS reads three. Sidestep picks up the other two and turns them into Back and Forward.",
@@ -185,7 +180,7 @@ export const projects: Project[] = [
   },
   {
     slug: "brewweb",
-    preview: "A café, a dance academy and a consultancy each needed a different website. I founded BrewWeb and took all three from first call to launch.",
+    preview: "I founded BrewWeb and built sites for a café, a dance academy and a consultancy.",
     title: "BrewWeb",
     kind: "Web studio, founder",
     deck: "The studio I founded to design and build websites for clients: a cafe, a dance academy and a growth consultancy so far.",
@@ -218,22 +213,15 @@ export const projects: Project[] = [
 export const brief: { title: string; note: string; stack: string; live?: string; code?: string }[] = [
   {
     title: "Zoya",
-    note: "A chat assistant for mental health support, still a prototype. It gets to know how you write, then works screening questions into the conversation. Built with Nomesh Singh.",
+    note: "A prototype mental health chat assistant built with Nomesh Singh.",
     stack: "FastAPI, Next.js, Qwen",
   },
   {
     title: "Comment Category Prediction",
-    note: "A Kaggle competition entry that sorts online comments into four groups: normal, hate, offensive and threat.",
+    note: "A Kaggle entry that classifies online comments into four categories.",
     stack: "scikit-learn, LightGBM, TF-IDF",
     code: "https://github.com/AvraCodes/MLP-proj",
   },
-];
-
-export const numbers = [
-  { figure: "90+", line: "enterprise tenants on the data pipeline I work on at SteelEye." },
-  { figure: "350+", line: "automated tests behind Project Adrian." },
-  { figure: "46 of 46", line: "scams caught by coco in its test set of synthetic messages." },
-  { figure: "6", line: "user roles in AIRMAN Skynet, each with its own permissions, enforced on the server." },
 ];
 
 export const experience = [
@@ -241,19 +229,19 @@ export const experience = [
     org: "SteelEye",
     role: "Data engineer intern",
     when: "October 2026 to present",
-    note: "Works on a Kafka and Conductor pipeline on AWS for financial surveillance. Ships tested Python fixes and traces pipeline failures to their cause.",
+    note: "I trace failures and write Python fixes for a financial surveillance pipeline serving over 90 enterprise tenants.",
   },
   {
     org: "ConglomerateIT",
     role: "Data science & AI intern",
     when: "On-site, 3 months",
-    note: "Automated the repetitive steps of a manual hiring workflow in Python, and used the process data to find bottlenecks.",
+    note: "I automated parts of the hiring process in Python and identified delays in the workflow.",
   },
   {
     org: "BrewWeb",
     role: "Founder, full-stack developer",
     when: "Ongoing",
-    note: "Designs, builds and ships websites for clients, from the first call to launch.",
+    note: "I design and build websites for small businesses.",
   },
 ];
 
@@ -262,17 +250,7 @@ export const education = [
   { school: "University of Kalyani", degree: "B.Tech in Information Technology", detail: "CGPA 8.2", year: "2027" },
 ];
 
-export const tools = [
-  { layer: "Languages", items: "Python, SQL, TypeScript, JavaScript, Java, Bash and Swift" },
-  { layer: "Data engineering", items: "Kafka, Conductor, PySpark, Databricks, pandas and NumPy" },
-  { layer: "Machine learning and AI", items: "scikit-learn, LightGBM, spaCy, retrieval-augmented generation, and the Claude and Gemini APIs" },
-  { layer: "Back end", items: "FastAPI, Flask, PostgreSQL, Elasticsearch and Redis" },
-  { layer: "Front end", items: "React, Next.js, Three.js and GSAP" },
-  { layer: "Shipping", items: "Docker, AWS, Azure, GitHub Actions, pytest and Grafana" },
-];
-
 export const letter = [
-  "My favourite part of working with data is still the moment a messy spreadsheet gives up a clear answer.",
-  "I built Alvyn to get to that moment faster. When its Python fails, the agent reads the error and tries again. I’m just as interested in how a system recovers as in what it can do on the first try.",
-  "I study data science at IIT Madras alongside a B.Tech in information technology. I’m open to engineering internships and take on freelance projects through BrewWeb.",
+  "I build data tools and AI agents. I’m especially interested in how they recover when something goes wrong.",
+  "I also run BrewWeb, a small web studio where I work directly with clients from the first sketch to launch.",
 ];

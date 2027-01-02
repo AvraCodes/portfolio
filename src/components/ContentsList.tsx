@@ -9,7 +9,6 @@ export function ContentsList({ items }: { items: Project[] }) {
             <span className="contents__no">{String(i + 1).padStart(2, "0")}</span>
             <span className="contents__title">{p.title}</span>
             <span className="contents__kind">{p.kind}</span>
-            <span className="contents__arrow" aria-hidden="true">↓</span>
           </a>
         </li>
       ))}
