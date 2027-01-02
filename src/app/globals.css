@@ -501,34 +501,24 @@ html:has(.hdr.is-docked) .mast {
 
 @media (prefers-reduced-motion: no-preference) {
   .hdr__nav a { transition: background-size .4s var(--ease-out); }
-  /* Keep the departing ink on the page while the next plate develops. */
+  /* One pattern dissolves into the next. Only the first cover draws itself, as the page opens. */
   .cover-art svg {
-    transition: opacity .48s ease, visibility .48s;
+    transition: opacity 1.8s ease-in-out, visibility 1.8s;
   }
-  [data-edition="0"] .waves path {
+  .waves path {
     stroke-dasharray: 1;
     animation: draw-wave 1.1s var(--ease-out) both;
   }
-  [data-edition="0"] .waves--front path {
+  .waves--front path {
     animation-delay: .14s;
     animation-name: draw-return;
   }
-  [data-edition="3"] .orbit { animation: orbit-in 1.1s var(--ease-out) both; }
-  [data-edition="4"] .ribbon { animation: ribbon-in .9s var(--ease-io) both; }
-  [data-edition="4"] img + .ribbon { animation-delay: .1s; }
   .cover__dateline button:first-child svg { transition: transform 0.4s var(--ease-out); }
   .cover__dateline button:first-child:hover svg { transform: rotate(-12deg); }
-  [data-edition="1"] .monogram text { animation: typeset .9s var(--ease-out) both; }
-  .monogram text:last-child { --shift: 85px; }
-  [data-edition="2"] .folds path { animation: unfold 1s var(--ease-out) both; }
-  [data-edition="5"] .arcade path { stroke-dasharray: 1; animation: arch 1.4s var(--ease-io) both; }
 }
 /* --lead is the share of each line past the left of the screen, so phones spend the draw on what shows. */
 @keyframes draw-wave { from { stroke-dashoffset: calc(1 - var(--lead, 0)); } }
 @keyframes draw-return { from { stroke-dashoffset: -1; } to { stroke-dashoffset: calc(-1 * var(--lead, 0)); } }
-@keyframes typeset { from { translate: var(--shift, -85px); opacity: 0; } }
-@keyframes unfold { from { transform: rotate(0); } }
-@keyframes arch { from { stroke-dashoffset: 1; } }
 
 @keyframes ink-in {
   from { clip-path: inset(0 100% 0 0); }
@@ -540,8 +530,8 @@ html:has(.hdr.is-docked) .mast {
     animation: focus-in 2.71s var(--ease-out) both;
     transform-origin: center bottom;
   }
-  html.intro [data-edition="0"] .waves path { animation-duration: 1.93s; }
-  html.intro [data-edition="0"] .waves--front path { animation-delay: .25s; }
+  html.intro .waves path { animation-duration: 1.93s; }
+  html.intro .waves--front path { animation-delay: .25s; }
 }
 
 @keyframes focus-in {
@@ -832,8 +822,6 @@ html:not(.js) :is(.work-index__head [role="group"], .cover__dateline button) { v
   .next .contents__art { transition: transform .65s var(--ease-out); }
   .next:is(:hover, :focus-visible) .contents__art { transform: rotate(-5deg); }
 }
-@keyframes orbit-in { from { transform: rotate(-24deg) scale(.88); } }
-@keyframes ribbon-in { from { clip-path: inset(0 50%); } to { clip-path: inset(0 -200%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(10px); } }
 
 /* About */

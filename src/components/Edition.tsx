@@ -31,7 +31,7 @@ export function Edition({ children, issue, season }: { children: ReactNode; issu
     function sync() {
       window.clearInterval(timer);
       if (visible && !document.hidden && !motion.matches) {
-        timer = window.setInterval(advance, 3000);
+        timer = window.setInterval(advance, 6000);
       }
     }
 
