@@ -1,8 +1,10 @@
 import Image from "next/image";
 
-const initials = [["A", 4, 255], ["P", 404, 230]].map(([letter, x, width]) => (
-  <text key={letter} x={x} y="443" fontSize="480" textLength={width} lengthAdjust="spacingAndGlyphs">{letter}</text>
-));
+// A and P from Bodoni Moda at its display size. Paths, because browsers measure text dashes differently at each size.
+const initials = [
+  "M73.4 326.4V325.4H183.5V326.4ZM136.6 75.8 228.2 442H252.8V443H152.4V442H190.3L120.3 141.6L44.5 442H86.6V443H10.4V442H43.8L135.9 75.8Z",
+  "M521.2 83Q555 83 576.5 95.2Q598.1 107.5 608.4 130Q618.7 152.6 618.7 183.8Q618.7 215 608.4 236.5Q598.1 258 576.6 269.1Q555.1 280.3 521.2 280.3H480.2V442H513.7V443H410.9V442H444.4V84H410.9V83ZM480.2 279.3H521.2Q534.6 279.3 545.1 270.6Q555.6 261.8 562.7 247.5Q569.8 233.2 573.6 216.6Q577.3 199.9 577.3 183.8Q577.3 167.7 573.6 150.3Q569.8 132.9 562.7 117.8Q555.6 102.7 545.1 93.3Q534.7 84 521.2 84H480.2Z",
+].map(d => <path key={d} pathLength="1" d={d} />);
 
 // Keep the photograph between the two layers of the cover print.
 // Waves and Ribbon run past the 640-wide plate to both screen edges. To the left they taper to a
@@ -52,7 +54,7 @@ export function CoverPortrait() {
           ))}
         </svg>
         <div className="cover-cutout">
-          <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload />
+          <Image src="/avra.webp" alt="" width={960} height={1200} unoptimized preload crossOrigin="anonymous" />
         </div>
         <svg className="ribbon" viewBox="0 0 640 540" stroke="var(--red)" fill="none">
           {Array.from({ length: 12 }, (_, i) => (
