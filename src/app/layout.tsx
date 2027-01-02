@@ -35,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="light only" />
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
       <body>
